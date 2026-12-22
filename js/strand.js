@@ -4,13 +4,6 @@
 // large and can be pulled; the other twenty-four hang small beside each other with their names. The knots, the letters
 // and what they mean come from the plugin (ambient-lib.js); the drawing of cords follows its window/js/strand.js.
 
-const DYES = {
-  dark: { dye: ['#c4634d', '#6f93b5', '#c9a650', '#7c9f71'], lit: ['#ff9a7f', '#a9d0f2', '#ffdf87', '#b2dba4'], deep: ['#7c3526', '#3f5c77', '#8d7132', '#486440'],
-    cord: '#857567', ply: '#b8a896', thread: '#cfc1ad', threadPly: '#8f806f' },
-  light: { dye: ['#b04c36', '#3f6c96', '#b58a1c', '#54794a'], lit: ['#cf5638', '#3a7ab2', '#cf9b1f', '#538746'], deep: ['#7a2a19', '#1f4465', '#775707', '#2f4f28'],
-    cord: '#8d7f72', ply: '#c0b5a9', thread: '#5d4f43', threadPly: '#a39587' },
-};
-
 function strokes(ctx, list, path) {
   for (const [style, width, dash] of list) {
     ctx.strokeStyle = style;
@@ -42,16 +35,6 @@ function drawCord(ctx, x, y, drop, s, value, look, level, sway) {
     AmbientLib.knots.drawKnot(ctx, letter, look, level);
     ctx.restore();
   });
-}
-
-function fit(canvas, w, h) {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-  return ctx;
 }
 
 class Cords {

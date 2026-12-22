@@ -1,77 +1,8 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Copied from the Ambient plugin by tools/vendor.mjs: do not edit here. Licence and notices: ../LICENSE, ../NOTICE
 
-const AmbientLib = {};
-// The engine that plays is left out: this page only reads and draws, so shownOf() and writeMd() don't work here.
+// Needs ambient-look.js before it. The engine that plays is left out: this page only reads and draws, so shownOf() and writeMd() don't work here.
 AmbientLib.engine = {};
-
-// ──────────── lib/rng.js ────────────
-AmbientLib['rng'] = (() => {
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-//
-// A small seeded random number generator (mulberry32). Everything random in the engine goes through one of these,
-// so a seed gives the same music every time (the tests depend on it). Pure: no I/O.
-
-class Rng {
-  /** @param {number} seed any 32-bit integer */
-  constructor(seed = 1) {
-    this.s = seed >>> 0;
-  }
-
-  /** A float in [0, 1). */
-  next() {
-    let t = (this.s = (this.s + 0x6d2b79f5) >>> 0);
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  }
-
-  /** A float in [a, b). */
-  range(a, b) {
-    return a + (b - a) * this.next();
-  }
-
-  /** A whole number in [a, b], both included. */
-  int(a, b) {
-    return a + Math.floor(this.next() * (b - a + 1));
-  }
-
-  /** True with probability p. */
-  chance(p) {
-    return this.next() < p;
-  }
-
-  /** One item of a list. */
-  pick(list) {
-    return list[Math.floor(this.next() * list.length)];
-  }
-
-  /** An index chosen by weight (weights ≥ 0; all zero picks uniformly). */
-  weighted(weights) {
-    let sum = 0;
-    for (const w of weights) sum += w;
-    if (!(sum > 0)) return Math.floor(this.next() * weights.length);
-    let r = this.next() * sum;
-    for (let i = 0; i < weights.length; i++) {
-      r -= weights[i];
-      if (r < 0) return i;
-    }
-    return weights.length - 1;
-  }
-
-  /** Symmetric jitter in [-a, a]. */
-  jitter(a) {
-    return (this.next() * 2 - 1) * a;
-  }
-
-  /** An exponential wait with the given mean (Poisson arrivals: rain drops). */
-  exp(mean) {
-    return -Math.log(1 - this.next()) * mean;
-  }
-}
-
-return { Rng };
-})();
 
 // ──────────── lib/theory.js ────────────
 AmbientLib['theory'] = (() => {
@@ -421,128 +352,6 @@ const LINE_SCALES = Object.freeze({ hirajoshi: [0, 2, 3, 7, 8], insen: [0, 1, 5,
 return { TABLES, COLOUR_TONES, COLOUR_NAME, STYLES, PIVOTS, ARRIVE, LOW_INTERVAL_LIMITS, VOICING, MIN_GAP, SECOND_FROM, STABILITY, MOVES, LENGTHS, STARTS, FIRST, COMPS, ANSWERS, MOTIFS, FORM, HOME_COLOUR, SAFE_COLOURS, SWELL, TAIL, FORMS, LINE_RHYTHMS, LINE_ENDS, SECTIONS, SONG_FORMS, LINE_SCALES };
 })();
 
-// ──────────── lib/guests.js ────────────
-AmbientLib['guests'] = (() => {
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-//
-// The rare voices of a mood (`guests` in moods.js): a low stroke, a far drum, a sweep, a cry, a point of light. They never pile
-// up: each waits for its part of the tide and for a silence in what is already written, and only one of them speaks at a time.
-// Pure; its dice are its own, so that a mood with guests plays the same pad and lines as without.
-
-/**
- * A guest: {layer, role, every: seconds from one to the next (about), when: phases of the tide, room: [seconds of silence before,
- * after it], and what it plays: `range` (a root or fifth of the chord; `tones`: 'any' tone of rest) or `keys`: [{note, secs, tones?,
- * key?}], recordings one per key, with the pitches they hold}. perc: one of the drums (the Percussion control); at: 'turn': it
- * marks where the tide turns.
- */
-const mod12 = (x) => ((x % 12) + 12) % 12;
-const PERCUSSION = Object.freeze({ off: 0, little: 1, more: 2.2 });
-
-/** Whether nothing begins from `a` to `b` among the times in `on`. */
-const quiet = (on, a, b) => on.every((t) => t <= a || t >= b);
-
-/**
- * What the guests play from `from` to `to`: [{at, guest, note?, key?, second?}].
- * @param {{guests: object[], last: Map, rng: object, tide: (t: number) => {phase: string, wave: object}, turns: number[], onsets: number[],
- *   fits: (key: object) => boolean, amount: number, perc: number, taken: number}} o last: when each spoke; taken: when the last of them ends
- */
-function guestsIn(from, to, { guests, last, rng, tide, turns, onsets, fits, amount = 1, perc = 1, taken = -Infinity }) {
-  const out = [], on = [...onsets];
-  const say = (g, at, extra = {}) => {
-    const can = (g.keys || []).filter((k) => fits(k) && k.note !== last.get(`${g.layer} key`)), key = g.keys ? (can.length ? rng.pick(can) : null) : undefined;
-    if (key === null) return false;
-    if (key) last.set(`${g.layer} key`, key.note);
-    last.set(g.layer, at);
-    taken = at + (g.busy ?? 4);
-    on.push(at);
-    out.push({ at, guest: g, key, ...extra });
-    return true;
-  };
-  // the drums mark where the tide turns
-  for (const g of guests.filter((x) => x.at === 'turn' && (!x.perc || perc > 0))) {
-    for (const t of turns.filter((x) => x >= from && x < to)) {
-      if (!rng.chance(Math.min(0.95, (g.often ?? 0.6) * (g.perc ? perc : 1)))) continue;
-      for (let at = t + rng.range(0, 1.5); at < Math.min(to, t + 9); at += 0.5) if (at > taken && quiet(on, at - 1.2, at + 1.6)) { say(g, at); break; }
-    }
-  }
-  // the others wait their turn
-  for (let t = from + rng.range(0, 3); t < to; t += 1.5) {
-    if (t < taken) continue;
-    const { phase } = tide(t), due = guests.filter((g) => g.every && (!g.perc || perc > 0) && (!g.when || g.when.includes(phase)) && t - (last.get(g.layer) ?? -g.every * rng.range(0, 0.9)) > g.every * 0.45);
-    for (const g of due) {
-      const [before, after] = g.room || [2.5, 3];
-      if (!rng.chance((1.5 / (g.every * 0.55)) * amount * (g.perc ? perc : 1) * 3.2) || !quiet(on, t - before, t + after)) continue;
-      if (say(g, t)) break;
-    }
-  }
-  return out.sort((a, b) => a.at - b.at);
-}
-
-/** The pitch a guest without recordings plays: a root or fifth, or any tone of rest, near where it was. */
-function guestNote(g, chord, tones, rng, was) {
-  const can = tones.filter((n) => g.tones === 'any' || [0, 7].includes(mod12(n - chord.root)));
-  if (!can.length) return null;
-  const other = can.filter((n) => n !== was);
-  return rng.pick(other.length ? other : can);
-}
-
-return { PERCUSSION, guestsIn, guestNote };
-})();
-
-// ──────────── lib/feel.js ────────────
-AmbientLib['feel'] = (() => {
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-//
-// How a mood swells, strikes, breathes and echoes, as numbers: what moods.js leaves out, filled in. A mood from a file
-// (moodfile.js) brings all of it in `feel`. Pure data.
-
-const { PERCUSSION } = AmbientLib['guests'];
-
-/** The strike of the top voices is taken off by a short fade, in seconds; a steady beat (Lofi) keeps nearly all of it. */
-const STRIKE = Object.freeze({ line: 0.07, dark: 0.12, bells: 0.07, keys: 0.05, low: 0.03, steel: 0.04, double: 0.5 });
-const STEADY = 0.025;
-/**
- * Touch: Rig's sampler plays a sound with velocity layers over only 10 dB from the softest to the loudest stroke (one layer:
- * 24 dB). On the mood songs, whose sounds are known, the strokes are spread so that a phrase is heard as it is shaped and
- * an echo is really softer. [how far, round which velocity]
- */
-const TOUCH = Object.freeze({ layered: Object.freeze([3.2, 66]), single: Object.freeze([1.8, 58]) });
-const TOUCHED = Object.freeze(['line', 'bells', 'keys', 'dark', 'low', 'steel']);
-/** The waves (tide.js): seconds, shares of the wave, heights 0..1. */
-const TIDE = Object.freeze({ big: [125, 200], small: [74, 100], smallChance: 0.4, bigHeight: [0.86, 1], smallHeight: [0.5, 0.66], risen: [0.5, 0.56], crest: [0.07, 0.12], bend: [0.85, 1.25], rest: [7, 16] });
-/** The Melody control: where in a rising tide the talk begins, how long its breaths are, and whether it goes on through the rests. */
-const MELODY = Object.freeze({ now: Object.freeze({ from: 0.17, breath: 1, rests: false }), more: Object.freeze({ from: 0.1, breath: 0.6, rests: true }) });
-/** The rules of the nothing (engine.js), against what the strand asks for. */
-const QUIET = Object.freeze({ echoes: 1, light: 1, leaning: 1, memory: 1, murmur: 1 });
-/** Seconds a tone that starts at once takes to come in (API 1.3), and how much of that counts when it is timed. */
-const FADE_IN = 2.4, HELD_FADE = 4;
-
-const cache = new WeakMap();
-/** All of it for a mood. */
-function feelOf(m) {
-  if (m.feel) return m.feel;
-  let f = cache.get(m);
-  if (!f) {
-    const strike = Object.fromEntries(Object.entries(STRIKE).map(([l, s]) => [l, m.bar ? STEADY : m.soft ?? s])), places = (m.sets || []).flatMap((s) => Object.values(s.places || {}));
-    const touch = Object.fromEntries([...TOUCHED, ...(m.bar ? ['pad'] : []), ...places].map((l) => [l, TOUCH[(m.layered || []).includes(l) ? 'layered' : 'single']]));
-    f = Object.freeze({ fadeIn: m.toneFade ?? (m.held ? HELD_FADE : FADE_IN), fadeCounts: m.toneFade ?? FADE_IN, swell: m.swell || (m.bar ? [0.9, 1.08] : [0.8, 1.27]), opens: m.opens || [1500, 6500], strike, touch, tide: TIDE, melody: MELODY,
-      quiet: QUIET, percussion: { little: PERCUSSION.little, more: PERCUSSION.more }, answers: 0.75 });
-    cache.set(m, f);
-  }
-  return f;
-}
-
-/**
- * The weather a mood brings (nature.js): its bed or two ({id, level: 1 = as the recording was set}), how they swell with the tide,
- * their fades and share of the Room; and the events on them: seconds apart at least and on average, how loud beside the bed.
- */
-const WEATHER = Object.freeze({ beds: Object.freeze([]), level: 0.8, breath: Object.freeze([0.9, 1.1]), fadeIn: 7, fadeOut: 6, room: 0.05, apart: 80, every: 210, loud: Object.freeze([0.22, 0.42]) });
-const weatherOf = (m) => (m && m.weather) || WEATHER;
-const withBed = (...ids) => Object.freeze({ ...WEATHER, beds: Object.freeze(ids.map((id) => Object.freeze({ id, level: 1 }))) });
-
-return { TOUCHED, TIDE, feelOf, weatherOf, withBed };
-})();
-
 // ──────────── lib/own.js ────────────
 AmbientLib['own'] = (() => {
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -553,16 +362,32 @@ const OWN = Object.freeze({
   rain: at({ pad: 1.4, air: 1.25, drone: 1.2 }),
   morning: at({ pad: 1.4, air: 1.25, drone: 1.2 }, { hands: 'piano' }),
   night: at({ pad: 1.8, air: 1.25, drone: 1.2 }, { layered: ['line', 'bells'], sets: [{ id: 'vibes', label: 'Soft vibes' }, { id: 'bells', label: 'Hand chimes', places: { line: 'lineAlt', bells: 'bellsAlt' } }] }),
-  focus: at({ pad: 1.5, air: 1.25, drone: 1.2 }, { layered: ['bells'] }),
   still: at({ pad: 1.8, air: 1.3, drone: 1.2 }),
   lofi: at({ pad: 0.05, air: 0.7, drone: 0.1 }, { layered: ['line', 'bells'] }),
+  focus: at({ pad: 1.4, air: 1.25, drone: 1.2 }),
+  'focus-room': at({ pad: 1.4, air: 1.25, drone: 1.2 }, { layered: ['bells'] }),
+  fairytale: at({ pad: 1.4, air: 1.5, drone: 1.2 }),
+  reentry: at({ pad: 1.7, air: 0.6, drone: 1.2, shade: 1.8, double: 0.7 }),
+  court: at({ pad: 1.8, air: 1.3, drone: 0.4 }, { layered: ['low'] }),
   garden: at({ pad: 0.9, air: 1.3, drone: 1.2 }),
   horizon: at({ pad: 1.6, air: 1.3, drone: 0.4, shade: 0.7 }),
   'first-light': at({ pad: 1.9, air: 1.3, drone: 0.4 }),
   ethereal: at({ pad: 1.4, air: 1.5, drone: 1.2 }),
   veil: at({ pad: 0.9, air: 1.3, drone: 1.2 }),
   alley: at({ pad: 1.1, air: 1.3, drone: 1.2 }, { layered: ['keys', 'low', 'steel'] }),
-  cavern: at({ pad: 2.3, air: 1.3, drone: 0.6 }),
+  // four pairs take turns, of the leads and answers that were liked
+  cavern: at({ pad: 2.3, air: 1.3, drone: 0.6 }, { layered: ['keys', 'keysAlt'], sets: [
+    { id: 'daegeum', label: 'Daegeum and geomungo', share: 0.52 },
+    { id: 'shakuhachi', label: 'Shakuhachi and soft koto', share: 0.16, places: { line: 'lineAlt', keys: 'keysAlt' }, plays: { line: { range: [62, 77], solo: { breath: [3.2, 6.5], silence: [5, 12] } }, keys: { range: [48, 65] } } },
+    { id: 'cello', label: 'Cello and crystal bowls', share: 0.16, places: { line: 'lineAltB', keys: 'keysAltB' }, plays: { line: { range: [48, 65] }, keys: { range: [57, 70] } } },
+    { id: 'harmonics', label: 'High cello and chimes', share: 0.16, places: { line: 'lineAltC', keys: 'keysAltC' }, plays: { line: { range: [60, 76] }, keys: { range: [62, 77] } } },
+  ] }),
+  space: at({ pad: 1.7, air: 1.5, drone: 0.6 }, { sets: [
+    { id: 'sines', label: 'Pure tones', share: 0.8 },
+    { id: 'glass', label: 'Glass voice', share: 0.1, places: { line: 'lineAlt' }, plays: { line: { range: [69, 86] } } },
+    { id: 'keys', label: 'Chimes answer', share: 0.1, places: { keys: 'keysAltC' }, plays: { keys: { range: [57, 72] } } },
+    { id: 'moving', label: 'Moving pad', share: 0, places: { pad: 'padAltD', line: 'lineAlt', keys: 'keysAltC', bells: 'bellsAltD' } }, // the second version: only when it is picked
+  ] }),
 });
 const LEFT_OUT = Object.freeze([]);
 
@@ -624,9 +449,41 @@ const HORIZON = Object.freeze({
   ],
 });
 
+/**
+ * Reentry's arc: weightless; a glow of two minutes on one chord in which only the light changes; at its brightest everything high falls away and one thin tone holds; then the
+ * home chord, wide and warm, with bells scattered like clouds. No tune. A choir glows, strings are the blue (`lent`). The rumble grows with the glow and the wind blows in the blue (`weather`: the mood's two beds, a stage).
+ */
+const REENTRY = Object.freeze({
+  lines: {
+    far: [[0, 1.4, 12, 1], [1, 0.7, 15, 1], [1, 2.6, 9, 1]],
+    'sparks 1': [[0, 2.4, 12, 1], [1, 1.2, 9, 1], [1, 2.8, 9, 0.6], [2, 0.8, 9, 1], [2, 2.4, 12, 1]],
+    'sparks 2': [[0, 0.7, 11, 1], [0, 1.9, 9, 1], [0, 2.8, 14, 0.6], [1, 0.5, 12, 1], [1, 1.5, 9, 1], [1, 2.6, 16, 1], [1, 3.1, 12, 0.5], [2, 0.4, 11, 1], [2, 1.2, 14, 1], [2, 2.1, 9, 1], [2, 2.9, 16, 0.6]],
+    'sparks 3': [[0, 0.4, 14, 1], [0, 1, 11, 1], [0, 1.8, 12, 1], [0, 2.5, 16, 1], [0, 3.1, 14, 0.5], [1, 0.3, 11, 1], [1, 1, 16, 1], [1, 1.7, 14, 1], [1, 2.4, 18, 1], [1, 3.1, 16, 0.5], [2, 0.4, 18, 1], [2, 1.3, 14, 1], [2, 2.2, 11, 1]],
+    // small groups, with sky between them
+    clouds: [[0, 1.5, 14, 1], [0, 1.68, 16, 1], [0, 2.1, 11, 1], [0, 3.2, 18, 1], [1, 0.9, 16, 1], [1, 1.1, 18, 1], [1, 1.3, 14, 1], [1, 2.9, 12, 1], [2, 0.6, 16, 1], [2, 2, 14, 1], [2, 2.2, 18, 1], [2, 2.7, 11, 1], [3, 1.1, 17, 1], [3, 1.35, 14, 1], [3, 2.8, 18, 0.7]],
+    'last clouds': [[0, 1, 14, 1], [0, 1.25, 12, 1], [1, 1.6, 18, 1], [2, 0.9, 12, 1]],
+  },
+  base: 24,
+  stages: [
+    { name: 'weightless', chords: '6:sus2 2:sus2', secs: [31, 29], full: [0.04, 0.1], ground: 'none', pad: [4, 52, 83], answer: 'far', soft: 0.76, weather: [[0, 0], [0, 0]] },
+    { name: 'the glow', chords: '6:sus2@-2 6:sus2@-2 6:m7@-2', secs: [15, 14, 14], full: [0.12, 0.4], ground: 'root', pad: [4, 50, 71], answer: 'sparks 1', soft: 0.92, weather: [[0, 0.35], [0, 0]] },
+    { name: 'it opens', chords: '6:m7@-2 6:m7@-2 6:m9@-2', secs: [13.5, 13, 12.5], full: [0.4, 0.72], ground: 'root', pad: [4, 52, 76], strings: [2, 60, 78], answer: 'sparks 2', soft: 0.94, weather: [[0.35, 0.65], [0, 0]] },
+    { name: 'white gold', chords: '6:m9@-2 6:m9@-2 6:m9@-2', secs: [11.5, 11, 10.5], full: [0.72, 1], ground: 'octaves', pad: [3, 55, 77], strings: [3, 67, 93], answer: 'sparks 3', soft: 0.8, top: true, weather: [[0.65, 1], [0, 0]] },
+    { name: 'blackout', chords: '5:5 5:5', secs: [6.5, 18.5], full: [0.4, 0.26], ground: 'none', pad: [1, 80, 82], soft: 0.9, weather: [[0, 0], [0, 0.12]] },
+    { name: 'blue', chords: '1:add9 4:maj9 1b:add9 4:add9', secs: [21, 17, 16, 15], full: [0.66, 0.6], ground: 'octaves', pad: [4, 50, 74], strings: [3, 60, 86], lent: true, answer: 'clouds', soft: 0.92, weather: [[0, 0], [1, 1]] },
+    { name: 'drifting back', chords: '6:m7 4:maj9 6:sus2', secs: [13, 12, 11], full: [0.5, 0.08], ground: 'root', pad: [4, 52, 79], strings: [2, 64, 79], lent: true, answer: 'last clouds', soft: 0.86, weather: [[0, 0], [1, 0]] },
+  ],
+});
+
 const MOODS = {
   rain: {
     id: 'rain', label: 'Rain', seed: 16, home: { tonic: 11, mode: 'minor' },
+    guests: [{ layer: 'low', role: 'depth', aside: true, every: 170, when: ['rest', 'rise', 'fall'], range: [38, 50], secs: 7, busy: 6, room: [2.5, 3.5] }], // now and then one low note, for weight
+    perc: 'little', hits: [ // wood, very light, in the rain's own voice
+      { name: 'wood blocks', notes: [41, 42, 43], secs: 1.2, vel: [32, 48], when: ['answer', 'turn'], chance: 0.2, apart: 45, hour: 14, second: [0.4, 1.1] },
+      { name: 'log drums', notes: [46, 47], secs: 1.6, vel: [10, 22], when: ['answer', 'crest'], chance: 0.14, apart: 75, hour: 8 },
+      { name: 'rolling beads', notes: [53], secs: 6, vel: [18, 28], when: ['turn'], chance: 0.2, apart: 700, hour: 3, rare: true, bloom: 0.6 },
+    ],
     every: 9, weather: withBed('rain-leaves'),
     chords: 'one', high: true, style: 'ambient',
     loops: [
@@ -641,7 +498,7 @@ const MOODS = {
     lead: { pad: 0.5, air: 1.2, drone: 0.4 }, // seconds these sounds take to arrive (measured)
     line: [60, 79], hands: 'piano', partner: 'bells',
     layered: ['keys', 'line'],
-    vel: { pad: 54, air: 40, bells: 44, keys: 36, drone: 52, line: 54 },
+    vel: { low: 30, pad: 54, air: 40, bells: 44, keys: 36, drone: 52, line: 54 },
     texture: 'drops', humanMs: 18,
     alleles: {
       time: [near(20, 34), near(20, 40), [26, 34, 43]], pad: pads.mid,
@@ -680,6 +537,8 @@ const MOODS = {
   },
   night: {
     id: 'night', label: 'Night', seed: 6, home: { tonic: 0, mode: 'minor' },
+    perc: 'little',
+    guests: [{ layer: 'steel', role: 'depth', perc: true, every: 420, when: ['rest', 'fall'], range: [50, 64], secs: 6, busy: 6, room: [3, 4] }], // a bronze bell, far away
     every: 22,
     chords: 'one', high: true, shade: true,
     sets: [{ id: 'vibes', label: 'Soft vibes' }, { id: 'bells', label: 'Deep bells', places: { line: 'lineAlt', bells: 'bellsAlt' } }], // the same music on other sounds
@@ -707,33 +566,27 @@ const MOODS = {
     },
   },
   focus: {
-    id: 'focus', label: 'Focus', seed: 17, home: { tonic: 7, mode: 'major' },
-    every: 16,
-    chords: 'one', high: true, style: 'song',
-    loops: [
-      '1:maj9 6:m7 5:sus4 4:add9 1:add9 6:m9 2:m7 5:7sus4',
-      '1:add9 4:maj7 6:m7 5:sus4 1:maj9 4:add9 6:m9 5:7sus4',
-      '1:add9 6:m9 4:maj7 5:sus4 1:69 6:m7 4:add9 5:7sus4',
-      '6:m9 4:add9 1:add9 5:sus4 6:m7 4:maj9 1b:add9 5:7sus4',
-    ],
-    motifs: { bells: ['pendulum', 'arch', 'neighbour and back', 'say it twice'], keys: ['one tone held, one moves', 'rocking three'] },
-    beat: [0.66, 0.84], chordSec: [16, 22], fadeIn: 8,
-    bass: [41, 52], pad: [56, 74], air: [72, 85], bells: [74, 91], keys: [52, 69], drone: [36, 47],
-    lead: { pad: 0.5, air: 0.8, drone: 0.4 }, // seconds these sounds take to arrive (measured)
-    line: [60, 79], hands: 'piano', partner: 'bells',
-    layered: ['bells', 'keys', 'line'],
-    vel: { pad: 54, air: 38, bells: 42, keys: 38, drone: 52, line: 54 },
-    texture: 'pulse', humanMs: 9,
+    id: 'focus', label: 'Focus', songName: 'Focus pulse', seed: 3, home: { tonic: 5, mode: 'major' }, steady: true, // a pulse and a warm bed; no tune. The first Focus had one and is on the shelf (moods/shelf); its song may still be in a library, so this one's song has another name
+    sets: [{ id: 'drum', label: 'Tongue drum' }, { id: 'harp', label: 'Low harp', places: { pad: 'padAlt', keys: 'keysAlt' } }],
+    chords: 'slow', high: false, style: 'song',
+    loops: ['1:maj9 4:add9 1:add9 5:sus4 1:maj9 4:add9 1:add9 5:sus4', '1:add9 4:maj9 1:maj9 4:add9 1:add9 4:maj9 1:maj9 4:add9', '6:m9 4:add9 1:add9 5:sus4 6:m9 4:add9 1:maj9 5:sus4'],
+    strand: 'AATACGAGTAGGCTCGCGTAGTAGGGAGATAGGATCAGCTGAAGGACACCAGCACCCCGCTAAACACCACCATTCCGCTAGCGGCACTTTCGCCCA', // the piece that was chosen
+    motifs: { bells: ['pendulum'], keys: ['rocking three'] },
+    beat: [1.02, 1.12], chordSec: [18, 22], fadeIn: 8,
+    bass: [41, 52], pad: [53, 70], air: [72, 84], bells: [74, 90], keys: [41, 61], drone: [36, 47],
+    lead: { pad: 0.5, air: 1, drone: 0.4 },
+    line: null, hands: 'mallet', partner: 'keys', layered: [],
+    vel: { pad: 52, air: 34, bells: 34, keys: 44, drone: 50, line: 50 },
+    swell: [0.94, 1.08], opens: [2000, 3600], texture: 'pulse', humanMs: 6,
     alleles: {
-      time: [near(28, 40), near(24, 38), [2, 3, 10]], pad: pads.mid,
-      bells: [[FIRST_NOTE(1), FIRST_NOTE(1.5)], [n(1, 1), n(2, 1), n(-1, 1.5)], [n(1, 1), n(-1, 1), n('rest', 1), n(-2, 1.5)],
-        [n(-1, 2), n(1, 2), n(0, 2)], [24, 25, 32, 33], [48, 52, 56, 60]],
-      keys: [[4, 8, 18, 22], [FIRST_NOTE(2)], [n(1, 2), n(-1, 2)], [n('rest', 2), n(1, 3)], [25, 26]],
+      time: [near(28, 40), near(24, 38), [2, 3, 10]], pad: pads.low,
+      bells: [[FIRST_NOTE(1)], [n(1, 1)], [n(1, 1)], [n(-1, 2)], [24, 25], [48, 52]], keys: [[4, 8, 18, 22], [FIRST_NOTE(2)], [n(1, 2)], [n('rest', 2)], [25, 26]],
       drone: [[14, 22, 50], [26, 33]], space: [near(8, 14), near(54, 60), [8, 17, 25], near(10, 20)],
     },
   },
   still: {
     id: 'still', label: 'Still', seed: 8, home: { tonic: 3, mode: 'major' },
+    guests: [{ layer: 'low', role: 'depth', aside: true, every: 210, when: ['rest', 'rise', 'fall'], range: [39, 51], secs: 7, busy: 6, room: [2.5, 3.5] }], // now and then one low note, for weight
     every: 30,
     chords: 'one', high: true, style: 'ambient',
     loops: [
@@ -748,7 +601,7 @@ const MOODS = {
     lead: { pad: 1.7, air: 0.6, drone: 0.4 }, // seconds these sounds take to arrive (measured)
     line: [58, 77], hands: 'piano', lineRare: 1.7, partner: 'bells',
     layered: ['keys', 'line'],
-    vel: { pad: 54, air: 38, bells: 38, keys: 34, drone: 52, line: 54 },
+    vel: { low: 50, pad: 54, air: 38, bells: 38, keys: 34, drone: 52, line: 54 },
     texture: 'motif', humanMs: 28,
     alleles: {
       time: [near(30, 46), near(30, 44), [34, 42, 51]], pad: pads.low,
@@ -760,6 +613,7 @@ const MOODS = {
   },
   lofi: {
     id: 'lofi', label: 'Lofi', seed: 6, home: { tonic: 5, mode: 'major' },
+    perc: 'little', beatKit: { vel: 54, kick: [36, 37], back: [43, 44], snare: [40, 41, 42], hat: [45, 46, 47], shaker: [54, 55, 56, 57], snap: [58, 59, 60] },
     chords: 'moving', style: 'jazz',
     loops: [
       '1:maj9 6:m9 2:m9 5:13 1:69 6:9 2:m11 5:9',
@@ -786,6 +640,13 @@ const MOODS = {
   },
   garden: {
     id: 'garden', label: 'Garden', seed: 1, home: { tonic: 4, mode: 'major' },
+    perc: 'little', hits: [
+      { name: 'bamboo', notes: [36, 37], secs: 4, vel: [20, 30], when: ['turn'], chance: 0.4, apart: 200, hour: 8 },
+      { name: 'seeds and claves', notes: [44, 45, 48, 49, 50], secs: 1.4, vel: [14, 24], when: ['answer'], chance: 0.12, apart: 70, hour: 9 },
+      { name: 'drops', notes: [55, 56], secs: 1.4, vel: [16, 28], when: ['answer', 'crest'], chance: 0.16, apart: 50, hour: 12, second: [0.7, 1.8] },
+    ],
+    guests: [{ layer: 'steel', role: 'sparkle', perc: true, every: 170, when: ['crest', 'fall'], range: [72, 86], tones: 'any', secs: 5, busy: 4 }, // stone chimes
+      { layer: 'chime', role: 'sparkle', perc: true, every: 280, when: ['fall', 'rest'], range: [72, 83], tones: 'any', secs: 5, busy: 4 }], // iron chimes
     every: 15,
     chords: 'one', high: true, style: 'open',
     loops: [
@@ -798,8 +659,8 @@ const MOODS = {
     bass: [41, 52], pad: [59, 76], air: [74, 87], bells: [70, 90], keys: [52, 68], drone: [36, 47],
     lead: { pad: 0.6, air: 0.8, drone: 0.4 }, // seconds these sounds take to arrive (measured)
     line: [67, 86], hands: 'mallet', partner: 'keys',
-    layered: [],
-    vel: { pad: 46, air: 34, bells: 46, keys: 40, drone: 46, line: 54 },
+    layered: ['bells'],
+    vel: { pad: 46, air: 60, bells: 46, keys: 40, drone: 46, line: 54 },
     texture: 'motif', humanMs: 22,
     alleles: {
       time: [near(28, 44), near(24, 40), [35, 43, 51]], pad: [near(24, 34), [32, 35, 39, 43], [40, 42, 47, 56], [0, 1, 9, 48]],
@@ -835,6 +696,7 @@ const MOODS = {
   },
   'first-light': {
     id: 'first-light', label: 'First light', seed: 1, home: { tonic: 8, mode: 'major' },
+    guests: [{ layer: 'low', role: 'depth', aside: true, every: 190, when: ['rest', 'rise', 'fall'], range: [36, 48], secs: 7, busy: 6, room: [2.5, 3.5] }], // now and then one low note, for weight
     chords: 'moving', high: false, style: 'song',
     loops: [
       '4:maj9 1b:add9 6:m7 5:sus4 4:add9 1b:maj9 6:m9 5:7sus4',
@@ -848,7 +710,7 @@ const MOODS = {
     lead: { pad: 0.7, air: 0.6, drone: 0.4 }, // seconds these sounds take to arrive (measured)
     line: [60, 80], hands: 'piano', partner: 'bells',
     layered: ['keys', 'line'],
-    vel: { pad: 54, air: 42, bells: 48, keys: 40, drone: 52, line: 54 },
+    vel: { low: 50, pad: 54, air: 42, bells: 48, keys: 40, drone: 52, line: 54 },
     texture: 'motif', humanMs: 16,
     alleles: {
       time: [near(20, 36), near(24, 40), [18, 27, 35]], pad: pads.high,
@@ -860,6 +722,9 @@ const MOODS = {
   },
   ethereal: {
     id: 'ethereal', label: 'Ethereal', seed: 1, home: { tonic: 4, mode: 'major' }, // home chord on A
+    perc: 'little', hits: [
+      { name: 'small metals', notes: [36, 37, 38, 39, 40, 41, 42, 43], secs: 4, vel: [28, 42], when: ['answer', 'crest'], chance: 0.3, apart: 55, hour: 14 },
+    ],
     every: 30,
     chords: 'one', high: true, held: true, shade: true, noDrone: true, style: 'glow',
     loops: ['4:lyd 1:add9 6:m9 4:lyd 4:maj9 1:sus2 6:m7 4:add9', '4:lyd 6:m9 1:maj9 4:lyd 4:add9 6:m7 1:add9 4:maj9', '4:maj9 4:lyd 1:add9 6:m9 4:lyd 4:add9 1:69 6:m7'],
@@ -880,6 +745,11 @@ const MOODS = {
   },
   veil: {
     id: 'veil', label: 'Veil', seed: 1, home: { tonic: 2, mode: 'major' },
+    perc: 'little', hits: [
+      { name: 'touched cymbal', notes: [52, 53, 54], secs: 4, vel: [52, 68], when: ['answer', 'crest'], chance: 0.26, apart: 60, hour: 10, bloom: 0.08 },
+      { name: 'triangle, rolled', notes: [44, 45], secs: 4, vel: [58, 72], when: ['turn'], chance: 0.24, apart: 300, hour: 5, bloom: 0.15 },
+      { name: 'bell tree', notes: [47, 48], secs: 6, vel: [54, 68], when: ['turn', 'crest'], chance: 0.2, apart: 500, hour: 4, rare: true, bloom: 0.2 },
+    ],
     every: 9, weather: withBed('wind-trees'),
     chords: 'one', high: true, noDrone: true, shade: true, style: 'clear', scales: ['open', 'open', 'open', 'open'],
     loops: ['1:62 4:62 1:sus2 5:62 1:5 4:sus2 1:62 5:sus2', '1:sus2 4:62 2:62 4:sus2 1:62 4:5 2:sus2 4:62', '1:62 6:sus2 4:62 1:sus2 1:62 6:5 4:sus2 1:62'],
@@ -900,6 +770,16 @@ const MOODS = {
   },
   alley: {
     id: 'alley', label: 'Alley', seed: 1, home: { tonic: 2, mode: 'minor' },
+    hits: [ // besides the far drums that mark the tide (guests)
+      { name: 'far drums', notes: [36, 37, 38, 39], secs: 3, vel: [46, 64], when: ['thunder', 'turn'], chance: 0.22, apart: 150, hour: 7, bloom: 0.08, second: [1.7, 3] },
+      { name: 'dry drums', notes: [40, 41], secs: 1.6, vel: [62, 80], when: ['answer'], chance: 0.08, apart: 240, hour: 5, bloom: 0.09 },
+      { name: 'rims and wood', notes: [42, 43, 45, 47], secs: 2, vel: [46, 64], when: ['answer'], chance: 0.14, apart: 60, hour: 11, second: [0.5, 1.2] },
+      { name: 'pipes and tanks', notes: [63, 64, 65, 66], secs: 5, vel: [46, 62], when: ['answer', 'turn'], chance: 0.08, apart: 320, hour: 5 },
+      { name: 'heartbeat', notes: [54], secs: 1.2, vel: [46, 60], when: ['crest'], chance: 0.3, apart: 1200, hour: 2, bloom: 0.12, run: { every: [1.15, 1.35], secs: [20, 38] } },
+      { name: 'gongs', notes: [56, 57, 58, 59], secs: 9, vel: [46, 62], when: ['turn', 'crest'], chance: 0.14, apart: 800, hour: 3, rare: true, bloom: 0.05 },
+      { name: 'scraped metal', notes: [60, 61], secs: 8, vel: [46, 62], when: ['turn'], chance: 0.1, apart: 1200, hour: 2, rare: true, bloom: 1 },
+      { name: 'far horn', notes: [68], secs: 8, vel: [48, 60], when: ['turn'], chance: 0.1, apart: 1500, hour: 2, rare: true, bloom: 0.3 },
+    ],
     every: 26, weather: withBed('rain-awning'),
     chords: 'one', high: false, style: 'shadow', homeColour: 'm7', scales: ['hirajoshi', 'insen', 'hirajoshi', 'insen'], shadow: true, shade: true,
     loops: ['1:m9 1:m11 6:maj7 1:m9 1:m7 1:5 4:m9 1:m9', '1:m9 6:maj9 1:m11 4:m9 1:m9 6:maj7 1:5 4:m7', '1:m11 1:m9 1:5 6:maj7 1:m9 1:m11 1:m7 6:sus2'],
@@ -909,16 +789,16 @@ const MOODS = {
     lead: { pad: 0.8, air: 1.2, drone: 0.5 },
     line: [62, 81], hands: 'mallet', lineRare: 1.2, partner: 'keys', talkFrom: 0.2, short: 6,
     layered: ['keys', 'low', 'steel'],
-    vel: { pad: 52, air: 34, bells: 34, keys: 50, drone: 78, line: 56, gesture: 60, dark: 54, low: 52, steel: 40, sweep: 52, cry: 48, strike: 56 },
+    vel: { pad: 52, air: 34, bells: 34, keys: 50, drone: 78, line: 56, gesture: 60, dark: 54, low: 52, steel: 40, sweep: 52, cry: 48, strike: 55 },
     // a bamboo flute with its falls and trills; in the dark parts a deeper one
     solo: { breath: [2.8, 6.5], silence: [3, 9], often: 0.36, dark: { under: 0.42, range: [58, 72] },
       gestures: [{ note: 48, secs: 3.2, tones: [5] }, { note: 49, secs: 1.6 }, { note: 51, secs: 6.6, tones: [2] }, { note: 52, secs: 6.6, tones: [9, 2] }, { note: 53, secs: 6.5, tones: [9] },
         { note: 54, secs: 6.8, tones: [0, 2] }, { note: 55, secs: 6, tones: [9] }, { note: 56, secs: 6, tones: [10, 9] }, { note: 60, secs: 6.5, tones: [5, 7] }, { note: 61, secs: 2, tones: [2] }] },
     perc: 'little',
     guests: [
-      { layer: 'low', role: 'depth', every: 95, when: ['rest', 'rise', 'fall'], range: [39, 51], secs: 6, busy: 5, room: [1.6, 2.4] },
-      { layer: 'strike', role: 'depth', perc: true, at: 'turn', often: 0.55, every: 420, when: ['rest', 'rise', 'fall'], busy: 4,
-        keys: [{ note: 48, secs: 2.4, far: 49 }, { note: 49, secs: 4.2, far: 51 }, { note: 51, secs: 3.1 }, { note: 50, secs: 1.4, far: 51 }, { note: 53, secs: 3.2 }] },
+      { layer: 'low', role: 'depth', thunder: true, every: 95, when: ['rest', 'rise', 'fall'], range: [39, 51], secs: 6, busy: 5, room: [1.6, 2.4] },
+      { layer: 'strike', role: 'depth', thunder: true, perc: true, at: 'turn', often: 0.55, every: 420, when: ['rest', 'rise', 'fall'], busy: 4, bloom: 0.1,
+        keys: [{ note: 48, secs: 2.4, far: 49 }, { note: 49, secs: 4.2, far: 51 }, { note: 51, secs: 3.1 }, { note: 50, secs: 1.4, far: 51 }] },
       { layer: 'steel', role: 'sparkle', every: 420, when: ['crest', 'fall'], range: [69, 83], tones: 'any', secs: 4, busy: 3 },
       { layer: 'sweep', role: 'sparkle', every: 760, when: ['rise', 'crest'], busy: 6, room: [2.5, 4], keys: [48, 49, 50, 52, 53, 54, 55].map((note) => ({ note, secs: 7, key: { tonic: 2, mode: 'minor' } })) },
       { layer: 'cry', role: 'voice', every: 1300, when: ['fall', 'rest'], busy: 5, room: [3, 3], keys: [{ note: 48, secs: 2.4, tones: [9] }, { note: 49, secs: 3.8, tones: [4, 5] }, { note: 50, secs: 2.8, tones: [4, 5] }] },
@@ -933,15 +813,31 @@ const MOODS = {
   },
   cavern: {
     id: 'cavern', label: 'Cavern', seed: 1, home: { tonic: 9, mode: 'minor' },
+    perc: 'little', hits: [
+      { name: 'booms', notes: [36, 37], secs: 9, vel: [84, 90], when: ['turn', 'thunder'], chance: 0.3, apart: 1000, hour: 3, rare: true, bloom: 0.7 }, // awe, not a fright: it blooms
+      { name: 'frame drum', notes: [42, 43], secs: 5, vel: [72, 86], when: ['turn', 'crest'], chance: 0.26, apart: 420, hour: 5, rare: true, bloom: 0.35 },
+      { name: 'stones', notes: [45, 46, 47, 48], secs: 3, vel: [9, 22], when: ['answer', 'turn', 'crest'], chance: 0.3, apart: 70, hour: 12 },
+      { name: 'logs and clay', notes: [50, 51, 56, 57], secs: 3, vel: [62, 80], when: ['answer', 'crest'], chance: 0.14, apart: 160, hour: 6, second: [1.8, 3.6] },
+    ],
+    guests: [{ layer: 'steel', role: 'answer', perc: true, every: 260, when: ['rise', 'crest', 'fall'], range: [60, 69], secs: 9, busy: 8, room: [3, 4] }], // crystal bowls
     every: 40, weather: withBed('vent-low'),
     chords: 'one', high: false, style: 'deep', pace: 1.3,
     loops: ['1:57 1:5 1:sus2 1:57 4:62 1:57 1:5 1:57', '1:5 1:57 7:62 1:57 1:sus2 1:57 4:57 1:57', '1:57 1:7sus4 1:57 1:5 1:57 7:sus2 1:57 1:sus2'],
     motifs: { bells: ['long first', 'late echo', 'two-note answer'], keys: ['third below'] },
     beat: [1.8, 2.4], chordSec: [21, 26], fadeIn: 16,
-    bass: [33, 44], pad: [45, 64], air: [64, 76], bells: [76, 93], keys: [57, 71], drone: [33, 44],
+    bass: [33, 44], pad: [45, 64], air: [64, 76], bells: [76, 93], keys: [40, 57], drone: [33, 44],
     lead: { pad: 1.4, air: 1.4, drone: 0.5 },
-    line: [64, 81], hands: 'mallet', lineRare: 2.5, partner: 'bells', talkFrom: 0.8, short: 3, lineSlow: 1.7,
-    layered: [],
+    line: [58, 72], hands: 'mallet', lineRare: 1.1, partner: 'keys', talkFrom: 0.3, short: 3, lineSlow: 1.5,
+    layered: ['keys', 'keysAlt'],
+    solo: { breath: [3.5, 7], silence: [5, 12] },
+    // one voice and one answer for a piece or a long stretch of it, the first pair most often
+    sets: [
+      { id: 'daegeum', label: 'Daegeum and geomungo', share: 0.5 },
+      { id: 'shakuhachi', label: 'Shakuhachi and soft koto', share: 0.14, places: { line: 'lineAlt', keys: 'keysAlt' }, plays: { line: { range: [62, 77], solo: { breath: [3.2, 6.5], silence: [5, 12] } }, keys: { range: [48, 65] } } },
+      { id: 'cello', label: 'Cello and crystal bowls', share: 0.12, places: { line: 'lineAltB', keys: 'keysAltB' }, plays: { line: { range: [48, 65] }, keys: { range: [57, 70] } } },
+      { id: 'harmonics', label: 'High cello and chimes', share: 0.12, places: { line: 'lineAltC', keys: 'keysAltC' }, plays: { line: { range: [60, 76] }, keys: { range: [62, 77] } } },
+      { id: 'horns', label: 'Horns and geomungo', share: 0.12, places: { line: 'lineAltD' }, plays: { line: { range: [52, 69] } } },
+    ],
     vel: { pad: 54, air: 34, bells: 34, keys: 54, drone: 78, line: 38 },
     texture: 'deep', humanMs: 30, soft: 0.05, opens: [1000, 3200],
     alleles: {
@@ -951,9 +847,118 @@ const MOODS = {
       drone: [[14, 22, 34, 38], [26, 33, 35]], space: [near(50, 60), near(18, 34), [53, 60, 61], near(16, 30)],
     },
   },
+  space: {
+    id: 'space', label: 'Space', seed: 1, home: { tonic: 9, mode: 'major' }, // home chord on D: fifths on fifths, and the raised 4th in the key
+    every: 34, weather: withBed('space-wind'),
+    chords: 'one', high: true, shade: true, style: 'clear', homeColour: '62', pace: 1.6,
+    loops: ['4:62 4:sus2 1:62 4:62 4:5 1:sus2 4:62 5:62', '4:62 1:sus2 4:sus2 5:62 4:62 1:62 4:5 4:62', '4:sus2 4:62 1:5 4:62 1:62 4:62 4:sus2 5:sus2'],
+    motifs: { bells: ['late echo', 'two-note answer'], keys: ['third below'] },
+    beat: [2, 2.6], chordSec: [20, 24], fadeIn: 18,
+    bass: [33, 44], pad: [50, 71], air: [76, 90], bells: [83, 98], keys: [57, 72], drone: [33, 44],
+    lead: { pad: 1.7, air: 1.2, drone: 0.5 },
+    line: [69, 86], hands: 'mallet', lineRare: 1.8, partner: 'keys', talkFrom: 0.3, short: 3, lineSlow: 2.1,
+    layered: [],
+    sets: [ // nearly always the first; now and then another top for a while
+      { id: 'sines', label: 'Pure tones', share: 0.76 },
+      { id: 'round', label: 'Rounded bell', share: 0.08, places: { line: 'lineAlt' }, plays: { line: { range: [69, 86] } } },
+      { id: 'glass', label: 'Glass voice', share: 0.08, places: { line: 'lineAltB' }, plays: { line: { range: [69, 86] } } },
+      { id: 'keys', label: 'Glass keys answer', share: 0.08, places: { keys: 'keysAltC' }, plays: { keys: { range: [57, 72] } } },
+      { id: 'moving', label: 'Moving pad', share: 0, places: { pad: 'padAltD', line: 'lineAlt', keys: 'keysAltC', bells: 'bellsAltD' } }, // the second version: only when it is picked
+    ],
+    vel: { pad: 52, air: 34, bells: 30, keys: 40, drone: 76, line: 42 },
+    texture: 'deep', humanMs: 30, soft: 0.14, opens: [1100, 5200],
+    alleles: {
+      time: [near(34, 50), near(30, 44), [44, 51, 59]], pad: [near(24, 40), [18, 26, 34, 35], [47, 55, 56, 63], [9, 10, 17, 33]],
+      bells: [[FIRST_NOTE(3)], [n(1, 3), n(-1, 3), n(2, 3)], [n('rest', 3)], [n('rest', 3)], [24, 25, 33], [0, 2, 8]],
+      keys: [[18, 20, 24], [FIRST_NOTE(3)], [n(1, 3), n(-1, 3)], [n('rest', 3)], [17, 25]],
+      drone: [[14, 22, 34, 38], [26, 33, 35]], space: [near(50, 60), near(18, 34), [61, 62, 63], near(16, 30)],
+    },
+  },
+  'focus-room': {
+    id: 'focus-room', label: 'Quiet room', seed: 4, home: { tonic: 10, mode: 'major' }, single: true,
+    chords: 'one', high: false, shade: true, style: 'clear', homeColour: '62', every: 26, pace: 1.3, weather: withBed('sea-slow'),
+    loops: ['1:62 4:62 1:sus2 4:sus2 1:62 6:5 4:62 1:sus2', '1:sus2 1:62 4:62 1:5 4:sus2 1:62 5:sus4 4:62', '1:62 4:sus2 6:5 4:62 1:sus2 4:62 1:62 5:sus2'],
+    motifs: { bells: ['long first'], keys: ['third below'] },
+    beat: [1.6, 2.1], chordSec: [22, 27], fadeIn: 12,
+    bass: [34, 45], pad: [50, 67], air: [70, 82], bells: [62, 77], keys: [46, 60], drone: [34, 45],
+    lead: { pad: 0.5, air: 1, drone: 0.4 },
+    line: null, hands: 'mallet', partner: 'keys', layered: ['bells', 'keys'],
+    vel: { pad: 52, air: 34, bells: 38, keys: 58, drone: 64, line: 50 },
+    swell: [0.92, 1.08], opens: [1300, 2600], texture: 'deep', humanMs: 28, soft: 0.05,
+    alleles: {
+      time: [near(34, 50), near(30, 44), [44, 51, 59]], pad: pads.low,
+      bells: [[FIRST_NOTE(3)], [n(1, 3), n(-1, 3)], [n('rest', 3)], [n('rest', 3)], [24, 25, 33], [0, 2, 8]], keys: [[18, 20, 24], [FIRST_NOTE(3)], [n(1, 3)], [n('rest', 3)], [17, 25]],
+      drone: [[14, 22, 34, 38], [26, 33, 35]], space: [near(40, 54), near(18, 34), [53, 60, 61], near(12, 24)],
+    },
+  },
+  fairytale: {
+    id: 'fairytale', label: 'Fairy tale', seed: 1, home: { tonic: 7, mode: 'major' },
+    chords: 'moving', high: false, shade: true, style: 'song', every: 17, pace: 0.9,
+    loops: ['1:add9 3:m7 4:maj9 1:add9 6:m9 3:m7 4:add9 5:sus4', '1:maj9 4:maj9 1b:add9 4:69 6:m7 4:add9 1:add9 5:7sus4', '1:add9 2:m9 1b:maj9 4:maj9 1:add9 5:sus4 6:m9 4:add9'],
+    motifs: { bells: ['open call', 'arch', 'two-note answer'], keys: ['rocking three', 'third below'] },
+    beat: [0.85, 1.1], chordSec: [15, 20], fadeIn: 8,
+    bass: [43, 54], pad: [57, 74], air: [76, 88], bells: [79, 95], keys: [62, 79], drone: [38, 49],
+    lead: { pad: 1.7, air: 1, drone: 0.5 },
+    line: [60, 81], hands: 'mallet', partner: 'keys', talkFrom: 0.22, short: 6, lineRare: 1.3, lineSlow: 1.15,
+    layered: ['line'],
+    vel: { pad: 54, air: 36, bells: 36, keys: 48, drone: 48, line: 56 },
+    texture: 'motif', humanMs: 20, soft: 0.04, opens: [1700, 7000],
+    alleles: {
+      time: [near(24, 40), near(26, 42), [26, 34, 43]], pad: pads.high,
+      bells: [[FIRST_NOTE(1), FIRST_NOTE(2)], [n(2, 1), n(1, 1), n(-1, 1)], [n(1, 2), n(-1, 2)], [n('rest', 2), n(-1, 3)], [24, 25, 33], [18, 26, 29]],
+      keys: [[22, 26, 34, 42], [FIRST_NOTE(1.5), FIRST_NOTE(2)], [n(1, 1.5), n(2, 2)], [n(-1, 3), n(1, 3)], [17, 25, 26]],
+      drone: [[14, 22, 34], [26, 34]], space: [near(20, 32), near(30, 46), [27, 36, 43], near(26, 38)],
+    },
+  },
+  court: {
+    id: 'court', label: 'Royal court', seed: 1, home: { tonic: 7, mode: 'minor' },
+    chords: 'moving', high: false, shade: true, style: 'song', every: 24, pace: 1.1,
+    loops: ['1:m9 6:maj7 4:m7 1:min 3:maj7 7:sus2 4:m9 5:sus4', '1:min 7:add9 6:maj9 4:m9 1:m7 3:add9 6:maj7 5:7sus4', '1:m9 4:m7 6:maj7 7:add9 1:m7 1b:m7 6:maj9 5:sus4'],
+    motifs: { bells: ['two-note answer', 'long first'], keys: ['third below', 'one tone held, one moves'] },
+    beat: [1.05, 1.4], chordSec: [18, 23], fadeIn: 10,
+    bass: [36, 47], pad: [52, 69], air: [72, 84], bells: [74, 90], keys: [55, 74], drone: [33, 45],
+    lead: { pad: 0.6, air: 1, drone: 0.4 },
+    line: [48, 67], hands: 'mallet', partner: 'keys', talkFrom: 0.16, short: 7, lineRare: 1.1, lineSlow: 1.4,
+    layered: ['keys'],
+    vel: { low: 46, pad: 50, air: 34, bells: 32, keys: 40, drone: 58, line: 52 },
+    guests: [{ layer: 'low', role: 'depth', perc: true, every: 95, when: ['rest', 'rise', 'crest'], range: [42, 54], secs: 5, busy: 5, room: [2.5, 3.5] }],
+    perc: 'little', texture: 'dark', humanMs: 22, soft: 0.05, opens: [1200, 4600],
+    alleles: {
+      time: [near(26, 42), near(26, 42), [26, 34, 43]], pad: pads.low,
+      bells: [[FIRST_NOTE(3), FIRST_NOTE(2)], [n(-1, 3), n(1, 2)], [n('rest', 2)], [n('rest', 3)], [24, 25, 33], [2, 8, 10]],
+      keys: [[22, 26, 34], [FIRST_NOTE(1.5), FIRST_NOTE(2)], [n(-1, 2), n(1, 1.5)], [n(-1, 3), n('rest', 2)], [17, 25]],
+      drone: [[14, 22, 34, 40], [26, 33, 35]], space: [near(30, 44), near(18, 34), [27, 36, 45], near(20, 32)],
+    },
+  },
+  reentry: {
+    id: 'reentry', label: 'Reentry', seed: 1, home: { tonic: 2, mode: 'major' },
+    chords: 'moving', high: false, style: 'song', arc: REENTRY, toneFade: 3, opens: [620, 13000], swell: [0.78, 1.12], soft: 0.12, pace: 1.2,
+    weather: Object.freeze({ ...withBed('low-rumble', 'air-high'), beds: Object.freeze([{ id: 'low-rumble', level: 1, where: { az: 0, el: -25, dist: 'middle', width: 110 } }, { id: 'air-high', level: 0.9, where: 'around' }]) }),
+    loops: [
+      '6:m9 4:maj9 1:add9 5:sus4 6:m7 4:add9 1b:add9 5:7sus4',
+      '1:add9 4:maj9 6:m7 5:sus4 1:maj9 4:add9 6:m9 5:7sus4',
+      '4:maj9 1b:add9 6:m7 5:sus4 4:add9 1b:add9 6:m9 4:add9',
+    ],
+    motifs: { bells: ['open call', 'long first', 'two-note answer'], keys: ['one tone held, one moves', 'third below'] },
+    beat: [1.2, 1.6], chordSec: [18, 23], fadeIn: 10, every: 26,
+    bass: [36, 48], pad: [54, 74], air: [74, 87], bells: [78, 94], keys: [57, 73], drone: [36, 48],
+    lead: { pad: 1.7, air: 0.6, drone: 0.4, shade: 0.9 },
+    line: null, hands: 'mallet', partner: 'bells', layered: [],
+    vel: { pad: 54, air: 42, bells: 40, keys: 38, drone: 56, line: 46, shade: 52, double: 54 },
+    texture: 'motif', humanMs: 22,
+    alleles: {
+      time: [near(20, 36), near(24, 40), [18, 27, 35]], pad: pads.high,
+      bells: [[FIRST_NOTE(1), FIRST_NOTE(1.5), FIRST_NOTE(2)], [n(1, 1), n(2, 1), n(1, 1.5), n(-1, 1)], [n(1, 1), n(1, 2), n(-1, 1), n(2, 2)],
+        [n(-1, 3), n(1, 3), n(-2, 3), n('rest', 2)], [25, 26, 32, 33, 34], [28, 34, 37, 42, 44]],
+      keys: [[30, 38, 46, 54], [FIRST_NOTE(1.5), FIRST_NOTE(2)], [n(1, 1.5), n(2, 2), n(-1, 2)], [n(1, 3), n(-1, 3), n('rest', 2)], [25, 26, 33]],
+      drone: [[14, 22, 52], [26, 33, 34]], space: [near(16, 26), near(34, 50), [27, 36, 43], near(26, 40)],
+    },
+  },
 };
 for (const [id, o] of Object.entries(OWN)) Object.assign(MOODS[id], o, { lead: { ...MOODS[id].lead, ...o.lead } });
 for (const id of LEFT_OUT) delete MOODS[id];
+/** Whether a mood has drums, bells or small metals for the Percussion control. */
+const hasDrums = (m) => !!(m && (m.hits || m.beatKit || m.arc?.cues || m.guests?.some((g) => g.perc)));
 const MOOD_IDS = Object.freeze(Object.keys(MOODS));
 
 /** Do something with a mood that isn't among them (one from a file). */
@@ -963,7 +968,7 @@ function withMood(mood, fn) {
   try { return fn(id); } finally { delete MOODS[id]; }
 }
 
-return { MOODS, MOOD_IDS, withMood };
+return { MOODS, hasDrums, MOOD_IDS, withMood };
 })();
 
 // ──────────── lib/harmony.js ────────────
@@ -1647,68 +1652,6 @@ function sanitize(o) {
 return { LETTERS, GENES, GENE_IDS, CODONS, DNA_LENGTH, CODON_ROLES, codonLetters, codonValue, isDna, toDna, values, geneValues, withGenes, organismKey, organismKeyName, decode, planChords, planShape, describe, seedOf, newSeed, nameFor, setOf, asPiece, canSpell, spellMotif, styleStrand, random, home, mutate, breed, distance, litter, fromText, setCodon, sanitize };
 })();
 
-// ──────────── lib/tide.js ────────────
-AmbientLib['tide'] = (() => {
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-//
-// The tide: one slow curve, 0 to 1, that everything in the music reads. A long rise, a crest, a fall, a rest, slow enough to be felt more than heard; no
-// two waves alike, sometimes a small one before a big one. It is all known ahead, so chords and lines can be written
-// for where the music is going. Pure.
-
-const { TIDE } = AmbientLib['feel'];
-const { Rng } = AmbientLib['rng'];
-
-const smooth = (x) => x * x * (3 - 2 * x);
-const LOW = 0.06; // in a rest
-
-/** How high the tide is at `t` in (or beside) a wave. The window draws it with the same lines. */
-function levelIn(w, t) {
-  if (t < w.start || t >= w.end) return LOW;
-  if (t >= w.top && t < w.over) return w.height;
-  const x = t < w.top ? smooth(((t - w.start) / (w.top - w.start)) ** w.bend) : 1 - smooth((t - w.over) / (w.end - w.over));
-  return LOW + (w.height - LOW) * x;
-}
-
-class Tide {
-  /** @param {{seed: number, pace?: number, rest?: number}} o pace: longer (> 1) or shorter waves; rest: how long the rests are, about 1; waves: their lengths and heights (feel.js TIDE) */
-  constructor({ seed, pace = 1, rest = 1, waves: shape = TIDE }) {
-    Object.assign(this, { rng: new Rng(seed), pace, rest, shape, waves: [] });
-  }
-
-  /** Wave i: {i, start, top, over, end, next, height}: it rises from `start`, is full from `top` to `over`, has ebbed by `end` and rests until `next`. */
-  wave(i) {
-    while (this.waves.length <= i) {
-      const { rng, waves, shape: s } = this, was = waves.at(-1);
-      const small = !!was && !was.small && rng.chance(s.smallChance);         // a small one, and a big one after it
-      const long = rng.range(...(small ? s.small : s.big)) * this.pace;
-      const start = was ? was.next : 0, top = start + long * rng.range(...s.risen), over = top + long * rng.range(...s.crest), end = start + long;
-      waves.push({ i: waves.length, start, top, over, end, next: end + rng.range(...s.rest) * this.rest, small, height: rng.range(...(small ? s.smallHeight : s.bigHeight)), bend: rng.range(...s.bend) });
-    }
-    return this.waves[i];
-  }
-
-  /** @returns {{level: number, phase: 'rise'|'crest'|'fall'|'rest', wave: object}} */
-  at(t) {
-    let i = Math.max(0, this.waves.length - 4);
-    while (i > 0 && this.wave(i).start > t) i--;
-    while (this.wave(i).next <= t) i++;
-    const wave = this.wave(i);
-    return { level: levelIn(wave, t), phase: t < wave.start ? 'rest' : t < wave.top ? 'rise' : t < wave.over ? 'crest' : t < wave.end ? 'fall' : 'rest', wave };
-  }
-
-  /** When, from `t` on, a wave has risen to `level` (or its top, if it stays below). */
-  risen(t, level) {
-    for (let i = this.at(t).wave.i; ; i++) {
-      const w = this.wave(i), want = Math.min(level, w.height * 0.8);
-      for (let s = Math.max(t, w.start); s < w.top; s += 1) if (this.at(s).level >= want) return s;
-      if (t < w.over && this.at(t).level >= want) return t;
-    }
-  }
-}
-
-return { levelIn, Tide };
-})();
-
 // ──────────── lib/arc.js ────────────
 AmbientLib['arc'] = (() => {
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -1722,7 +1665,8 @@ AmbientLib['arc'] = (() => {
 //   theme: base (semitones the theme's first step lies over the tonic of the floor's register)
 //   lines: {name: [[chord, beat, step, beats], ...]}   steps of the scale from the tonic (0; 7 = an octave up); four beats to a chord, however long it is
 //   stages: [{name, chords: 'degree[b]:colour[@bass step] ...', secs: one a chord, full: [from, to] 0..1, ground: 'none' | 'root' | 'octaves', pad: [voices, low, high], strings: [voices, low, high],
-//             line?, octaves?: true (the theme with its octave), double?: true (the strings sing it too), answer?: a line for the bells, soft?: velocity against the mood's, arrival?: true}]
+//             line?, octaves?: true (the theme with its octave), double?: true (the strings sing it too), lent?: true (the strings are the doubling's sound, not the under-pad's: only where the stages beside it have none, or the same), answer?: a line for the bells, soft?: velocity against the mood's, arrival?: true, top?: true (its fullest part, where nothing arrives),
+//             weather?: [[from, to], [from, to]] 0..1: how much of the mood's first and second sound of nature}]
 // }
 
 const { chordIn, rubs, scaleOf } = AmbientLib['harmony'];
@@ -1800,7 +1744,7 @@ function layArc(arc, key, rng, floor, before = null) {
     fresh.forEach((x, k) => items[i].enter.set(x, rub(x, out) ? T - 0.45 : T + k * step - 0.9));
     out.forEach((x, k) => { for (let j = i - 1; j >= 0 && tones(items[j]).includes(x); j--) items[j].until.set(x, rub(x, fresh) ? T - 0.3 : T + k * step + 0.3); });
   }
-  const first = items.findIndex((x) => x.stage.arrival), last = items.findLastIndex((x) => x.stage.arrival);
+  const mark = items.some((x) => x.stage.arrival) ? 'arrival' : 'top', first = items.findIndex((x) => x.stage[mark]), last = items.findLastIndex((x) => x.stage[mark]);
   return { items, secs: t, tonic, scale, arrival: first < 0 ? t : items[first].at, over: last < 0 ? t : items[last].end };
 }
 
@@ -1846,14 +1790,14 @@ const top = (s) => ({ ...s, top: true });                                   // s
 
 // ── names ──
 /** The engine's layer ↔ the role a person reads. Their order is the order in which a file lists them if nothing else says. */
-const ROLES = Object.freeze({ bed: 'pad', sparkle: 'bells', answer: 'keys', ground: 'drone', air: 'air', voice: 'line', under: 'shade', gestures: 'gesture', 'dark voice': 'dark', depth: 'low', drums: 'strike', glint: 'steel', sweeps: 'sweep', cries: 'cry', doubling: 'double' });
+const ROLES = Object.freeze({ bed: 'pad', sparkle: 'bells', answer: 'keys', ground: 'drone', air: 'air', voice: 'line', under: 'shade', gestures: 'gesture', 'dark voice': 'dark', depth: 'low', drums: 'strike', glint: 'steel', sweeps: 'sweep', cries: 'cry', doubling: 'double', chimes: 'chime' });
 const ROLE_OF = Object.freeze(Object.fromEntries(Object.entries(ROLES).map(([r, l]) => [l, r])));
 /** What a file that says nothing about them gets: any sound of a fitting kind. ('empty' leaves one out.) */
 const USUAL = Object.freeze({ bed: 'pad', sparkle: 'bells', answer: 'piano', ground: 'drone', voice: 'piano' });
 const ROLE_JOB = Object.freeze({ bed: 'middle, endless: the piece itself', under: 'a second colour under the bed', ground: 'low, long: the floor', air: 'high, long: light above the bed', voice: 'middle, phrases: the lead', 'dark voice': 'the lead when the tide is low', gestures: 'recorded ends of a breath',
-  answer: 'another colour, phrases: replies', sparkle: 'high, short: rare points of light', depth: 'low, short: rare weight', drums: 'far drums', glint: 'a rare bright stroke', sweeps: 'rare runs', cries: 'very rare, far away', doubling: 'sings the theme along' });
+  answer: 'another colour, phrases: replies', sparkle: 'high, short: rare points of light', depth: 'low, short: rare weight', drums: 'far drums', glint: 'a rare bright stroke', sweeps: 'rare runs', cries: 'very rare, far away', doubling: 'sings the theme along', chimes: 'rare tones of stone or iron' });
 /** Which roles may speak only now and then, each alone (guests.js). */
-const GUESTS = Object.freeze(['depth', 'drums', 'glint', 'sweeps', 'cries']);
+const GUESTS = Object.freeze(['depth', 'drums', 'glint', 'sweeps', 'cries', 'chimes']);
 /** Rig's words for kinds of instruments (song topic, SONGMAKE.md). */
 const KINDS = Object.freeze(['piano', 'keys', 'organ', 'pad', 'synth', 'lead', 'bells', 'guitar', 'bass', 'strings', 'choir', 'drone', 'wind', 'plucked', 'percussion', 'other']);
 const MANNERS = Object.freeze(['drops', 'motif', 'pulse', 'lofi', 'glow', 'air', 'dark', 'deep']);
@@ -1885,7 +1829,7 @@ const PLAYS = obj({
   touch: opt(list('touch', num('', 0, 127, 1), 2, [1.8, 58], { exact: 2, words: ['times', 'around'] })), opens: opt(one('opens', ['in rests', 'always', 'never'], 'in rests')), overlaps: opt(yes('held and overlapping')), silent: opt(yes('silent')),
   breath: opt(span('one breath', 0.5, 20, [2.8, 6.5], 's')), silence: opt(span('then silence', 0, 120, [3, 9], 's')), under: opt(num('when the tide is under', 0, 1, 0.4, '%')), often: opt(num('how often', 0, 1, 0.3, '%')),
   every: opt(int('about every', 5, 36000, 300, 's')), when: opt(list('when', { t: 'one', of: DAYS, def: 'rise' }, 4)), atTurns: opt(yes('where the tide turns')), seconds: opt(num('rings', 0.1, 60, 5, 's')), busy: opt(num('stays alone for', 0, 60, 4, 's')),
-  room: opt(list('quiet before and after', num('', 0, 60, 2.5, 's'), 2, [2.5, 3], { exact: 2, words: ['s before', 's after'] })), anyTone: opt(yes('any tone that agrees')),
+  room: opt(list('quiet before and after', num('', 0, 60, 2.5, 's'), 2, [2.5, 3], { exact: 2, words: ['s before', 's after'] })), anyTone: opt(yes('any tone that agrees')), withDrums: opt(yes('belongs to the percussion')), answersThunder: opt(yes('answers thunder')), aside: opt(yes('percussion does not wait for it')),
   recordings: opt(list('recording', { ...RECORDING, t: 'recording' }, 32, [], { each: true })),
 });
 const ROLE = obj({ role: one('', Object.keys(ROLES), 'bed'), set: opt(text('in the set', 24)), empty: opt(text('empty because', 200)), places: list('place', int('', 1, 16, 1), 2, []), instrument: list('', { ...WISH, t: 'wish' }, 8, []), sound: opt(SOUND), plays: PLAYS, where: opt({ t: 'where', label: 'where' }) });
@@ -1897,7 +1841,12 @@ const BED = { t: 'bed', fields: { id: { t: 'id', def: 'rain-leaves' }, level: nu
 const TUNE = { t: 'tune', fields: { name: text('', 24, 'theme'), notes: list('', { t: 'tuneNote' }, 64) } };
 /** A stretch of the arc. */
 const STAGE = { t: 'stage', fields: { name: text('', 24, 'stage'), chords: { t: 'chords', max: 16 }, seconds: list('', num('', 1, 120, 10), 16, [10]), full: { ...span('', 0, 1, [0, 1], '%'), free: true }, ground: one('', ['none', 'root', 'octaves'], 'root'), bed: list('', int('', 0, 127, 4), 3, [4, 55, 76], { exact: 3 }), strings: opt(list('', int('', 0, 127, 2), 3, [2, 62, 76], { exact: 3 })),
-  sings: opt(text('', 24)), answers: opt(text('', 24)), octaves: opt(yes('')), doubled: opt(yes('')), arrival: opt(yes('')), strength: opt(num('', 0.3, 1.5, 1, 'times')) } };
+  sings: opt(text('', 24)), answers: opt(text('', 24)), octaves: opt(yes('')), doubled: opt(yes('')), arrival: opt(yes('')), fullest: opt(yes('')), lent: opt(yes('')), weather: opt({ ...span('', 0, 1, [1, 1], '%'), free: true }), weather2: opt({ ...span('', 0, 1, [1, 1], '%'), free: true }), strength: opt(num('', 0.3, 1.5, 1, 'times')) } };
+/** A kind of hit (percussion.js): when it may come, how far apart, how many an hour. */
+const HIT = { t: 'hit', fields: { name: text('', 24, 'hit'), keys: list('', { t: 'note', def: 'C2' }, 24, ['C2']), seconds: num('', 0.1, 30, 3), velocity: span('', 1, 90, [16, 28], '', 0), when: list('', { t: 'one', of: ['turn', 'crest', 'answer', 'thunder'], def: 'turn' }, 4, ['turn']), chance: num('', 0, 1, 0.2, '%'), apart: int('', 9, 7200, 60), hour: int('', 1, 60, 10),
+  rare: opt(yes('')), bloom: opt(num('', 0, 8, 0.5)), second: opt(span('', 0.2, 10, [1, 2])), run: opt(obj({ every: span('', 0.4, 5, [1.15, 1.35]), seconds: span('', 2, 120, [20, 38]) })) } };
+/** The keys of a kit that keep a beat, for the manner lofi. */
+const PART = (label) => opt(list(label, { t: 'note', def: 'C2' }, 12));
 const gap = (label, def) => obj({ from: num(`${label} begins at`, 0, 1, def[0], '%'), breath: num(`${label} pauses`, 0.05, 5, def[1], 'times'), rests: yes(`${label} goes on in rests`, def[2]) });
 const CODONS = { t: 'codons', of: 64 };
 const genes = (label, id, n) => list(label, CODONS, n, MOODS.night.alleles[id], { exact: n });
@@ -1923,8 +1872,8 @@ const MOOD = obj({
   }, { title: 'Tide' }),
   melody: obj({ hands: one('hands', ['piano', 'mallet'], 'mallet'), answeredBy: one('answered by', ['answer', 'sparkle'], 'answer'), gaps: num('gaps', 0.1, 20, 1, 'times'), from: num('begins when the tide is at', 0, 1, 0, '%'), longest: int('longest line', 2, 9, 9, 'notes'), slower: num('slower', 0.3, 5, 1, 'times'),
     now: gap('melody now', [0.17, 1, false]), more: gap('melody more', [0.1, 0.6, true]) }, { title: 'Melody' }),
-  quiet: obj({ figures: one('small figures', ['now and then', 'with the chords'], 'now and then'), figureEvery: num('one about every', 1, 600, 20, 's'), echoes: num('echoes', 0, 3, 1, 'times'), light: num('one voice comes forward', 0, 3, 1, 'times'), leaning: num('a tone leans aside', 0, 3, 1, 'times'), memory: num('something comes back', 0, 3, 1, 'times'), murmur: num('murmur when busy', 0, 3, 1, 'times') }, { title: 'The quiet between' }),
-  percussion: obj({ amount: top(one('percussion', ['off', 'little', 'more'], 'off')), little: num('strength of a little', 0, 10, 1, 'times'), more: num('strength of more', 0, 10, 2.2, 'times') }, { title: 'Percussion' }),
+  quiet: obj({ figures: one('small figures', ['now and then', 'with the chords', 'a steady pulse'], 'now and then'), figureEvery: num('one about every', 1, 600, 20, 's'), single: opt(yes('one note at a time')), echoes: num('echoes', 0, 3, 1, 'times'), light: num('one voice comes forward', 0, 3, 1, 'times'), leaning: num('a tone leans aside', 0, 3, 1, 'times'), memory: num('something comes back', 0, 3, 1, 'times'), murmur: num('murmur when busy', 0, 3, 1, 'times') }, { title: 'The quiet between' }),
+  percussion: obj({ amount: top(one('percussion', ['off', 'little', 'more'], 'off')), little: num('strength of a little', 0, 10, 1, 'times'), more: num('strength of more', 0, 10, 2.2, 'times'), hits: opt(list('hit', HIT, 16, [], { each: true })), beat: opt(obj({ velocity: int('beat velocity', 1, 90, 54), kick: PART('beat kick'), back: PART('beat rim'), snare: PART('beat snare'), hat: PART('beat hat'), shaker: PART('beat shaker'), snap: PART('beat snap') })) }, { title: 'Percussion' }),
   weather: obj({ beds: top(list('weather', BED, 2, [], { each: true })), events: opt(list('weather event', BED, 24, [], { each: true })), level: num('beds play at', 0, 1, 0.8, '%'), breath: span('beds swell', 0, 1.5, [0.9, 1.1], '%'), fadeIn: num('beds fade in over', 0, 60, 7, 's'), fadeOut: num('beds fade out over', 0, 60, 6, 's'), room: num('beds in the room', 0, 1, 0.05, '%'),
     apart: int('events at least apart', 5, 7200, 80, 's'), every: int('an event about every', 5, 36000, 210, 's'), loud: span('events beside the bed', 0, 1, [0.22, 0.42], '%'), answers: num('the music answers', 0, 1, 0.75, '%') }, { title: 'Weather' }),
   volume: { ...num('volume', 0, 2, 0.63, 'dB'), top: true },
@@ -1934,7 +1883,7 @@ const MOOD = obj({
     chorus: obj({ rate: num('chorus rate', 0.01, 10, 0.25), depth: num('chorus depth', 0, 1, 0.45, '%'), level: num('chorus level', 0, 2, 0.9, 'dB') }),
     lofi: obj({ amount: num('tape', 0, 1, 0, '%'), wow: num('tape wow', 0, 1, 0.5, '%'), flutter: num('tape flutter', 0, 1, 0.5, '%'), crackle: num('tape crackle', 0, 1, 0.3, '%'), bits: num('tape bits', 0, 1, 0.5, '%'), tone: num('tape tone', 0, 1, 0.5, '%'), saturation: num('tape saturation', 0, 1, 0.5, '%') }),
   }, { title: 'Room and echo' }),
-  sets: list('set', { t: 'set', fields: { id: { t: 'id', def: 'set' }, label: text('', 24, 'Sounds') } }, 6, [], { each: true }),
+  sets: list('set', { t: 'set', fields: { id: { t: 'id', def: 'set' }, label: text('', 24, 'Sounds'), share: opt(num('', 0, 1, 0.5, '%')) } }, 6, [], { each: true }),
   roles: list('', ROLE, 24, []),
   newPieces: obj({ motifs: obj({ sparkle: list('shapes of the sparkle', { t: 'one', of: Object.keys(MOTIFS), def: 'arch' }, 12, ['two-note answer']), answer: list('shapes of the answer', { t: 'one', of: Object.keys(MOTIFS), def: 'third below' }, 12, ['third below']) }),
     strand: obj({ time: genes('choices for the time', 'time', 3), pad: genes('choices for the bed', 'pad', 4), bells: genes('choices for the sparkle', 'bells', 6), keys: genes('choices for the answer', 'keys', 5), drone: genes('choices for the ground', 'drone', 2), space: genes('choices for the space', 'space', 4) }) }, { title: 'What New and Mutate choose from' }),
@@ -1976,13 +1925,46 @@ const STAGE = Object.freeze({
   low: at(-35), strike: at(148, { dist: 'horizon' }), steel: at(78, { el: 12, dist: 'far' }), sweep: at(-100, { el: 5, dist: 'far' }), cry: at(118, { dist: 'horizon' }), chime: at(-78, { el: 14, dist: 'far' }),
 });
 const OWN = Object.freeze({
-  rain: { line: at(16, { el: 4, width: 14 }), bells: at(-58, { el: 10, width: 18 }) },          // its small bells answer from the left
+  // the hum below in front (with the rumble: moods.js weather), the choir wide, the crystal all round, each tone with a place of its own; the thin tone of the blackout is the pad's first: straight ahead
+  reentry: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(-72, { width: 70 }), at(72, { width: 70 }), at(-118, { width: 60 }), at(118, { width: 60 }), at(180, { dist: 'far', width: 90 })]) }),
+    bells: Object.freeze({ each: 'tone', at: Object.freeze([at(35, { el: 30, dist: 'far' }), at(-60, { el: 20, dist: 'far' }), at(110, { el: 15, dist: 'far' }), at(-135, { el: 30, dist: 'far' }), at(165, { el: 20, dist: 'far' }), at(-20, { el: 45, dist: 'far' }), at(75, { el: 45, dist: 'far' }), at(-95, { el: 45, dist: 'far' })]) }), keys: at(-30, { el: 5, dist: 'far' }) },
+  // Alley and Rain sit as in the demo that was approved
+  alley: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(180, { dist: 'far', width: 60 }), at(0, { el: 52, dist: 'far' })]) }),
+    // both sides have their share (test/stage.test.mjs): the flute a little right with the sweeps, the two kotos left, drums and bamboo cries by turns
+    line: at(9, { el: 4, width: 14 }), gesture: at(9, { el: 4, width: 14 }), dark: at(-20, { dist: 'far', width: 14 }), keys: at(-50, { el: 2, width: 18 }), low: at(-30), steel: at(-80, { el: 12, dist: 'far' }), sweep: at(100, { el: 5, dist: 'far' }),
+    cry: Object.freeze({ each: 'phrase', at: Object.freeze([at(-118, { dist: 'horizon' }), at(118, { dist: 'horizon' })]) }),
+    strike: Object.freeze({ each: 'phrase', at: Object.freeze([at(-148, { dist: 'horizon' }), at(148, { dist: 'horizon' }), at(-105, { dist: 'horizon' }), at(105, { dist: 'horizon' })]) }) },
+  rain: { pad: Object.freeze({ each: 'tone', at: Object.freeze([at(0, { width: 120 }), at(-62), at(62), at(-112), at(112), at(-140), at(140), at(180, { el: 35 })]) }), line: at(16, { el: 4, width: 14 }), bells: at(-58, { el: 10, width: 18 }), keys: at(48, { el: 2, width: 18 }) },          // its small bells answer from the left
+  focus: { keys: at(0, { width: 40 }) },                                               // the pulse is in the middle
+  'focus-room': { keys: at(14, { el: 2, width: 18 }) },
   lofi: { pad: at(0, { width: 60 }), drone: at(0), air: at(180, { dist: 'far', width: 90 }), line: at(35), keys: at(-40), bells: at(60, { el: 10 }), strike: at(0, { width: 50 }) }, // a small room, in front
   horizon: { shade: ROUND, bells: at(-50, { el: 6, dist: 'far' }), line: at(0, { width: 40 }) }, // the strings open all around; the theme is ahead of you
 });
 const whereOf = (mood, layer) => OWN[mood]?.[layer] || STAGE[layer] || null;
 
-return { whereOf };
+/** What the files have no word for: a note that belongs to no line, and the murmur (broken chords low on both sides, changing sides now and then). */
+const SINGLE = Object.freeze({ rain: { bells: Object.freeze({ each: 'phrase', at: Object.freeze([at(105, { el: 12 }), at(-100, { el: 14 }), at(38, { el: 16 }), at(-150, { el: 10 })]) }) } });
+const MURMUR = Object.freeze({ each: 'phrase', at: Object.freeze([at(-122, { el: -5 }), at(122, { el: -5 })]) });
+const singleOf = (mood, layer) => SINGLE[mood]?.[layer] || null;
+const murmurOf = (mood) => (mood === 'rain' ? MURMUR : null);
+
+/** Which of its layer's places a tone takes, as in the demo: semitones over the key note nearest D3 (B2 in Rain) to a number in `at`. Others take what is free. */
+const SEATS = Object.freeze({ alley: { pad: { 0: 0, 15: 1, 12: 2, 3: 3, 7: 4, 10: 5, 17: 6, 19: 7 } }, rain: { pad: { 10: 0, 19: 1, 17: 2, 14: 3, 15: 4, 24: 5, 26: 6, 29: 7 } } });
+
+/** One-shots of the weather: the first that fits. A list is taken in turn; `to` and `secs`: it moves there while it sounds. */
+const SHOTS = Object.freeze([
+  [/^thunder/, 'rain', [at(-148, { dist: 'horizon', width: 50, to: at(150, { dist: 'horizon', width: 50 }), secs: 36 })]],
+  [/^thunder/, null, [at(168, { dist: 'horizon', width: 50, to: at(180, { dist: 'horizon', width: 50 }), secs: 20 })]],
+  [/^bell-temple/, null, [at(-92, { dist: 'horizon' })]],
+  [/^drip/, null, [at(58, { dist: 'far' }), at(-128, { dist: 'far' }), at(104, { dist: 'far' }), at(-38, { dist: 'far' })]],
+  [/^(owl|loon)/, null, [at(74, { el: 15, dist: 'far' }), at(-118, { el: 15, dist: 'far' })]],
+  [/^chime/, null, [at(-78, { el: 14, dist: 'far' }), at(110, { el: 14, dist: 'far' })]],
+  [/^(shutter|door|steam)/, null, [at(128, { dist: 'far' }), at(-104, { dist: 'far' })]],
+  [/^(whistler|saturn|voyager)/, null, [at(-60, { el: 45, dist: 'horizon' }), at(80, { el: 55, dist: 'horizon' }), at(-150, { el: 40, dist: 'horizon' }), at(150, { el: 50, dist: 'horizon' })]],
+]);
+const shotWhere = (mood, id) => SHOTS.find(([re, m]) => re.test(id) && (!m || m === mood))?.[2] || null;
+
+return { whereOf, singleOf, murmurOf, SEATS, shotWhere };
 })();
 
 // ──────────── lib/moodfile.js ────────────
@@ -2186,13 +2168,14 @@ function settle(f, say, given = {}) {
   if (!known.length) known.push(...['1:m9 6:maj7 4:m9 7:add9 1:m7 6:maj9 4:m7 5:7sus4'].filter((l) => l.split(' ').every((w, i) => G.canSpell(h.style, h.mode, i, w))));
   h.loops = known.length ? known : [Array.from({ length: 8 }, (_, i) => { const c = st.places[h.mode][i][0]; return `${c.deg + 1}${c.over3 ? 'b' : ''}:${st.colours[h.mode][c.deg][0]}`; }).join(' ')];
   const seen = new Set();
+  for (const h of f.percussion.hits || []) { if (!h.rare) delete h.rare; if (!h.bloom) delete h.bloom; }
   if (f.arc) {
     const a = f.arc, tunes = new Set();
     a.tunes = a.tunes.filter((x) => x.notes.length && !tunes.has(x.name) && tunes.add(x.name));
     a.stages = a.stages.filter((x) => x.chords);
     for (const x of a.tunes) x.notes.sort((p, q) => p[0] - q[0]);
     for (const x of a.stages) {
-      for (const k of ['octaves', 'doubled', 'arrival']) if (!x[k]) delete x[k];
+      for (const k of ['octaves', 'doubled', 'arrival', 'fullest', 'lent']) if (!x[k]) delete x[k];
       const n = x.chords.split(' ').length;
       while (x.seconds.length < n) x.seconds.push(x.seconds.at(-1));
       x.seconds.length = n;
@@ -2206,7 +2189,7 @@ function settle(f, say, given = {}) {
     if (seen.has(k)) { say('roles', `has "${r.role}" twice${r.set ? ` in the set ${r.set}` : ''}: the first one counts`); return false; }
     seen.add(k);
     if (r.set && !f.sets.some((s) => s.id === r.set)) { say(`roles, ${r.role}`, `belongs to a set that isn't in the file, ${quote(r.set)}, and was left out`); return false; }
-    for (const p of [...r.places]) if (used.has(p)) { say(`roles, ${r.role}`, `is on place ${p}, where "${used.get(p)}" is already`); r.places = r.places.filter((x) => x !== p); } else used.set(p, r.role);
+    for (const p of [...r.places]) if (used.has(p) && !(r.set && used.get(p) === `${r.role} of a set`)) { say(`roles, ${r.role}`, `is on place ${p}, where "${used.get(p).replace(/ of a set$/, '')}" is already`); r.places = r.places.filter((x) => x !== p); } else used.set(p, r.set ? `${r.role} of a set` : r.role); // two sets may play one sound
     // names keep clear of the signs the readable view uses
     r.instrument = r.instrument.map(({ id, name, kind, pack }) => { const word = (t, bad) => t && plain(t.replace(bad, ' ').replace(/,\s+or\b/gi, ' or'), 80), i = word(id, /[{}|]/g), n = word(name, /[{}|[\]]/g), p = n && word(pack, /[{}|[\]()]/g), any = anyKind(n); if (/^(empty|none|nothing|-)$/i.test(n || '')) return i ? { id: i } : {}; if (any) return { ...(i ? { id: i } : {}), kind: any }; return { ...(i ? { id: i } : {}), ...(n ? { name: n } : {}), ...(kind ? { kind } : {}), ...(p ? { pack: p } : {}) }; }).filter((w) => w.id || w.name || w.kind);
     if (r.places.length && !r.instrument.length) { say(`roles, ${r.role}`, 'names no instrument, so it stays empty'); r.places = []; }
@@ -2260,7 +2243,7 @@ const midi = (pair) => pair.map(noteNumber);
 const pcOf = (name) => parseKey(name).tonic;
 const LAYERS = ['pad', 'air', 'bells', 'keys', 'drone', 'line'];
 /** The name of a set's own place for a layer. */
-const altName = (layer, i) => `${layer}Alt${i > 1 ? i : ''}`;
+const altName = (layer, i) => `${layer}Alt${i > 1 ? String.fromCharCode(64 + i) : ''}`; // a letter: a 2 at the end is a second copy (places.js)
 const recording = (r) => ({ note: noteNumber(r.on), secs: r.seconds, ...(r.holds ? { tones: r.holds.map(pcOf) } : {}), ...(r.then ? { far: noteNumber(r.then) } : {}), ...(r.inKey ? { key: parseKey(r.inKey) } : {}) });
 /** The engine's mood (moods.js), with all its numbers in `feel`. */
 function moodOf(f) {
@@ -2274,17 +2257,20 @@ function moodOf(f) {
   if (h.scales) m.scales = [...h.scales];
   if (f.arc) {
     m.arc = { lines: Object.fromEntries(f.arc.tunes.map((x) => [x.name, x.notes.map((n) => [...n])])), base: f.arc.base,
-      stages: f.arc.stages.map((x) => ({ name: x.name, chords: x.chords, secs: [...x.seconds], full: [...x.full], ground: x.ground, pad: [...x.bed], ...(x.strings ? { strings: [...x.strings] } : {}), ...(x.sings ? { line: x.sings } : {}), ...(x.answers ? { answer: x.answers } : {}), ...(x.octaves ? { octaves: true } : {}), ...(x.doubled ? { double: true } : {}), ...(x.arrival ? { arrival: true } : {}), ...(x.strength ? { soft: x.strength } : {}) })) };
+      stages: f.arc.stages.map((x) => ({ name: x.name, chords: x.chords, secs: [...x.seconds], full: [...x.full], ground: x.ground, pad: [...x.bed], ...(x.strings ? { strings: [...x.strings] } : {}), ...(x.sings ? { line: x.sings } : {}), ...(x.answers ? { answer: x.answers } : {}), ...(x.octaves ? { octaves: true } : {}), ...(x.doubled ? { double: true } : {}), ...(x.arrival ? { arrival: true } : {}), ...(x.fullest ? { top: true } : {}), ...(x.lent ? { lent: true } : {}), ...(x.weather || x.weather2 ? { weather: [x.weather, x.weather2].map((w) => [...(w || [1, 1])]) } : {}), ...(x.strength ? { soft: x.strength } : {}) })) };
   }
   if (h.barBeats) m.bar = h.barBeats;
   if (h.swing) m.swing = h.swing;
   if (f.quiet.figures === 'now and then') m.every = f.quiet.figureEvery;
+  if (f.quiet.figures === 'a steady pulse') m.steady = true;
+  if (f.quiet.single) m.single = true;
   for (const l of LAYERS) {
     const p = plays(ROLE_OF[l]), [r, v, lead] = PLAIN[l];
     m[l] = p.range ? midi(p.range) : [...r];
     m.vel[l] = p.velocity ?? v;
     if (lead) m.lead[l] = p.arrives ?? lead;
   }
+  if (plays('voice').silent) m.line = null; // no melody at all
   m.high = plays('air').opens === 'in rests' && on('air');
   if (plays('air').overlaps) m.held = true;
   if (plays('under').arrives) m.lead.shade = plays('under').arrives;
@@ -2298,20 +2284,24 @@ function moodOf(f) {
     if (on('dark voice')) m.solo.dark = { under: plays('dark voice').under ?? 0.4, range: midi(plays('dark voice').range || ['Bb3', 'C5']) };
   }
   for (const r of ['dark voice', 'gestures', 'under', 'doubling', ...GUESTS]) if (plays(r).velocity) m.vel[ROLES[r]] = plays(r).velocity;
-  const guests = f.roles.filter((r) => GUESTS.includes(r.role) && !r.set && r.places.length).map(({ role: name, plays: p }) => ({ layer: ROLES[name], ...(name === 'drums' ? { perc: true } : {}), ...(p.atTurns ? { at: 'turn', often: p.often ?? 0.6 } : {}),
-    ...(p.every ? { every: p.every } : {}), ...(p.when ? { when: [...p.when] } : {}), ...(p.recordings?.length ? { keys: p.recordings.map(recording) } : { range: midi(p.range || ['C2', 'C4']), secs: p.seconds ?? 5 }), ...(p.anyTone ? { tones: 'any' } : {}), ...(p.busy !== undefined ? { busy: p.busy } : {}), ...(p.room ? { room: [...p.room] } : {}) }));
+  const guests = f.roles.filter((r) => GUESTS.includes(r.role) && !r.set && r.places.length).map(({ role: name, plays: p }) => ({ layer: ROLES[name], ...(name === 'drums' || p.withDrums ? { perc: true } : {}), ...(p.answersThunder ? { thunder: true } : {}), ...(p.aside ? { aside: true } : {}), ...(p.atTurns ? { at: 'turn', often: p.often ?? 0.6 } : {}),
+    ...(p.every ? { every: p.every } : {}), ...(p.when ? { when: [...p.when] } : {}), ...(p.recordings?.length ? { keys: p.recordings.map(recording) } : { range: midi(p.range || ['C2', 'C4']), secs: p.seconds ?? 5 }), ...(p.anyTone ? { tones: 'any' } : {}), ...(p.busy !== undefined ? { busy: p.busy } : {}), ...(name === 'drums' && p.fadeIn ? { bloom: p.fadeIn } : {}), ...(p.room ? { room: [...p.room] } : {}) }));
   if (guests.length) m.guests = guests;
-  if (f.sets.length) m.sets = f.sets.map((s, i) => { const mine = f.roles.filter((r) => r.set === s.id && r.places.length); return { id: s.id, label: s.label, ...(mine.length ? { places: Object.fromEntries(mine.map((r) => [ROLES[r.role], altName(ROLES[r.role], i)])) } : {}) }; });
+  if (f.percussion.hits) m.hits = f.percussion.hits.map((h) => ({ name: h.name, notes: h.keys.map(noteNumber), secs: h.seconds, vel: [...h.velocity], when: [...h.when], chance: h.chance, apart: h.apart, hour: h.hour, ...(h.rare ? { rare: true } : {}), ...(h.bloom ? { bloom: h.bloom } : {}), ...(h.second ? { second: [...h.second] } : {}), ...(h.run ? { run: { every: [...h.run.every], secs: [...h.run.seconds] } } : {}) }));
+  if (f.percussion.beat) { const { velocity, ...parts } = f.percussion.beat; m.beatKit = { vel: velocity, ...Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v.map(noteNumber)])) }; }
   // the song's places, by layer: a second place is a copy that takes turns with the first (legato.js)
   m.places = [];
+  const nameOf = (r, i) => m.places[r.places[0] - 1] || altName(ROLES[r.role], i);
   for (const r of f.roles) {
-    const i = r.set ? f.sets.findIndex((s) => s.id === r.set) : 0, l = r.set ? altName(ROLES[r.role], i) : ROLES[r.role];
+    const l = r.set ? r.places.length && nameOf(r, f.sets.findIndex((s) => s.id === r.set)) : ROLES[r.role];
     r.places.forEach((p, k) => { m.places[p - 1] = k ? `${l}2` : l; });
   }
+  if (f.sets.length) m.sets = f.sets.map((s, i) => { const mine = f.roles.filter((r) => r.set === s.id && r.places.length); const own = Object.fromEntries(mine.filter((r) => ['line', 'keys'].includes(ROLES[r.role]) && (r.plays.range || r.plays.velocity)).map(({ role, plays: p }) => [ROLES[role], { ...(p.range ? { range: midi(p.range) } : {}), ...(p.velocity ? { vel: p.velocity } : {}), ...(p.breath ? { solo: { breath: [...p.breath], silence: [...(p.silence || [3, 9])] } } : {}) }]));
+    return { id: s.id, label: s.label, ...(s.share !== undefined ? { share: s.share } : {}), ...(mine.length ? { places: Object.fromEntries(mine.map((r) => [ROLES[r.role], nameOf(r, i)])) } : {}), ...(Object.keys(own).length ? { plays: own } : {}) }; });
   for (let i = 0; i < m.places.length; i++) m.places[i] ??= '-';
   // the numbers
   const bed = plays('bed'), t = f.form.tide, strike = {}, touch = {}, single = [1.8, 58];
-  for (const l of ['line', 'dark', 'bells', 'keys', 'low', 'steel', 'double']) if (plays(ROLE_OF[l]).fadeIn) strike[l] = plays(ROLE_OF[l]).fadeIn;
+  for (const l of ['line', 'dark', 'bells', 'keys', 'low', 'steel', 'double', 'chime']) if (plays(ROLE_OF[l]).fadeIn) strike[l] = plays(ROLE_OF[l]).fadeIn;
   for (const l of [...TOUCHED, 'pad']) touch[l] = plays(ROLE_OF[l]).touch || single;
   m.sets?.forEach((s) => { for (const [l, name] of Object.entries(s.places || {})) touch[name] = f.roles.find((r) => r.set === s.id && ROLES[r.role] === l).plays.touch || single; });
   m.feel = { fadeIn: bed.fadeIn ?? 2.4, fadeCounts: bed.fadeCounts ?? bed.fadeIn ?? 2.4, swell: [...f.form.swell.level], opens: [...f.form.swell.tone], strike, touch, tide: { big: t.big, small: t.small, smallChance: t.smallChance, bigHeight: t.bigHeight, smallHeight: t.smallHeight, risen: t.risen, crest: t.crest, bend: t.bend, rest: t.rest },
@@ -2327,12 +2317,12 @@ function moodOf(f) {
 const pieceOf = (f, born = 0) => G.asPiece({ dna: f.piece.strand, tables: f.piece.tables, mood: f.id, name: f.piece.name || f.name, key: f.piece.key, mode: f.piece.mode, set: f.piece.set, born });
 
 const uncut = ({ cutHz, hiCutHz, ...eq }) => ({ ...(cutHz > 20 ? { cutHz } : {}), ...(hiCutHz < 20000 ? { hiCutHz } : {}), ...eq });
-/** The song, for Rig's songs.make (SONGMAKE.md). */
+/** The song, for Rig's songs.make (SONGMAKE.md), which wants an instrument's id with its type in front. */
 function songOf(f) {
   const last = Math.max(0, ...f.roles.flatMap((r) => r.places)), places = [];
   for (let n = 1; n <= last; n++) {
     const r = f.roles.find((x) => x.places.includes(n));
-    places.push(r ? { instrument: r.instrument.map(({ pack, ...w }) => w), ...r.sound, eq: uncut(r.sound.eq) } : { instrument: [{ kind: 'other' }], empty: true });
+    places.push(r ? { instrument: r.instrument.map(({ pack, ...w }) => (/^user:/.test(w.id || '') ? { ...w, id: `sampler:${w.id}` } : w)), ...r.sound, eq: uncut(r.sound.eq) } : { instrument: [{ kind: 'other' }], empty: true });
   }
   const say = f.roles.flatMap((r) => r.places.map((p, k) => [p, `${p} ${r.role}${r.set ? ` (${f.sets.find((s) => s.id === r.set)?.label || r.set})` : ''}${k ? ', second copy' : ''}`])).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   return { name: `Ambient · ${f.name}`, song: { key: `${f.harmony.key}${f.harmony.mode === 'minor' ? 'm' : ''}`, volume: f.volume, notes: `For the Ambient plugin. Places: ${say.join('; ')}. The copies take turns, so that long tones never stop. Change sounds and levels freely, copies alike; keep the order.`.slice(0, 2000), places, fx: f.fx } };
@@ -2366,7 +2356,7 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
   const places = (l) => [layers.indexOf(l), layers.indexOf(`${l}2`)].filter((i) => i >= 0).map((i) => i + 1);
   const guests = Object.fromEntries((m.guests || []).map((g) => [g.layer, g]));
   const has = { pad: { fadeIn: f.fadeIn, fadeCounts: f.fadeCounts }, air: { opens: m.high ? 'in rests' : layers.includes('air') ? 'always' : 'never', ...(m.held ? { overlaps: true } : {}) }, drone: { ...(m.noDrone ? { silent: true } : {}) },
-    line: m.solo ? { breath: m.solo.breath, silence: m.solo.silence } : {}, gesture: m.solo?.gestures ? { often: m.solo.often, recordings: m.solo.gestures.map(unrecord) } : {}, dark: m.solo?.dark ? { under: m.solo.dark.under, range: names(m.solo.dark.range) } : {} };
+    line: m.line === null ? { silent: true } : m.solo ? { breath: m.solo.breath, silence: m.solo.silence } : {}, gesture: m.solo?.gestures ? { often: m.solo.often, recordings: m.solo.gestures.map(unrecord) } : {}, dark: m.solo?.dark ? { under: m.solo.dark.under, range: names(m.solo.dark.range) } : {} };
   const role = (l, place, set) => {
     const g = guests[l], s = sounds[place], plays = {};
     if (!set) {
@@ -2375,7 +2365,11 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
       if (m.lead[l] !== undefined) plays.arrives = m.lead[l];
       if (f.strike[l]) plays.fadeIn = f.strike[l];
       Object.assign(plays, has[l]);
-      if (g) Object.assign(plays, less({ range: g.range && names(g.range), often: g.at === 'turn' ? g.often : undefined, every: g.every, when: g.when, atTurns: g.at === 'turn' || undefined, seconds: g.secs, busy: g.busy, room: g.room, anyTone: g.tones === 'any' || undefined, recordings: g.keys?.map(unrecord) }, {}));
+      if (g) Object.assign(plays, less({ range: g.range && names(g.range), often: g.at === 'turn' ? g.often : undefined, every: g.every, when: g.when, atTurns: g.at === 'turn' || undefined, seconds: g.secs, busy: g.busy, fadeIn: g.bloom, room: g.room, anyTone: g.tones === 'any' || undefined, withDrums: (g.perc && l !== 'strike') || undefined, answersThunder: g.thunder, aside: g.aside, recordings: g.keys?.map(unrecord) }, {}));
+    }
+    else { // a set's voice or answer: its own range, stroke and breath
+      const p = sets.find((x) => x.id === set)?.plays?.[l];
+      if (p) Object.assign(plays, less({ range: p.range && names(p.range), velocity: p.vel, breath: p.solo?.breath, silence: p.solo?.silence }, {}));
     }
     if (f.touch[place]) plays.touch = [...f.touch[place]];
     const out = { role: ROLE_OF[l], ...(set ? { set } : {}), places: places(place), instrument: [], plays };
@@ -2388,17 +2382,18 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
     } else out.empty = empty[ROLE_OF[l]] || 'not in this mood';
     roles.push(out);
   };
-  const seen = new Set(), alt = new Map(sets.flatMap((s) => Object.entries(s.places || {}).map(([l, name]) => [name, [l, s.id]])));
-  for (const l of layers) { const k = l.replace(/2$/, ''); if (!seen.has(k)) { seen.add(k); if (alt.has(k)) role(alt.get(k)[0], k, alt.get(k)[1]); else role(k, k); } }
+  const seen = new Set(), alt = new Map();
+  for (const s of sets) for (const [l, name] of Object.entries(s.places || {})) alt.set(name, [...(alt.get(name) || []), [l, s.id]]);
+  for (const l of layers) { const k = l.replace(/2$/, ''); if (!seen.has(k)) { seen.add(k); if (alt.has(k)) for (const [x, set] of alt.get(k)) role(x, k, set); else role(k, k); } }
   for (const l of LAYERS) if (!seen.has(l)) role(l, l);
   const file = {
     format: FORMAT, version: VERSION, rules: RULES, tables: TABLES, id: m.id, name: m.label, about, play: { busy, melody },
     harmony: { key: PC_NAMES[m.home.tonic], mode: m.home.mode, movement: m.chords, style: m.style, homeColour: m.homeColour, darkens: m.shadow, scales: m.scales, bassRange: names(m.bass), chordSeconds: m.chordSec, pulseSeconds: m.beat, barBeats: m.bar, swing: m.swing, loops: m.loops },
-    arc: m.arc && { base: m.arc.base, tunes: Object.entries(m.arc.lines).map(([name, notes]) => ({ name, notes })), stages: m.arc.stages.map((x) => ({ name: x.name, chords: x.chords, seconds: x.secs, full: x.full, ground: x.ground, bed: x.pad, strings: x.strings, sings: x.line, answers: x.answer, octaves: x.octaves, doubled: x.double, arrival: x.arrival, strength: x.soft })) },
+    arc: m.arc && { base: m.arc.base, tunes: Object.entries(m.arc.lines).map(([name, notes]) => ({ name, notes })), stages: m.arc.stages.map((x) => ({ name: x.name, chords: x.chords, seconds: x.secs, full: x.full, ground: x.ground, bed: x.pad, strings: x.strings, sings: x.line, answers: x.answer, octaves: x.octaves, doubled: x.double, arrival: x.arrival, fullest: x.top, lent: x.lent, weather: x.weather?.[0], weather2: x.weather?.[1], strength: x.soft })) },
     form: { manner: m.texture, fadeIn: m.fadeIn, looseness: m.humanMs / 1000, tide: { pace: m.pace ?? 1, ...f.tide }, swell: { level: f.swell, tone: f.opens } },
     melody: { hands: m.hands, answeredBy: ROLE_OF[m.partner], gaps: m.lineRare ?? 1, from: m.talkFrom ?? 0, longest: m.short ?? 9, slower: m.lineSlow ?? 1, ...f.melody },
-    quiet: { figures: m.every ? 'now and then' : 'with the chords', figureEvery: m.every, ...f.quiet }, percussion: { amount: m.perc || 'off', ...f.percussion },
-    weather: { ...w, beds: w.beds.map((b) => ({ where: 'around', ...b })), answers: f.answers }, volume, fx, sets: sets.map(({ id, label }) => ({ id, label })), roles,
+    quiet: { figures: m.steady ? 'a steady pulse' : m.every ? 'now and then' : 'with the chords', figureEvery: m.every, single: m.single, ...f.quiet }, percussion: { amount: m.perc || 'off', ...f.percussion, hits: m.hits?.map((h) => ({ name: h.name, keys: h.notes.map(noteName), seconds: h.secs, velocity: h.vel, when: h.when, chance: h.chance, apart: h.apart, hour: h.hour, rare: h.rare, bloom: h.bloom, second: h.second, run: h.run && { every: h.run.every, seconds: h.run.secs } })), beat: m.beatKit && Object.fromEntries(Object.entries(m.beatKit).map(([k, v]) => (k === 'vel' ? ['velocity', v] : [k, v.map(noteName)]))) },
+    weather: { ...w, beds: w.beds.map((b) => ({ where: 'around', ...b })), answers: f.answers }, volume, fx, sets: sets.map(({ id, label, share }) => ({ id, label, share })), roles,
     newPieces: { motifs: { sparkle: m.motifs.bells, answer: m.motifs.keys }, strand: m.alleles },
     piece: { name: piece.name, strand: piece.dna, tables: piece.tables, key: piece.key, mode: piece.mode, set: piece.set, seed, settings },
   };
@@ -2563,14 +2558,15 @@ function show(v, s) {
     case 'codons': return v.join(' ');
     case 'where': return showWhere(v);
     case 'wish': return showWish(v);
-    case 'set': return `${v.label} (${v.id})`;
+    case 'hit': return [v.name, `keys ${v.keys.join(' ')}`, `for ${v.seconds} s`, `velocity ${v.velocity[0]} to ${v.velocity[1]}`, `at ${v.when.join(', ')}`, `chance ${showNum(v.chance, s.fields.chance)}`, `apart ${v.apart} s`, `at most ${v.hour} an hour`, ...(v.rare ? ['rare'] : []), ...(v.bloom ? [`blooms ${v.bloom} s`] : []), ...(v.second ? [`second after ${v.second[0]} to ${v.second[1]} s`] : []), ...(v.run ? [`repeats every ${v.run.every[0]} to ${v.run.every[1]} s for ${v.run.seconds[0]} to ${v.run.seconds[1]} s`] : [])].join('; ');
+    case 'set': return `${v.label} (${v.id})${v.share === undefined ? '' : `, ${+(v.share * 100).toFixed(2)} % of the time`}`;
     case 'tune': { // chord by chord, each note 'beat step length'
       const by = [];
       for (const [c, b, st, d] of v.notes) (by[c] ||= []).push(`${b} ${st} ${d}`);
       return `${v.name}: ${Array.from(by, (x) => (x ? x.join(', ') : '-')).join(' | ')}`;
     }
     case 'stage': return [v.name, `chords ${v.chords}`, `seconds ${v.seconds.join(' ')}`, `full ${show(v.full, s.fields.full)}`, `ground ${v.ground}`, ...['bed', 'strings'].filter((k) => v[k]).map((k) => `${k} ${v[k][0]} from ${noteName(v[k][1])} to ${noteName(v[k][2])}`), ...(v.sings ? [`sings ${v.sings}`] : []), ...(v.answers ? [`answers ${v.answers}`] : []),
-      ...(v.strength !== undefined ? [`strength ${v.strength}`] : []), ...(v.octaves ? ['in octaves'] : []), ...(v.doubled ? ['doubled'] : []), ...(v.arrival ? ['the arrival'] : [])].join('; ');
+      ...(v.strength !== undefined ? [`strength ${v.strength}`] : []), ...(v.octaves ? ['in octaves'] : []), ...(v.doubled ? ['doubled'] : []), ...(v.arrival ? ['the arrival'] : []), ...(v.fullest ? ['the fullest'] : []), ...(v.lent ? ['strings on the doubling'] : []), ...(v.weather ? [`first sound ${show(v.weather, s.fields.weather)}`] : []), ...(v.weather2 ? [`second sound ${show(v.weather2, s.fields.weather2)}`] : [])].join('; ');
     case 'bed': return `${v.id} at ${showNum(v.level, s.fields.level)}${v.where !== undefined ? `, where: ${showWhere(v.where)}` : ''}`;
     case 'band': return `${v.type} ${v.db > 0 ? '+' : ''}${v.db} dB at ${showNum(v.hz, s.fields.hz)}, q ${v.q}${v.on ? '' : ', off'}`;
     case 'recording': return [`${v.on} for ${v.seconds} s`, ...(v.holds ? [`holds ${v.holds.join(' ')}`] : []), ...(v.then ? [`then ${v.then}`] : []), ...(v.inKey ? [`in ${v.inKey}`] : [])].join('; ');
@@ -2602,20 +2598,41 @@ function read(t, s) {
       for (const [c, part] of m[2].split('|').slice(0, 40).entries()) for (const x of part.split(',').slice(0, 40)) { if (/^\s*-?\s*$/.test(x)) continue; const n = x.trim().split(/\s+/).map(Number); if (n.length !== 3 || n.some((y) => !Number.isFinite(y))) return undefined; notes.push([c, n[0], n[1], n[2]]); }
       return { name: m[1].trim(), notes };
     }
+    case 'hit': {
+      const [name, ...rest] = w.split(/\s*;\s*/), out = { name }, n = (x) => (x.match(new RegExp(NUM, 'g')) || []).map(toNum);
+      for (const x of rest) {
+        const v = n(x);
+        if (/^rare$/i.test(x)) out.rare = true;
+        else if (/^keys /i.test(x)) out.keys = x.slice(5).trim().split(/\s+/);
+        else if (/^at most /i.test(x)) [out.hour] = v;
+        else if (/^at /i.test(x)) out.when = x.slice(3).split(/\s*,\s*/);
+        else if (/^for /i.test(x)) [out.seconds] = v;
+        else if (/^velocity /i.test(x)) out.velocity = v;
+        else if (/^chance /i.test(x)) out.chance = readNum(x.slice(7), s.fields.chance);
+        else if (/^apart /i.test(x)) [out.apart] = v;
+        else if (/^blooms /i.test(x)) [out.bloom] = v;
+        else if (/^second after /i.test(x)) out.second = v;
+        else if (/^repeats every /i.test(x) && v.length === 4) out.run = { every: v.slice(0, 2), seconds: v.slice(2) };
+        else return undefined;
+      }
+      return Object.values(out).some((x) => x === undefined || x === null) ? undefined : out;
+    }
     case 'stage': {
       const [name, ...rest] = w.split(/\s*;\s*/), out = { name };
       for (const x of rest) {
-        const m = /^(chords|seconds|full|ground|bed|strings|sings|answers|strength)\s+(.+)$/i.exec(x), k = m && m[1].toLowerCase();
-        if (/^in octaves$/i.test(x)) out.octaves = true; else if (/^doubled$/i.test(x)) out.doubled = true; else if (/^the arrival$/i.test(x)) out.arrival = true;
+        const m = /^(chords|seconds|full|ground|bed|strings|sings|answers|strength|first sound|second sound)\s+(.+)$/i.exec(x), k = m && m[1].toLowerCase();
+        if (/^in octaves$/i.test(x)) out.octaves = true; else if (/^doubled$/i.test(x)) out.doubled = true; else if (/^the arrival$/i.test(x)) out.arrival = true; else if (/^the fullest$/i.test(x)) out.fullest = true; else if (/^strings on the doubling$/i.test(x)) out.lent = true;
         else if (!k) return undefined;
         else if (k === 'seconds') out.seconds = m[2].split(/\s+/).map(Number);
         else if (k === 'full') out.full = read(m[2], s.fields.full);
+        else if (k === 'first sound') out.weather = read(m[2], s.fields.weather);
+        else if (k === 'second sound') out.weather2 = read(m[2], s.fields.weather2);
         else if (k === 'bed' || k === 'strings') { const y = /^(\d+) from (\S+) to (\S+)$/i.exec(m[2]); if (!y) return undefined; out[k] = [Number(y[1]), noteNumber(y[2]), noteNumber(y[3])]; }
         else out[k] = k === 'strength' ? Number(m[2]) : m[2];
       }
       return Object.values(out).some((x) => x === undefined || Number.isNaN(x)) ? undefined : out;
     }
-    case 'set': { const m = /^(.*?)\s*\(([^()]*)\)$/.exec(w); return m ? { id: m[2], label: m[1] } : { id: w, label: w }; }
+    case 'set': { const m = /^(.*?)\s*\(([^()]*)\)(?:\s*,\s*([\d.]+)\s*%.*)?$/.exec(w); return m ? { id: m[2], label: m[1], ...(m[3] ? { share: Math.round(Number(m[3]) * 100) / 10000 } : {}) } : { id: w, label: w }; }
     case 'bed': {
       const [head, pos] = w.split(/,\s*where:?\s+/), m = /^(.*?)(?:\s+at\s+(.+))?$/i.exec(head), level = m[2] === undefined ? 1 : readNum(m[2], s.fields.level);
       if (level === null) return undefined;
@@ -2822,13 +2839,13 @@ const LETTERS = 'ACGT';
 
 /** Genes in strand order. `row` is only where the window draws them: one thread in two runs. */
 const GENES = Object.freeze([
-  { id: 'harmony', name: 'Harmony', codons: 8, row: 0, about: 'the chords, in order' },
-  { id: 'time', name: 'Time', codons: 3, row: 0, about: 'how long chords last, and the pulse' },
-  { id: 'pad', name: 'Pad', codons: 4, row: 0, about: 'how the long notes swell' },
-  { id: 'bells', name: 'Bells', codons: 6, row: 1, about: 'the small bright tune' },
-  { id: 'keys', name: 'Keys', codons: 5, row: 1, about: 'a softer second tune' },
-  { id: 'drone', name: 'Drone', codons: 2, row: 1, about: 'the low held note' },
-  { id: 'space', name: 'Space', codons: 4, row: 1, about: 'rests and breathing room' },
+  { id: 'harmony', name: 'Chords', codons: 8, row: 0, about: 'one chord a cord, played in this order' },
+  { id: 'time', name: 'Timing', codons: 3, row: 0, about: 'how long a chord lasts, the pace, how loosely it is played' },
+  { id: 'pad', name: 'Pad', codons: 4, row: 0, about: 'the long soft notes: how high, how full, how they swell' },
+  { id: 'bells', name: 'Bells', codons: 6, row: 1, about: 'the small bright tune, note by note, and how often it comes' },
+  { id: 'keys', name: 'Keys', codons: 5, row: 1, about: 'a softer second tune, and how often it comes' },
+  { id: 'drone', name: 'Bass', codons: 2, row: 1, about: 'the low note under everything' },
+  { id: 'space', name: 'Room', codons: 4, row: 1, about: 'silences, echoes, and how much things change' },
 ]);
 
 /** One entry per codon: {gene, i, g (gene index), row}. */
@@ -2878,62 +2895,14 @@ function difference(a, b) {
   return out;
 }
 
+/** A gene as one says it. */
+const word = (gene) => GENES.find((x) => x.id === gene).name.toLowerCase();
+
 /** A relative's difference from the playing one: "differs in bells, pad, space", the most changed first. */
 function differenceWords(a, b) {
   const d = difference(a, b).sort((x, y) => y.changed / y.of - x.changed / x.of);
-  return d.length ? `differs in ${d.map((x) => x.gene).join(', ')}` : 'has the same strand';
+  return d.length ? `differs in ${d.map((x) => word(x.gene)).join(', ')}` : 'has the same strand';
 }
 
-return { LETTERS, GENES, CODONS, HALF, partner, codonIndex, codonValue, codonText, codonValues, difference, differenceWords };
-})();
-
-// ──────────── window/js/knots.js ────────────
-AmbientLib['knots'] = (() => {
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-//
-// How a letter looks: four knots, each with its own outline as well as its own dye, so colour is never the only sign.
-// A is a tight wedge, C an open crescent, G a full round, T a toggle. Drawn the same on the strand and in miniature.
-
-const P = {};
-function paths() {
-  if (P.done) return P;
-  const a = new Path2D('M0-9.5C2.6-6 7.4 1.6 9.4 6.2 6 9.6-6 9.6-9.4 6.2-7.4 1.6-2.6-6 0-9.5Z');
-  const c = new Path2D('M6.6-7.6A9.6 9.6 0 1 0 6.6 7.6 6.6 6.6 0 0 1 6.6-7.6Z');
-  const g = new Path2D('M0-9.2C5.6-9.2 9.4-5 9.4 0S5.6 9.2 0 9.2-9.4 5-9.4 0-5.6-9.2 0-9.2Z');
-  const t = new Path2D('M-8-4.6C-3-5.6 3-5.6 8-4.6 11.4-3.6 11.4 3.6 8 4.6 3 5.6-3 5.6-8 4.6-11.4 3.6-11.4-3.6-8-4.6Z');
-  // the winding: a few turns of thread across each knot
-  const turns = [
-    new Path2D('M-4.6-.6C-1.6 1 1.6 1 4.6-.6M-7 3.4C-2.4 5.6 2.4 5.6 7 3.4'),
-    new Path2D('M-9-2.6-3.4-1.2M-8.4 3.6-3.2 1.9M-3.4-8.6-1.2-4.6M-3.4 8.6-1.2 4.6'),
-    new Path2D('M-8-4C-3-1 3-1 8-4M-9.2.8C-3.6 3.8 3.6 3.8 9.2.8M-6.8 5.6C-2.4 7.6 2.4 7.6 6.8 5.6'),
-    new Path2D('M-5-5-4 5M0-5.3 0 5.3M5-5 4 5'),
-  ];
-  Object.assign(P, { done: true, shape: [a, c, g, t], turns });
-  return P;
-}
-
-/**
- * @param {CanvasRenderingContext2D} ctx at (0,0) = the knot's middle, in knot units (about 20 across)
- * @param {number} letter 0–3
- * @param {{dye: string[], lit: string[], deep: string[]}} look
- * @param {number} level 0–1: how much it is sounding
- */
-function drawKnot(ctx, letter, look, level) {
-  const { shape, turns } = paths();
-  ctx.fillStyle = look.dye[letter];
-  ctx.fill(shape[letter]);
-  if (level > 0.01) {
-    const was = ctx.globalAlpha;
-    ctx.globalAlpha = was * Math.min(1, level);
-    ctx.fillStyle = look.lit[letter];
-    ctx.fill(shape[letter]);
-    ctx.globalAlpha = was;
-  }
-  ctx.strokeStyle = look.deep[letter];
-  ctx.lineWidth = 1.1;
-  ctx.lineCap = 'round';
-  ctx.stroke(turns[letter]);
-}
-
-return { drawKnot };
+return { LETTERS, GENES, CODONS, HALF, partner, codonIndex, codonValue, codonText, codonValues, difference, word, differenceWords };
 })();

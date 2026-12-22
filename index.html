@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://ryanmye.github.io/ambient/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Four dyed cloths on a line, lit from behind: rain, a low sun, a night sky, an alley of lit signs.">
+<meta property="og:image:alt" content="Dyed cloths on a line, lit from behind: rain, a low sun, a flower, a moon, a red lantern, a cave, a planet with a ring, a burning edge over blue.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#131210">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,14 +23,12 @@
   document.documentElement.classList.add('js');
   try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { /* stays dark */ }
 </script>
-<script src="js/ambient-lib.js" defer></script>
+<script src="js/ambient-look.js" defer></script>
 <script src="js/looks.js" defer></script>
 <script src="js/moods-copy.js" defer></script>
 <script src="js/air.js" defer></script>
 <script src="js/cloth.js" defer></script>
 <script src="js/player.js" defer></script>
-<script src="js/mood-text.js" defer></script>
-<script src="js/strand.js" defer></script>
 <script src="js/breath.js" defer></script>
 <script src="js/page.js" defer></script>
 </head>
@@ -41,12 +39,13 @@
 <header class="top">
   <a class="brand" href="#listen" data-name>Ambient</a>
   <nav aria-label="Page">
-    <a href="#strand">Strands</a>
+    <a href="#moods">Moods</a>
+    <a href="#window">The window</a>
     <a href="#text">Mood files</a>
     <a href="#get">Download</a>
     <a class="rig" href="https://ryanmye.github.io/worship-rig/">Worship Rig</a>
   </nav>
-  <button class="theme" type="button" id="theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg><span>Light</span></button>
+  <button class="theme" type="button" id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg><span>As the mood</span></button>
 </header>
 
 <main>
@@ -67,8 +66,31 @@
 <section class="what" aria-labelledby="what-h">
   <h2 id="what-h">You choose a mood and it goes on for as long as you leave it. One soft chord holds underneath, a few notes
     cross it now and then, and in some moods there is weather: rain, wind in the trees, a city a long way off.</h2>
-  <p>What you hear on this page is short: a few recordings of two minutes or so, going round. The real thing doesn't go round. It
+  <p>What you hear on this page is short: recordings of two minutes or so, going round. The real thing doesn't go round. It
     makes itself up as it goes, and doesn't come back to the same place.</p>
+</section>
+
+<section class="moods" id="moods" aria-labelledby="others-n">
+  <h2 id="others-n">More in the plugin</h2>
+  <ul id="others"></ul>
+</section>
+
+<section class="window" id="window" aria-labelledby="window-h">
+  <div class="head">
+    <h2 id="window-h">Every mood is a world of its own</h2>
+    <p>In the plugin a mood fills the whole window: its colours, its air, its picture. The cords that hang there are the piece. When a note
+      sounds, its cord swings. Pull one, and the music follows.</p>
+  </div>
+  <figure>
+    <video id="film" muted loop playsinline preload="none" poster="film.jpg" width="960" height="664" aria-label="The plugin's window. Cords with coloured knots hang on two threads in a light green world and sway; a hand passes through them and they swing. A list of moods opens, Alley is chosen, and the whole window turns black and neon red."><source src="film.mp4" type="video/mp4"></video>
+    <figcaption><span>The real window, filmed without sound.</span> <button type="button" id="film-go">Play the film</button></figcaption>
+  </figure>
+  <dl>
+    <div><dt>All around you</dt><dd>With Surround on, the tones, the rain and the thunder each come from a place of their own. For headphones or two
+      speakers.</dd></div>
+    <div><dt>Far drums, if you like</dt><dd>Wood, stone, small metals, soft and only now and then. One switch, and there are none.</dd></div>
+    <div><dt>It brings its own songs</dt><dd>Pick a mood and press Start: the song it needs is put in your library. There is nothing to set up.</dd></div>
+  </dl>
 </section>
 
 <section class="breath" aria-labelledby="breath-h">
@@ -102,7 +124,7 @@
     <div class="genes" id="genes"></div>
   </div>
   <p class="small">Pulling a cord doesn't change what you hear on this page: that is a recording. In the plugin the music follows
-    your hand, and there you can also let a strand change a little by itself, cross two of them, and keep the ones you like.</p>
+    your hand, and there you can also vary a piece a little, blend two of them, and keep the ones you like.</p>
 </section>
 
 <section class="text" id="text" aria-labelledby="text-h">
@@ -128,94 +150,87 @@
 <section class="get" id="get" aria-labelledby="get-h">
   <h2 id="get-h">Put it on your Mac</h2>
   <div>
-    <p class="needs">Runs inside Worship Rig on a Mac (2.4 or later).</p>
+    <p class="needs">Runs inside Worship Rig on a Mac (<span data-needs>2.5</span> or later).</p>
     <p>Worship Rig is a free app for playing pads and keys. <span data-name>Ambient</span> lives in a tab of it, plays by itself, and steps
       back when you play.</p>
-    <!-- Which of the two is shown, and the link, come from "download" in site.json (tools/sync.mjs). -->
+    <!-- Which of these is shown, and the links, come from site.json (tools/sync.mjs): "catalogue" true: Rig's own list first; else
+         "download"; else soon. -->
     <div data-when="soon" hidden>
       <p class="almost">The download is almost here.</p>
       <p>Until then you can listen, and <a href="https://ryanmye.github.io/worship-rig/">have a look at Worship Rig</a>.</p>
     </div>
-    <div data-when="out">
-      <p class="act"><a class="btn" id="get-it" href="https://github.com/ryanmye/ambient/releases/download/v1.0.0/Ambient-1.0.0.zip">Download for Mac</a>
-        <a class="btn quiet" href="https://ryanmye.github.io/worship-rig/">Get Worship Rig</a></p>
+    <div data-when="catalogue" hidden>
       <ol>
-        <li>Install Worship Rig 2.4 or later, if you don't have it.</li>
-        <li>Download <span data-name>Ambient</span> (167 MB) and open the zip.</li>
-        <li>In Worship Rig, open Settings › Sounds &amp; Samples and press Open folder under My Samples. Drag the folder “Ambient sounds” into it,
-          then press Rescan.</li>
-        <li>Open Settings › Plugins, go to “Add a plugin from a folder” and choose the folder “Ambient”. Read what it may do and press Enable.</li>
+        <li>Get <a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a> <span data-needs>2.5</span> or later, if you don't have it.</li>
+        <li>In Worship Rig, open Settings › Plugins. Under Available, find <span data-name>Ambient</span> and press Install. Read what it may do and press
+          Enable.</li>
         <li>Open the <span data-name>Ambient</span> tab beside your setlist, pick a mood and press Start.</li>
       </ol>
-      <p class="small">Free for any noncommercial use. It comes with free sounds of its own. Some pieces on this page were recorded with extra
-        ones that aren't in it; they say so when they play.</p>
+      <p>That is all. It plays at once, on Worship Rig's own instruments, and new versions come through the same list.</p>
+      <h3>The free sounds, if you want them</h3>
+      <p>With them every mood has instruments of its own: a bamboo flute, a harp, bells of stone, a computed choir.
+        <a href="sounds.html">Where they come from</a>.</p>
+      <p class="act"><a class="btn" id="get-sounds">Download the sounds</a></p>
+      <ol>
+        <li>Open the zip.</li>
+        <li>In Worship Rig, open Settings › Sounds &amp; Samples and press Open folder under My Samples. Drag the folder “Ambient sounds” into
+          it, then press Rescan.</li>
+        <li>In the <span data-name>Ambient</span> tab, press Make the songs. The moods you already have get the new sounds too.</li>
+      </ol>
+      <details>
+        <summary>Another way: by hand</summary>
+        <p><a id="get-zip">Download <span data-name>Ambient</span></a> as a zip and open it. In Settings › Plugins, go to “Add a plugin from a folder”, press Choose
+          folder… and pick the folder “Ambient”. Read what it may do and press Enable. The folder “Ambient sounds” beside it goes where
+          the steps above say.</p>
+      </details>
     </div>
+    <div data-when="folder">
+      <p class="act"><a class="btn" id="get-it" href="https://github.com/ryanmye/ambient/releases/download/v1.1.0/Ambient-1.1.0.zip">Download for Mac</a>
+        <a class="btn quiet" href="https://ryanmye.github.io/worship-rig/">Get Worship Rig</a></p>
+      <ol>
+        <li>Install Worship Rig <span data-needs>2.5</span> or later, if you don't have it.</li>
+        <li>Download <span data-name>Ambient</span> and open the zip.</li>
+        <li>In Worship Rig, open Settings › Plugins, go to “Add a plugin from a folder”, press Choose folder… and pick the folder “Ambient”. Read what it
+          may do and press Enable.</li>
+        <li>In Worship Rig, open Settings › Sounds &amp; Samples and press Open folder under My Samples. Drag the folder “Ambient sounds” into
+          it, then press Rescan.</li>
+        <li>Open the <span data-name>Ambient</span> tab beside your setlist, pick a mood and press Start.</li>
+      </ol>
+      <p class="small">Without step 4 it plays too, on Worship Rig's own instruments.</p>
+    </div>
+    <p class="small">Free for any noncommercial use. Some pieces on this page were recorded with extra sounds that aren't in the download; they say so
+      when they play.</p>
   </div>
 </section>
 
 <section class="credits" id="credits" aria-labelledby="credits-h">
   <h2 id="credits-h">Thanks</h2>
   <div>
-    <p>To the people who stood still outdoors with a microphone and gave the recordings away. In Rain you hear light rain
-      by Felix Blume, in Veracruz, Mexico. In Alley it is rain on a shutter box in Paris by Yponomeutaneko !, and Tokyo from a rooftop by
-      OR poiesis. The far thunder in both is by J. Job, for the US National Park Service. The recordings were trimmed, filtered and levelled, and the
-      long ones joined end to beginning.</p>
+    <p>To the people who stood still outdoors with a microphone and gave the recordings away, and to those who opened their instruments
+      to everyone. What you hear on this page:</p>
     <ul>
-        <li><b>Tokyo hum from a skyline roof</b>: <a href="https://archive.org/details/aporee_20428_23750">“mori tower, skydeck, roppongi, tokyo - 54th floor tokyo soundscape”</a> by OR poiesis (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)</li>
-        <li><b>Far train horn</b>: <a href="https://archive.org/details/aporee_72768_84957">“León, Guanajuato, Mexico - 340 meters from the train.”</a> by Ed Visoso (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)</li>
-        <li><b>Iron gate in an empty building</b>: <a href="https://archive.org/details/aporee_19898_23158">“Punto Franco Nord, Trieste, Italy - wind moves iron gate”</a> by udo noll (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)</li>
-      </ul>
-    <p>The bamboo flute in Alley is played by Iburozan (<a href="https://archive.org/details/Iwashimizu">“Iwashimizu”</a>, CC0). The darker flute and the
-      zithers around it are played by musicians of the
-      <a href="https://www.gugak.go.kr/digitaleum/">National Gugak Center</a> (국립국악원), “Digital sounds of Korean traditional
-      instruments”, <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01">KOGL Type 1</a>, among them 윤다영 (gayageum) and 박종현 (daegeum); one steel string comes from the
-      <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a> (CC0). The Center doesn't sponsor this.</p>
-    <details>
-      <summary>All 40 outdoor recordings</summary>
-      <ul>
-        <li><b>Rain on leaves</b>: <a href="https://archive.org/details/aporee_48133_54753">“Telaya, Veracruz, Mexico - Light Rain”</a> by Felix BLUME (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Soft steady rain</b>: <a href="https://archive.org/details/aporee_47589_54069">“Pačkėnai, Lithuania, rain in the forest”</a> by alas23/sala (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Rain on a tin roof</b>: <a href="https://archive.org/details/aporee_66172_76498">“42 Mt Zero Rd, Halls Gap VIC 3381, Australia - Rain on a tin roof of old shed”</a> by Duane Null (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Rain on a window</b>: <a href="https://archive.org/details/aporee_51783_60423">“Dekerta 2, Kraków, Poland - (739 UNI) Rain drops on a roof window”</a> by Piotrek Zyla (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Rain with distant thunder</b>: <a href="https://archive.org/details/aporee_64692_74671">“Utena, Lithuania, rain and distant thunder”</a> by alas23/sala (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Heavy rain with rolling thunder</b>: <a href="https://archive.org/details/aporee_41798_47650">“Ban Na Tin (Krabi Province) - Rain and thunder in Thailand”</a> by Felix BLUME (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Slow waves on the shore</b>: <a href="https://archive.org/details/aporee_37577_43022">“Caleta Portales - Sea waves”</a> by Felix BLUME (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Calm lapping water</b>: <a href="https://archive.org/details/aporee_35567_40838">“Spain - Waves Pegura Beach”</a> by mike (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Mountain stream</b>: <a href="https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm">“Stream Soundscape from the Black Canyon Trail”</a> by National Park Service / J (<a href="https://www.nps.gov/romo/learn/photosmultimedia/soundlibrary.htm">Public domain (US National Park Service)</a>)</li>
-        <li><b>Low, wide river</b>: <a href="https://archive.org/details/aporee_41654_47494">“Thunder Creek Bridge - Water Flowing Under Thunder Creek”</a> by Sam Moss (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Light wind in pine trees</b>: <a href="https://archive.org/details/aporee_51715_59066">“Unnamed Road, 5291 Miren, Slovenia - Pine forest in the wind”</a> by Bojan Marusic (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Dawn chorus</b>: <a href="https://archive.org/details/aporee_58546_67176">“PW37+VH Rölö, Sverige - Birds Sweden Forrest”</a> by Øivind Weingaarde (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Sparse woodland birds</b>: <a href="https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm">“Dawn Soundscape from the Sun Valley Trail”</a> by National Park Service / J (<a href="https://www.nps.gov/romo/learn/photosmultimedia/soundlibrary.htm">Public domain (US National Park Service)</a>)</li>
-        <li><b>Night insects by the sea</b>: <a href="https://archive.org/details/aporee_45364_51515">“Laguna Chacahua - Night in Chacahua, crickets and seawaves”</a> by Felix BLUME (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>One cricket on a quiet night</b>: <a href="https://archive.org/details/aporee_70552_82256">“Buis-les-Baronnies, Auvergne-Rhône-Alpes, Frankrijk - Crickets at night near Le Derboux”</a> by Jillis Molenaar (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Spring frogs</b>: <a href="https://archive.org/details/aporee_32068_36832">“Pleasanton Highway (near 13 Mile Rd.), Bear Lake, MI, 49614 USA - Spring Peepers at 38 Degrees”</a> by Vince Hancock (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Campfire crackle</b>: <a href="https://archive.org/details/aporee_40321_46050">“Royal National Park, NSW, Australia - campfire by marley lagoon”</a> by Jeremy Hegge (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Café murmur</b>: <a href="https://archive.org/details/aporee_20313_23631">“Newport, Isle of Wight PO30, UK - Art centre cafe noise”</a> by bebrowed (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Vinyl crackle</b>: <a href="https://archive.org/details/old-vinyl-record-film-optical-white-background-noise">“Old Vinyl Record Film Optical White Background Noise”</a> by TheSurfboardingGiraffe (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
-        <li><b>Distant thunder 1, Distant thunder 2, Distant thunder 3, Distant thunder 4, long and low, Nearer thunder roll</b>: <a href="https://www.nps.gov/romo/learn/photosmultimedia/sounds-ambient-soundscapes.htm">“Thunderstorm Soundscape from the Sunrise Campsite”</a> by National Park Service / J (<a href="https://www.nps.gov/romo/learn/photosmultimedia/soundlibrary.htm">Public domain (US National Park Service)</a>)</li>
-        <li><b>Thunder roll over a lake</b>: <a href="https://archive.org/details/aporee_50981_58164">“Thunder over Chuncheon Lake (early August)_춘천호수 천둥(8월 시작때에)”</a> by abyssence (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Tawny owl</b>: <a href="https://archive.org/details/aporee_43984_50047">“Unnamed Road, 42220 Colombier, France - tawny owl singing”</a> by jeff42 (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Great horned owl</b>: <a href="https://archive.org/details/aporee_55185_63075">“Leeper House ACA Soundscape Fieldstation - Great Horned Owl Duet at Canaveral Seashore”</a> by Felix BLUME (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Common loons</b>: <a href="https://www.nps.gov/yell/learn/photosmultimedia/sounds-commonloon.htm">“Common Loon”</a> by National Park Service &amp; MSU Acoustic Atlas / Jennifer Jerrett (<a href="https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm">Public domain (US National Park Service)</a>)</li>
-        <li><b>Rain on a metal shutter box</b>: <a href="https://archive.org/details/aporee_34717_39913">“Saint-Fargeau, 75020 Paris, France - Rain on a Roller shutter box CLOSE”</a> by Yponomeutaneko ! (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Wet street in Kyoto, few cars</b>: <a href="https://archive.org/details/aporee_70069_81616">“Arrondissement de Shimogyō, Préfecture de Kyoto, Japon - Wet road, rainy day”</a> by Flavien Gillié (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Transformer hum</b>: <a href="https://archive.org/details/aporee_33854_38945">“Weißwasser, Germany - Transformer house 1 - electrical hum”</a> by Peter Cusack (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Underground ventilation</b>: <a href="https://archive.org/details/aporee_29185_33585">“Independence Place, Minsk, Belarus, air conditioning”</a> by alas23/sala (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Thin high wind</b>: <a href="https://archive.org/details/aporee_30687_35293">“Pointe de Jardeheu - Wind grass”</a> by Nicolas Germain (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Wind through a window gap</b>: <a href="https://archive.org/details/aporee_44258_50332">“Poznan, Mateckiego street, balcony window - wind in unison mode”</a> by maciej janasik (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Evening bell at Mii-dera</b>: <a href="https://archive.org/details/aporee_31518_36212">“Mii-dera”</a> by chase_lynn (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Korean temple bell</b>: <a href="https://archive.org/details/aporee_69690_81154">“Daedeoksa temple small bell_종”</a> by abyssence (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Single glass bell</b>: <a href="https://archive.org/details/SSE_Library_BELLS">“BELLHand_Glass bell; medium size_CS_USC”</a> by USC Cinema / Sunset Editorial collection (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
-        <li><b>A few glass wind chimes, Glass wind chimes in a breeze</b>: <a href="https://archive.org/details/aporee_52729_60241">“1550 Nara, Tagawa, Fukuoka 826-0043, Japan - 3000 Glass Wind Chimes at Byodoji”</a> by thmsntt (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Cave drip 1, Cave drip 2</b>: <a href="https://archive.org/details/aporee_28106_32385">“Madeira, Levada do Norte - cave”</a> by maciej janasik (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Garage shutter closing</b>: <a href="https://archive.org/details/aporee_14345_16698">“Poznan, underground parking lot - garage door”</a> by maciej janasik (<a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</a>)</li>
-        <li><b>Soft steam</b>: <a href="https://archive.org/details/Red_Library_Air_Industry">“R19-40-Steam Hiss”</a> by USC Cinema / Sunset Editorial collection (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
-      </ul>
-      <p>Most of them come from radio aporee ::: maps, through the Internet Archive, and from the sound libraries of Rocky Mountain and Yellowstone National Parks. The National Park Service doesn't endorse this.</p>
-    </details>
+      <li><b>Rain</b>: light rain by Felix Blume, in Veracruz, Mexico; far thunder by J. Job, for the US National Park Service.</li>
+      <li><b>Garden</b>: harp and small bells from the <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a> (CC0); stone chimes, and a stroke
+        of drum and wood, from the <a href="https://www.gugak.go.kr/digitaleum/">National Gugak Center</a> and others.</li>
+      <li><b>Alley</b>: the bamboo flute is played by Iburozan (<a href="https://archive.org/details/Iwashimizu">“Iwashimizu”</a>, CC0); the darker flute, the zithers and the drums by
+        musicians of the National Gugak Center; one steel string from the Versilian library. Rain on a shutter box in Paris by Yponomeutaneko !, Tokyo from a
+        rooftop by OR poiesis (<a href="https://archive.org/details/aporee_20428_23750">“mori tower, skydeck, roppongi, tokyo - 54th floor tokyo soundscape”</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>),
+        thunder by J. Job.</li>
+      <li><b>Cavern</b>: large bamboo flute and deep zither by musicians of the National Gugak Center; guitar harmonics from
+        <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar">Shinyguitar</a> by Karoryfer Samples (CC0); far drums, stones and water drops from several people,
+        among them david m (<a href="https://archive.org/details/aporee_32713_37596">“water butt suikinkutsu”</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); the hum of a tunnel in Minsk by alas23/sala.</li>
+      <li><b>Space</b>: radio wind from the edge of the Sun's reach, received by Voyager 1. Original space audio recordings provided courtesy of NASA and
+        <a href="https://space-audio.org/">The University of Iowa</a> (<a href="https://space.physics.uiowa.edu/space-audio/vgr-helio.html">“Voyager 1 Heliospheric Radio Emissions, 1982-2003”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Bowed vibraphone and small bells from the
+        Versilian library.</li>
+      <li><b>Reentry</b>: strings from <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a> by Versilian Studios (CC0); wind by Nicolas Germain. The low rumble is made from
+        filtered noise.</li>
+    </ul>
+    <p>All of them were cut, filtered and levelled, and the long ones joined end to beginning. The recordings of the National Gugak Center (국립국악원) are used under
+      <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01">KOGL Type 1</a>. The pads of Garden, Cavern, Space and Reentry are computed; nobody plays them.</p>
+    <p class="more"><a href="sounds.html">Where every sound comes from</a>: all the instruments and recordings of the download, mood by mood.</p>
     <p>To open source, for ideas and a few lines of music theory: <a href="https://github.com/generativefm/generators">generators</a> by
       Alex Bainter and <a href="https://github.com/tonaljs/tonal">tonal</a> by its contributors (both MIT). Which chord likes to follow which was counted in
-      <a href="https://huggingface.co/datasets/ailsntua/Chordonomicon">Chordonomicon</a> (CC BY-NC 4.0). The letters on this page are
+      <a href="https://github.com/spyroskantarelis/chordonomicon">Chordonomicon</a> (CC BY-NC 4.0). The letters on this page are
       <a href="https://github.com/CatharsisFonts/Ysabeau">Ysabeau</a>, by its project authors (OFL 1.1). The notices are in <a href="NOTICE">NOTICE</a>.</p>
   </div>
 </section>
@@ -226,7 +241,7 @@
   <p><span data-name>Ambient</span> is made for <a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a>.</p>
   <p>The page and the plugin's code in it: <a href="LICENSE">PolyForm Noncommercial 1.0.0</a>. The mood files are yours to use and share
     (<a href="moods/LICENSE">MIT</a>). The music is for listening here, all rights reserved.</p>
-  <p>This page sets no cookies and asks no other site for anything. It remembers only whether you like it light or dark.</p>
+  <p>This page sets no cookies and asks no other site for anything. It remembers only how you like its colours.</p>
 </footer>
 
 <div class="player" id="player" role="region" aria-label="Player">

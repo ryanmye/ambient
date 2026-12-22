@@ -1,6 +1,6 @@
 # Alley
 
-Wet streets under old signs, a bamboo flute, the city humming far off.
+Wet streets, a bamboo flute.
 
 - key: D minor
 - chords: one

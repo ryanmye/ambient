@@ -1,6 +1,6 @@
 # Rain
 
-Rain on leaves, thunder a long way off, a soft piano somewhere indoors.
+Rain on leaves, a soft piano.
 
 - key: B minor
 - chords: one

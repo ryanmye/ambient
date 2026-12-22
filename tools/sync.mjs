@@ -1,4 +1,4 @@
-// After changing site.json (name, title, address, download link) moods.json or moods/*.md: node tools/sync.mjs
+// After changing site.json (name, title, address, how to install) moods.json or moods/*.md: node tools/sync.mjs
 // It writes the name, the title and the download link into index.html, and copies of moods.json and the mood
 // files into js/moods-copy.js, for pages opened as a file (where a browser may not fetch).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,11 +16,17 @@ export function build(change = {}) {
   swap(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + esc(site.address));
   swap(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + esc(site.address));
   swap(/(<meta property="og:image" content=")[^"]*/, (_, a) => `${a + esc(site.address)}og.jpg`);
-  // the download section has two states: without a link it says that the download is almost here
-  if (site.download && !/^https:\/\//.test(site.download)) throw new Error('site.json: download should be an https address, or "" while there is none');
-  swap(/<div data-when="soon"[^>]*>/, `<div data-when="soon"${site.download ? ' hidden' : ''}>`);
-  swap(/<div data-when="out"[^>]*>/, `<div data-when="out"${site.download ? '' : ' hidden'}>`);
-  swap(/<a class="btn" id="get-it"[^>]*>/, `<a class="btn" id="get-it"${site.download ? ` href="${esc(site.download)}"` : ''}>`);
+  swap(/(<(\w+)[^>]*\sdata-needs(?:\s[^>]*)?>)[^<]*/g, (_, a) => a + esc(site.needs));
+  // the install part has three states: in Rig's own list, a folder to download, or not yet
+  for (const k of ['download', 'sounds']) if (site[k] && !/^https:\/\//.test(site[k])) throw new Error(`site.json: ${k} should be an https address, or "" while there is none`);
+  if (site.catalogue && !site.download) throw new Error('site.json: with "catalogue" true, "download" is still needed, for the way by hand');
+  const state = site.catalogue ? 'catalogue' : site.download ? 'folder' : 'soon';
+  for (const k of ['soon', 'catalogue', 'folder']) swap(new RegExp(`<div data-when="${k}"[^>]*>`), `<div data-when="${k}"${k === state ? '' : ' hidden'}>`);
+  // a link in a part that isn't shown has no address, so that nothing on the page leads nowhere
+  const link = (id, to) => swap(new RegExp(`(<a (?:class="btn" )?id="${id}")[^>]*>`), (_, a) => `${a}${to ? ` href="${esc(to)}"` : ''}>`);
+  link('get-it', state === 'folder' ? site.download : '');
+  link('get-zip', state === 'catalogue' ? site.download : '');
+  link('get-sounds', state === 'catalogue' ? site.sounds || site.download : '');
   const files = Object.fromEntries(readdirSync(at('moods')).filter((f) => f.endsWith('.md')).sort().map((f) => [f.slice(0, -3), read(`moods/${f}`)]));
   const moods = `// Written by tools/sync.mjs from moods.json and moods/*.md.\nconst MOODS_COPY = ${JSON.stringify(JSON.parse(read('moods.json')))};\nconst MOOD_FILES = ${JSON.stringify(files, null, 2)};\n`;
   return { 'index.html': html, 'js/moods-copy.js': moods };

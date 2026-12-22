@@ -41,8 +41,10 @@
   if (/^http/.test(location.protocol)) {
     try { const r = await fetch('moods.json'); if (r.ok) data = await r.json(); } catch { /* the copy will do */ }
   }
-  const moods = new Map(data.moods.map((m) => [m.id, { ...m, look: LOOKS[m.id] || LOOKS.none }]));
-  const shown = [...moods.values()].filter((m) => m.takes && m.takes.length);
+  const { SAYS, drawPicture, Pictures } = AmbientLib.pictures, { lookOf } = AmbientLib.looks;
+  const moods = data.moods.map((m) => ({ ...m, says: SAYS[m.id] || '' }));
+  const shown = moods.filter((m) => m.takes && m.takes.length);
+  for (const m of shown) m.look = clothOf(m.id);
   const name = $('h1').textContent;
   const title = document.title;
 
@@ -59,7 +61,7 @@
     $('#mood-now').textContent = m ? m.label : 'Quiet';
     const state = player.error || (player.waiting ? 'coming in' : player.playing ? (player.endsAt ? left() : 'playing') : m ? 'paused' : 'pick one');
     $('#mood-state').textContent = state;
-    $('#now-line').textContent = m ? m.says : intro;
+    $('#now-line').textContent = m ? `${m.says}.` : intro;
     $('#now-note').textContent = m ? NOTE[m.sounds] || '' : more;
     const moved = say.open !== m, was = moved && say.open !== undefined ? hero.measure() : null;
     say.open = m;
@@ -76,7 +78,7 @@
       navigator.mediaSession.metadata = m && window.MediaMetadata ? new MediaMetadata({ title: m.label, artist: name }) : null;
       navigator.mediaSession.playbackState = player.playing ? 'playing' : 'paused';
     }
-    colour(m);
+    colour();
   }
   function left() {
     const min = Math.ceil((player.endsAt - Date.now()) / 60000);
@@ -86,8 +88,10 @@
   /** @param {{u: number, v: number}} [at] where the cloth was touched, 0–1 across and down; by keyboard it begins at the thread */
   function choose(m, at = { u: 0.5, v: 0.1 }) {
     if (player.mood === m && (player.playing || player.waiting)) { player.pause(); hero.stir(m, at, -0.3); } else { player.play(m); hero.stir(m, at, 1); }
-    if (!touched) load(m.id);
+    strand?.chosen(m.id);
   }
+  // two halves of one line: beside each other on a wide screen, under each other on a phone
+  const rows = [0, 1].map(() => $('#line').appendChild(Object.assign(document.createElement('div'), { className: 'row' })));
   for (const m of shown) {
     m.hang = document.createElement('button');
     m.hang.type = 'button';
@@ -96,9 +100,10 @@
     m.hang.innerHTML = '<i></i><b></b>';
     m.hang.lastChild.textContent = m.label;
     m.hang.style.setProperty('--ca', m.look.a);
-    m.hang.style.setProperty('--cb', m.look.b);
+    m.hang.style.setProperty('--cb', m.look.c);
     m.hang.addEventListener('click', (e) => choose(m, e.detail ? hero.spot(m, e) : undefined));
-    $('#line').append(m.hang);
+    m.hang.style.setProperty('--len', [0.94, 0.84, 0.98, 0.88, 1, 0.86, 0.95, 0.9][shown.indexOf(m) % 8]);
+    rows[shown.indexOf(m) < shown.length / 2 ? 0 : 1].append(m.hang);
   }
   $('#line').addEventListener('keydown', (e) => {
     const list = shown.map((m) => m.hang).sort((a, b) => a.offsetTop - b.offsetTop || a.offsetLeft - b.offsetLeft);
@@ -126,50 +131,59 @@
 
   // ── colour ──
 
-  const day = () => root.dataset.theme === 'light';
-  function colour(m) {
-    const look = m ? m.look : LOOKS.none, s = root.style, ground = day() ? look.light : look.dark;
+  // The page takes on the world of the mood that plays, light or dark as that mood is; or it stays dark, or light, for who prefers that.
+  const HOWS = ['mood', 'dark', 'light'], HOW = { mood: 'As the mood', dark: 'Dark', light: 'Light' };
+  let how = 'mood';
+  try { if (HOWS.includes(localStorage.getItem('theme'))) how = localStorage.getItem('theme'); } catch { /* as the mood, then */ }
+  const world = () => worldOf(player.mood ? player.mood.id : null, how);
+  const day = () => !world().dark;
+  let strand = null;
+  function colour() {
+    const look = world(), s = root.style;
     if (colour.was !== look) {
-      s.setProperty('--ground', ground);
-      s.setProperty('--a', look.a);
-      s.setProperty('--b', look.b);
-      $('meta[name="theme-color"]').content = ground;
+      const first = colour.was === undefined, turns = !first && colour.was.dark !== look.dark, m = player.mood;
+      const set = () => {
+        if (world() !== look) return;
+        root.dataset.theme = look.dark ? 'dark' : 'light';
+        for (const [k, v] of [['--ground', look.ground], ['--ink', look.ink], ['--soft', look.soft], ['--hair', look.line], ['--raised', look.raised], ['--accent', look.accent], ['--accent-ink', look.accentInk]]) s.setProperty(k, v);
+        $('meta[name="theme-color"]').content = look.ground;
+        strand?.layout();
+        breath.ink();
+      };
       const r = m && m.hang.getBoundingClientRect(), room = document.createElement('div');
       room.innerHTML = '<i></i>';
-      room.className = colour.was === undefined || calm.matches ? 'room' : 'room new';
-      for (const [k, v] of [['--g', ground], ['--p', look.a], ['--q', look.b], ['--x', r && r.width ? `${Math.round(((r.left + r.width / 2) / innerWidth) * 100)}%` : '50%']]) room.style.setProperty(k, v);
+      room.className = first || calm.matches ? 'room' : turns ? 'room new turns' : 'room new';
+      for (const [k, v] of [['--g', look.ground], ['--t', look.top], ['--p', look.air], ['--q', look.lamp], ['--x', r && r.width ? `${Math.round(((r.left + r.width / 2) / innerWidth) * 100)}%` : '50%']]) room.style.setProperty(k, v);
+      room.dataset.k = lightOf(look);
       $('#rooms').append(room);
       glow(true);
       void room.offsetWidth;
       room.classList.remove('new');
-      setTimeout(() => { while (room.isConnected && room.previousElementSibling) room.previousElementSibling.remove(); }, room.className === 'room' && calm.matches ? 0 : 5200);
+      setTimeout(() => { while (room.isConnected && room.previousElementSibling) room.previousElementSibling.remove(); }, calm.matches ? 0 : 5200);
       colour.was = look;
-      breath.wake();
+      // from light to dark the words change over half way, when both grounds are still near enough to read them on
+      clearTimeout(colour.wait);
+      if (turns && !calm.matches) colour.wait = setTimeout(set, 420); else set();
     }
     hero.wake();
   }
   /** The light in the room, as strong as the music is just now. */
   function glow(all) {
-    const k = (day() ? 0.3 : 0.34) * (0.62 + 0.38 * hero.tide);
-    if (!all && Math.abs(k - glow.was) < 0.0015) return;
+    const k = 0.62 + 0.38 * hero.tide;
+    if (!all && Math.abs(k - glow.was) < 0.004) return;
     glow.was = k;
-    for (const i of $$('#rooms i')) i.style.opacity = k.toFixed(4);
+    for (const i of $$('#rooms i')) i.style.opacity = (k * i.parentElement.dataset.k).toFixed(4);
   }
   function theme() {
-    const b = $('#theme');
-    b.setAttribute('aria-pressed', day());
-    $('span', b).textContent = day() ? 'Dark' : 'Light';
-    b.setAttribute('aria-label', day() ? 'Switch to dark' : 'Switch to light');
-    b.removeAttribute('aria-pressed');
+    const next = HOWS[(HOWS.indexOf(how) + 1) % 3];
+    $('#theme span').textContent = HOW[how];
+    $('#theme').setAttribute('aria-label', `Colours: ${HOW[how].toLowerCase()}. Change to ${HOW[next].toLowerCase()}`);
   }
   $('#theme').addEventListener('click', () => {
-    root.dataset.theme = day() ? 'dark' : 'light';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* not remembered then */ }
+    how = HOWS[(HOWS.indexOf(how) + 1) % 3];
+    try { if (how === 'mood') localStorage.removeItem('theme'); else localStorage.setItem('theme', how); } catch { /* not remembered then */ }
     theme();
-    colour.was = null;
-    colour(player.mood);
-    breath.ink();
-    drawStrand();
+    colour();
   });
 
   const breath = {
@@ -182,10 +196,10 @@
       $('#breath-cap').textContent = `${this.view.layout(ease.size) === 5 ? 'Five' : 'Ten'} minutes, left to right. The waves are drawn by the plugin's own tide; the beads are only a sketch.`;
       this.ink();
     },
-    ink() { this.view.sketch(DYES[day() ? 'light' : 'dark'], day()); this.wake(); },
+    ink() { this.view.sketch(world(), day()); this.wake(); },
     wake() { if (this.seen && !document.hidden) this.tick.wake(); },
     tick: ticker((dt) => {
-      const me = breath, to = colour.was || LOOKS.none, k = ease.still ? 1 : 1 - Math.exp(-dt * 0.9);
+      const me = breath, m = player.mood, to = m ? { a: m.look.tide || m.look.c, b: m.look.b } : { a: '#8d8371', b: '#cfc6b4' }, k = ease.still ? 1 : 1 - Math.exp(-dt * 0.9);
       if (!me.seen || document.hidden) return '';
       me.look ||= { a: [...hexRgb(to.a)], b: [...hexRgb(to.b)] };
       let far = 0;
@@ -194,7 +208,7 @@
       far = Math.max(far, Math.abs(lit - me.lit));
       me.lit += (lit - me.lit) * k;
       if (player.playing && !ease.still) me.t += dt;
-      me.view.draw(me.look, me.lit, me.t, day());
+      me.view.draw(me.look, me.lit, me.t, day() ? 1 : 0);
       return !ease.still && (player.playing || far > 0.004) ? 'slow' : '';
     }),
   };
@@ -204,11 +218,12 @@
   const SLIDE = 2.4;                                           // seconds in which a cloth opens and the others make room
   const soft = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2) * 0.55 + (1 - (1 - x) ** 3) * 0.45;
   const hero = {
-    box: $('#listen'), state: new Map(), tide: 0, seen: true, sliding: 1,
+    box: $('#listen'), state: new Map(), tide: 0, seen: true, sliding: 1, day: 0,
     start() {
       try { this.cloths = new Cloths($('#cloths')); } catch { root.classList.add('flat'); return; }
       shown.forEach((m, i) => {
-        const s = { lit: 0, open: 0, over: false, weather: 0, t: 8 + i * 5, sheet: new Sheet(m.look.air, i + 1.7), to: null, from: null };
+        const s = { lit: 0, open: 0, over: false, weather: 0, t: 8 + i * 5, sheet: new Sheet(m.look.air, i + 1.7), to: null, from: null,
+          pic: m.look.picture === undefined ? null : { canvas: document.createElement('canvas'), t: 0, live: 0, since: 1 } };
         this.state.set(m, s);
         for (const [t, v] of [['pointerenter', true], ['focus', true], ['pointerleave', false], ['blur', false]]) m.hang.addEventListener(t, () => { s.over = v; this.wake(); });
         const hand = (on) => (e) => { if (ease.still) return; const p = this.spot(m, e); s.sheet.touch(p.u, p.v, on && p.v < 1); this.wake(); };
@@ -274,7 +289,10 @@
         me.labels();
         fast = me.sliding < 1;
       }
+      const light = day() ? 1 : 0;
       const go = (a, b, k) => (Math.abs(b - a) < 0.003 ? b : a + (b - a) * (1 - Math.exp(-dt * k)));
+      me.day = go(me.day, light, still ? 9 : 2.6);
+      if (me.day !== light) slow = true;
       const list = [];
       for (const [m, s] of me.state) {
         if (!s.at || !s.at.w) continue;
@@ -283,19 +301,36 @@
         s.lit = go(s.lit, lit, still ? 5 : mine ? 0.9 : 1.6);
         s.open = go(s.open, mine ? 1 : 0, still ? 5 : 1.1);
         s.weather = still ? 0 : go(s.weather, mine && player.playing ? 1 : 0, 0.7);
-        if (still) s.sheet.rest();
+        if (still) { s.sheet.rest(); s.moved = true; }
         else {
           s.t += dt * s.weather;                                // a cloth's own clock runs only while its mood is in the air
-          s.sheet.move(dt, { weather: s.weather, swell: me.tide });
+          s.moved = s.sheet.move(dt, { weather: s.weather, swell: me.tide });
           if (s.sheet.speed > 9 || s.sheet.puffs.length || s.sheet.dent.now !== s.sheet.dent.to) fast = true;
           else if (s.sheet.speed > 0.3) slow = true;
         }
         if (s.weather > 0) slow = true;
+        const pic = s.pic;
+        if (pic) {                                              // the picture moves with its mood, and a little under a hand
+          pic.live = still ? 0 : go(pic.live, mine && player.playing ? 1 : s.over ? 0.7 : 0, 1.4);
+          pic.t += dt * pic.live;
+          pic.since += dt;
+          if (pic.live > 0) slow = true;
+          if (!me.cloths.textures.has(pic.canvas) || (pic.live > 0 && pic.since > 0.09)) {
+            const px = 1 / Math.min(3, devicePixelRatio || 1);
+            drawPicture(pic.canvas, m.id, lookOf(m.id), { w: 500 * px, h: 300 * px, t: pic.t, live: pic.live });
+            me.cloths.paint(pic.canvas);
+            pic.since = 0;
+          }
+          pic.scale = Math.max(s.at.w / 98, s.at.w / (m.look.span || 62) * (1 - s.open) + s.at.w / 98 * s.open);
+          pic.hem = m.look.picture === 'hem';
+          pic.y = m.look.picture === 'top' ? 30 * pic.scale + 2 : m.look.picture === 'hem' ? s.at.h - 30 * pic.scale - 9 : s.at.h * m.look.picture;
+        }
         if (Math.abs(lit - s.lit) > 0.02 || (s.open !== 0 && s.open !== 1)) slow = true; else if (s.lit !== lit) slow = true;
-        list.push({ ...s.at, look: m.look, seed: m.look.pattern * 1.37 + 0.4, lit: s.lit, open: s.open, t: s.t, slit: s.sheet.gap, floor: Math.min(300, me.size[1] * 0.32), bend: s.sheet.shape(s.at.w, s.at.h) });
+        list.push({ ...s.at, look: m.look, seed: m.look.pattern * 1.37 + 0.4, lit: s.lit, open: s.open, t: s.t, slit: s.sheet.gap, floor: Math.min(300, me.size[1] * 0.32), bend: s.moved || me.sliding < 1 || s.shaped !== s.at ? s.sheet.shape(s.at.w, s.at.h) : s.sheet.out, picture: pic });
+        s.shaped = s.at;
       }
       me.cloths.resize(me.size[0], me.size[1], ease.size);
-      me.cloths.draw(list, day());
+      me.cloths.draw(list, me.day);
       return fast ? 'fast' : slow ? 'slow' : '';
     }),
   };
@@ -306,7 +341,7 @@
     const box = $('#line'), w = box.clientWidth;
     const rows = [...new Set($$('.hang', box).filter((e) => e.offsetWidth).map((e) => e.offsetTop))];
     const path = (y) => `M0 ${y}Q${w / 2} ${y + 17} ${w} ${y}`;
-    box.insertAdjacentHTML('afterbegin', `<svg id="threads" aria-hidden="true" width="${w}" height="${box.clientHeight}" style="position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible" fill="none">${rows.map((y) => `<path d="${path(y)}" stroke="var(--soft)" stroke-width="3"/><path d="${path(y)}" stroke="var(--ground)" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="4 5"/>`).join('')}</svg>`);
+    box.insertAdjacentHTML('afterbegin', `<svg id="threads" aria-hidden="true" width="${w}" height="${box.clientHeight}" style="position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible" fill="none">${rows.map((y) => `<path d="${path(y)}" stroke="var(--soft)" stroke-width="3"/><path d="${path(y)}" stroke="var(--ground)" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 5"/>`).join('')}</svg>`);
   }
 
   // the room breathes with what is sounding; where that can't be measured, with a slow wave of its own
@@ -320,108 +355,66 @@
     if (hero.tide < 0.001) hero.tide = 0;
   }, 400);
 
-  // ── the strand and its text ──
+  // ── the other moods ──
 
-  const { genome } = AmbientLib;
-  const paper = $('#mood-text');
-  const pretty = (x) => x.replace(/([A-G])#/g, '$1♯').replace(/([A-G])b/g, '$1♭');
-  let piece = null;           // what the text says; while it can't be read, what it said last
-  let touched = false;
-  const cords = new Cords({
-    box: $('#cords'), canvas: $('#cords canvas'), still: () => ease.still, look: () => DYES[day() ? 'light' : 'dark'],
-    shown: () => showChord(),
-    pulled: (i, value) => {
-      touched = true;
-      paper.value = MoodText.withStrand(paper.value, MoodText.setCodon(piece, i, value));
-      readText();
-    },
-  });
-  function showChord() {
-    if (!piece) return;
-    const c = piece.chords[cords.at];
-    $('#chord-name').textContent = pretty(c.name);
-    $('#chord-tones').textContent = pretty(c.tones.join(' '));
-    $('#chord-hint').textContent = !piece.one ? 'Pull a cord up or down: its chord changes. This piece walks through all eight.'
-      : cords.at ? 'This piece stays on its first chord. The others wait until you let the chords move.' : 'Pull a cord up or down: its chord changes. This piece stays on the first one.';
+  const others = new Pictures(() => { moving ||= requestAnimationFrame(movePictures); });
+  let moving = 0, before = 0;
+  function movePictures(now) {
+    moving = others.frame(Math.min(0.05, (now - before) / 1000 || 0.016)) ? requestAnimationFrame(movePictures) : 0;
+    before = now;
   }
+  const rest = moods.filter((m) => !shown.includes(m));
+  for (const m of rest) {
+    const li = document.createElement('li'), look = lookOf(m.id);
+    li.innerHTML = '<div><canvas aria-hidden="true"></canvas><h3></h3><p></p></div>';
+    $('h3', li).textContent = m.label;
+    $('p', li).textContent = m.says;
+    for (const [k, v] of [['--g', look.ground], ['--t', look.top], ['--i', look.ink], ['--s', look.soft]]) li.style.setProperty(k, v);
+    li.addEventListener('pointerenter', () => others.live($('canvas', li), 1));
+    li.addEventListener('pointerleave', () => others.live($('canvas', li), 0));
+    $('#others').append(li);
+    m.li = li;
+  }
+  function drawOthers() {
+    others.still = ease.still;
+    for (const m of rest) { const c = $('canvas', m.li), w = c.clientWidth; if (w) others.put(c, { id: m.id, look: lookOf(m.id), w, h: w * 0.6, values: [] }); }
+  }
+  // each one stirs for a moment when it comes into view
+  const greet = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting || ease.still) return;
+    greet.unobserve(e.target);
+    const c = $('canvas', e.target);
+    setTimeout(() => others.live(c, 1), 200 + 400 * Math.random());
+    setTimeout(() => { if (!e.target.matches(':hover')) others.live(c, 0); }, 2600);
+  }), { threshold: 0.6 });
+  for (const m of rest) greet.observe(m.li);
+  $('#others-n').textContent = `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][rest.length] || rest.length} more in the plugin`;
 
-  const GENE = { time: 'Time', pad: 'Pad', bells: 'Bells', keys: 'Keys', drone: 'Low note', space: 'Space' };
-  const words = (id, w) => (id === 'time' && piece.one ? w.replace(/^.*?, /, '') : w).replace('off', 'none').replace('root and fifth', 'two notes, a fifth apart').replace('root', 'the chord\'s own').replace('holds the key note', 'holds the home note');
-  $('#genes').innerHTML = Object.entries(GENE).map(([id, label]) => `<div data-gene="${id}"><canvas aria-hidden="true"></canvas><b>${label}</b><span></span></div>`).join('');
-  function drawStrand() {
-    if (!piece) return;
-    const v = genome.values(piece.org.dna), look = DYES[day() ? 'light' : 'dark'];
-    for (const g of genome.GENES.slice(1)) {
-      const el = $(`[data-gene="${g.id}"]`), canvas = $('canvas', el);
-      canvas.style.width = `${26 + (g.codons - 1) * 23}px`;
-      drawGene(canvas, v.slice(g.start, g.start + g.codons), look, piece.silent.includes(g.id));
-      $('span', el).textContent = words(g.id, piece.says[g.id]);
-    }
-    cords.set(v, piece.chords.map((c) => ({ name: pretty(c.name), tones: c.tones.map(pretty) })), piece.one);
-    showChord();
-  }
+  // ── the film of the window: only when it can be seen, and never by itself for someone who wants no motion ──
 
-  const line = (text, cls) => { const el = document.createElement('p'); el.textContent = text; if (cls) el.className = cls; return el; };
-  function readText() {
-    const r = MoodText.read(paper.value);
-    const out = [];
-    if (r.error) out.push(line(r.error, 'note'));
-    else {
-      piece = r;
-      const { file } = r, h = file.harmony;
-      out.push(line(`${file.name}, in ${pretty(`${h.key} ${h.mode}`)}.`));
-      out.push(line(r.one ? `It stays on one chord, ${pretty(r.chords[0].name)}.`
-        : `${h.movement === 'slow' ? 'Slowly, it' : 'It'} goes round ${[...new Set(r.chords.map((c) => pretty(c.name)))].join(', ')}.`));
-      if (file.weather.beds.length) out.push(line(`Outside: ${file.weather.beds.map((b) => b.id.replace(/-/g, ' ')).join(' and ')}.`));
-      const ul = document.createElement('ul');
-      for (const [role, job] of MoodText.jobs(file)) {
-        const li = document.createElement('li'), b = document.createElement('b');
-        b.textContent = role;
-        li.append(b, ` ${job}`);
-        ul.append(li);
-      }
-      out.push(ul);
-      for (const n of r.notes.slice(0, 4)) out.push(line(n, 'note'));
-      const word = file.name.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'mood';
-      $('#file-name').textContent = `${word}.md`;
-    }
-    const now = out.map((el) => el.textContent).join();
-    if (now !== readText.was) { readText.was = now; $('#reading').replaceChildren(...out); }
-    drawStrand();
+  const film = $('#film'), filmButton = $('#film-go');
+  let wanted = !calm.matches;
+  const filmState = () => { filmButton.textContent = film.paused ? 'Play the film' : 'Pause the film'; };
+  for (const t of ['play', 'pause']) film.addEventListener(t, filmState);
+  filmButton.addEventListener('click', () => { wanted = film.paused; if (wanted) film.play().catch(() => {}); else film.pause(); });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && wanted) film.play().catch(() => {}); else film.pause(); }, { threshold: 0.35 }).observe(film);
+  filmState();
+
+  // ── the strand and the mood files: the plugin's library comes when someone comes near ──
+
+  const script = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  let coming = null;
+  function bringStrand() {
+    coming ||= (async () => {
+      for (const f of ['ambient-lib', 'mood-text', 'strand', 'strand-page']) await script(`js/${f}.js`);
+      strand = startStrand({ examples: data.examples, still: () => ease.still, look: world });
+      if (player.mood) strand.chosen(player.mood.id);
+      root.dataset.strand = '';
+    })();
+    return coming;
   }
-  let shelf = data.examples[0];
-  function load(id) {
-    if (!MOOD_FILES[id]) return;
-    shelf = id;
-    paper.value = MOOD_FILES[id];
-    readText();
-    $$('#shelf button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mood === id));
-  }
-  for (const id of data.examples) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.mood = id;
-    b.textContent = MoodText.read(MOOD_FILES[id]).file.name;
-    b.addEventListener('click', () => { touched = true; $('#word').value = ''; load(id); });
-    $('#shelf').append(b);
-  }
-  paper.addEventListener('input', () => { touched = true; readText(); });
-  $('#word').addEventListener('input', (e) => {
-    const word = e.target.value.replace(/[<>`]/g, '').trim();
-    touched = true;
-    paper.value = word ? MoodText.named(MOOD_FILES[shelf], word) : MOOD_FILES[shelf];
-    readText();
-  });
-  $('#copy').addEventListener('click', async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(paper.value); ok = true; } catch {
-      paper.select();
-      try { ok = document.execCommand('copy'); } catch { /* they can still copy the selection */ }
-    }
-    $('#copy').textContent = ok ? 'Copied' : 'Selected';
-    clearTimeout(readText.back);
-    readText.back = setTimeout(() => { $('#copy').textContent = 'Copy'; }, 2200);
-  });
+  const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); bringStrand(); } }, { rootMargin: '900px 0px' });
+  for (const id of ['#strand', '#text']) near.observe($(id));
 
   // ── go ──
 
@@ -429,8 +422,8 @@
     hero.sliding = 1;
     hero.place();
     threads();
-    cords.layout();
-    drawStrand();
+    strand?.layout();
+    drawOthers();
     breath.layout();
     hero.wake();
   }
@@ -438,14 +431,12 @@
   hero.start();
   breath.start();
   say();
-  load(shelf);
-  cords.pick(0);
   layout();
-  let wait;
-  addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(layout, 160); });
+  let wait, wide = innerWidth;
+  addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (innerWidth !== wide || innerWidth > 760) { wide = innerWidth; layout(); } }, 160); });
   document.addEventListener('visibilitychange', () => { hero.wake(); breath.wake(); });
-  calm.addEventListener('change', () => { hero.wake(); breath.wake(); });
-  document.fonts?.ready.then(() => { hero.place(); hero.wake(); cords.layout(); });
+  calm.addEventListener('change', () => { wanted = !calm.matches && wanted; if (calm.matches) film.pause(); hero.wake(); breath.wake(); });
+  document.fonts?.ready.then(() => { hero.place(); hero.wake(); strand?.layout(); });
   root.dataset.ready = '';
-  window.ambient = { player, hero, breath, ease };   // for the tests
+  window.ambient = { player, hero, breath, ease, bringStrand };   // for the tests
 })();

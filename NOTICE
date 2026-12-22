@@ -18,7 +18,7 @@ from these works:
    Used: LOW_INTERVAL_LIMITS; passesLowIntervalLimits, and the search over arrangements, adapted.
 
 3. Chord statistics: SONG_PLACES and SONG_NEXT were fitted to transition totals counted from Chordonomicon
-   (https://huggingface.co/datasets/ailsntua/Chordonomicon), licence CC BY-NC 4.0. Only the fitted totals are here; no
+   (https://github.com/spyroskantarelis/chordonomicon), licence CC BY-NC 4.0. Only the fitted totals are here; no
    chart and no data from it is included. Non-commercial.
 
 4. The typeface is Ysabeau, Copyright 2023 The Ysabeau Project Authors, SIL Open Font License 1.1: fonts/OFL-Ysabeau.txt.

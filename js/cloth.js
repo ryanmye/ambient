@@ -32,7 +32,7 @@ const CLOTH_FRAGMENT = `
 precision highp float;
 varying vec2 uv; varying float level; varying vec4 air;
 uniform vec4 box; uniform float t, wind, seed, kind, pattern, lit, open, day, slit;
-uniform vec3 ca, cb;
+uniform vec3 ca, cb, cc, cw; uniform sampler2D pic; uniform vec3 picAt;   // picAt: the middle of the picture (its height on the cloth), points to a unit, 0 none, 1, 2 where it grows from the hem
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -51,23 +51,22 @@ float motif(vec2 p, vec2 size, out float warm) {
   if (pattern < 0.5) {                      // rain: threads of water, each with its drop
     float m = 0.0;
     for (int l = 0; l < 2; l++) {
-      float s = l == 0 ? 13.0 : 5.5, f = float(l);
+      float s = l == 0 ? 17.0 : 6.0, f = float(l);
       float c = floor(p.x / s + f * 0.37), r = hash(vec2(c, 3.0 + f)), r2 = hash(vec2(c, 8.0 + f));
       float len = 90.0 + 190.0 * r;
       float y = p.y + r2 * 400.0 - t * (5.0 + 7.0 * r) * (0.5 + wind) * (1.0 - 0.5 * f);
       float k = fract(y / len), n = hash(vec2(c, floor(y / len) + 20.0));
       float x = abs((fract(p.x / s + f * 0.37) - 0.5) * s + (r - 0.5) * s * 0.4 + sin(p.y * 0.012 + r * 6.0) * 1.4);
-      float tail = soft(x - 0.35 - 0.5 * k, 0.75) * smoothstep(0.1, 0.96, k) * (1.0 - step(0.985, k));
-      vec2 e = vec2(x, (k - 0.965) * len);
-      float drop = soft(length(e * vec2(1.0, 0.62)) - 2.1, 0.9);
+      float tail = soft(x - 0.35 - 0.5 * k, 0.75) * smoothstep(0.1, 0.96, k) * (1.0 - step(0.955, k));
+      vec2 e = vec2(x, (k - 0.955) * len);
+      float drop = soft(length(vec2(e.x / (0.25 + 0.75 * smoothstep(-9.0, 1.5, e.y)), e.y * (e.y < 0.0 ? 0.42 : 1.0))) - 3.3, 0.8) * (0.72 + 0.28 * soft(length(e - vec2(-1.2, -0.4)) - 0.9, 0.6));
       m = max(m, (l == 0 ? max(tail * 0.9, drop) : tail * 0.42) * step(l == 0 ? 0.22 : 0.45, n));
     }
     return min(1.0, m + smoothstep(0.5, 0.0, v) * 0.16);
   }
   if (pattern < 1.5) {                      // morning: a low sun, and the dye climbing from the hem
-    float d = length(mix(p, q, 0.45) - vec2(0.0, size.y * 0.63)) - min(size.x * 0.33, 96.0) + bleed;
-    float ring = soft(abs(d - 17.0) - 0.7, 1.6) * 0.5 + soft(abs(d - 31.0) - 0.4, 1.4) * 0.28;
-    return clamp(soft(d, 2.6) + ring + smoothstep(0.6, 0.0, v) * 0.62, 0.0, 1.0);
+    float rays = 0.5 + 0.5 * sin(atan(p.x, size.y * 0.66 - p.y) * 26.0 + fbm(p * 0.02) * 3.0);
+    return clamp(smoothstep(0.66, 0.0, v) * 0.5 + rays * 0.16 * smoothstep(0.62, 0.3, v) + soft(abs(q.y - size.y * 0.8 - 5.0 * sin(p.x * 0.05)) - 0.6, 1.2) * 0.4 + soft(abs(q.y - size.y * 0.87 - 4.0 * sin(p.x * 0.06 + 2.0)) - 0.6, 1.2) * 0.25, 0.0, 1.0);
   }
   if (pattern < 2.5) {                      // night: tied dots, thick and thin along a slanting river of them
     vec2 w = p + (vec2(noise(p * 0.016 + seed), noise(p * 0.016 + 4.0)) - 0.5) * 6.0;
@@ -80,6 +79,19 @@ float motif(vec2 p, vec2 size, out float warm) {
     float ring = soft(abs(d - 2.7) - 0.45, 0.8) * smoothstep(0.1, 0.9, there + (r - 0.5) * 0.5);
     float star = soft(d - 1.1 - 1.3 * step(0.95, r), 0.8) * step(0.8 - 0.35 * river, r) * twinkle;
     return max(ring * 0.75, star);
+  }
+  if (pattern < 5.5) {                      // garden: leaves in the light
+    float m = 0.0;
+    for (int l = 0; l < 2; l++) {
+      float s = l == 0 ? 44.0 : 30.0;
+      vec2 g = q / s + float(l) * 4.3; vec2 i = floor(g), f = (fract(g) - 0.5) * s;
+      float r = hash(i + float(l) * 7.0), an = r * 6.28 + sin(t * 0.4 + r * 6.0) * 0.12 * wind;
+      f = mat2(cos(an), -sin(an), sin(an), cos(an)) * f;
+      float w = s * 0.15 * (1.0 - pow(abs(f.x) / (s * 0.42), 2.0));
+      float leaf = soft(abs(f.y) - w, 1.0) * step(abs(f.x), s * 0.42);
+      m = max(m, leaf * (1.0 - soft(abs(f.y) - 0.5, 0.6) * 0.8) * step(0.3, r) * (l == 0 ? 0.62 : 0.34));
+    }
+    return m * (1.0 - 0.75 * smoothstep(0.62, 0.8, v));
   }
   if (pattern < 6.5) {                      // ethereal: folded and dipped, clouds in a row
     vec2 g = vec2(abs(q.x) , q.y);
@@ -126,17 +138,32 @@ float motif(vec2 p, vec2 size, out float warm) {
     return m + drizzle;
   }
   if (pattern < 9.5) {                      // cavern: ink rings around a small light
-    vec2 c = q - vec2(size.x * 0.08, size.y * 0.7);
-    float d = length(c * vec2(1.0, 0.62)) + (fbm(q * 0.017 + seed) - 0.5) * 64.0;
+    vec2 c = q - vec2(0.0, size.y * 0.8);
+    float d = length(c * vec2(1.0, 1.9)) + (fbm(q * 0.017 + seed) - 0.5) * 26.0;
     float rings = soft(abs(fract(d / 19.0 - t * 0.012) - 0.5) * 19.0 - 1.3, 1.6);
-    return clamp(rings * 0.6 * exp(-d / 150.0) + smoothstep(46.0, 0.0, d) * 0.9, 0.0, 1.0);
+    return clamp(rings * 0.6 * exp(-d / 150.0) + smoothstep(30.0, 0.0, d) * 0.75, 0.0, 1.0);
   }
   if (pattern < 12.5) {                     // space: pinholes
     vec2 g = q / 15.0, i = floor(g), f = (fract(g) - 0.5) * 15.0; float r = hash(i + 3.0);
     f += (vec2(hash(i), hash(i + 8.0)) - 0.5) * 9.0;
     return soft(length(f) - 0.4 - 1.5 * pow(r, 9.0), 0.8) * step(0.55, r);
   }
-  return 0.25;
+  return 0.16 * fbm(q * 0.02);
+}
+
+// reentry: one dark curve, its edge alight, and the glow under it down to the blue
+vec3 reentryDye(vec2 p, vec2 size, out float m) {
+  float x = p.x / size.x, e = size.y * (0.4 - 0.13 * x + 0.2 * x * x) + (fbm(p * 0.03 + seed) - 0.5) * 7.0;
+  float d = (p.y - e) / size.y;
+  float edge = exp(-pow(d / 0.014, 2.0)), below = step(0.0, d);
+  float breath = 1.0 + 0.1 * sin(t * 0.5) + (fbm(vec2(p.x * 0.012, p.y * 0.02 - t * 0.1)) - 0.5) * 0.35;
+  vec3 glow = mix(mix(cb, cw, smoothstep(0.0, 0.1, d * breath)), mix(vec3(0.61, 0.48, 0.86), cc, smoothstep(0.24, 0.46, d)), smoothstep(0.08, 0.26, d * breath));
+  float cloud = soft(abs(p.y - size.y * 0.8 - 6.0 * sin(p.x * 0.03 + 1.0)) - 1.0, 1.6) + soft(abs(p.y - size.y * 0.88 - 5.0 * sin(p.x * 0.04)) - 0.8, 1.4) * 0.7;
+  glow = mix(glow, vec3(0.93, 0.96, 1.0), cloud * 0.5 * smoothstep(0.2, 0.45, fract(p.x / 90.0 + 0.3)) * below);
+  vec2 g = p / 17.0, i = floor(g), f = (fract(g) - 0.5) * 17.0; float r = hash(i + 5.0);
+  float star = soft(length(f + (vec2(hash(i), hash(i + 8.0)) - 0.5) * 9.0) - 0.4 - pow(r, 9.0), 0.8) * step(0.72, r) * (1.0 - below);
+  m = max(edge, max(star * 0.8, below * 0.5 * smoothstep(0.3, 0.0, d)));
+  return mix(mix(ca, vec3(0.9, 0.9, 1.0), star), mix(glow, cb, edge * 0.8), max(below, edge));
 }
 
 // the long cloth of "How it breathes": hung over the water, with the dye as high as the tide
@@ -174,15 +201,15 @@ void main() {
     float shape = exp(-pow(x / w, 2.0) * 3.2) * pow(1.0 - uv.y, 1.6) * smoothstep(0.0, 0.16, uv.y);
     float streak = 0.72 + 0.5 * noise(vec2(x * 7.0 / w + seed, uv.y * 1.2 + t * 0.05 * wind));
     float k = shape * streak * lit;
-    vec3 c = mix(ca, cb, 0.35);
-    gl_FragColor = day > 0.5 ? vec4(c, 1.0) * k * 0.42 : vec4(c * k * 0.55, 0.0);
+    vec3 c = mix(mix(ca, cc, 0.6), cb, 0.35);
+    gl_FragColor = mix(vec4(c * k * 0.55, 0.0), vec4(c, 1.0) * k * 0.42, day);
     return;
   }
   if (kind > 0.5) {                         // the glow of the open cloth on the wall around it
     vec2 q = (uv - 0.5) * 2.0;
     float k = pow(max(0.0, 1.0 - dot(q, q)), 2.0) * lit;
-    vec3 c = mix(ca, cb, 0.25);
-    gl_FragColor = day > 0.5 ? vec4(c, 1.0) * k * 0.3 : vec4(c * k * 0.3, 0.0);
+    vec3 c = mix(mix(ca, cc, 0.5), cb, 0.25);
+    gl_FragColor = mix(vec4(c * k * 0.3, 0.0), vec4(c, 1.0) * k * 0.3, day);
     return;
   }
   vec2 p = vec2((uv.x - 0.5) * size.x, uv.y * size.y);
@@ -195,9 +222,24 @@ void main() {
   float slope = cos(ph) * 0.65 + cos(ph * 1.83 + seed * 1.7) * 0.64;
 
   float warm;
-  float m = motif(p, size, warm);
-  vec3 clear = mix(cb, vec3(0.24, 0.80, 0.76), warm);
-  vec3 dye = mix(ca, clear, m);
+  float m = 0.0;
+  vec3 clear = cb, dye;
+  if (pattern > 12.5 && pattern < 13.5) dye = reentryDye(p, size, m);
+  else {
+    m = motif(p, size, warm);
+    clear = mix(cb, cw, warm);
+    dye = mix(mix(ca, cc, smoothstep(0.05, 1.0, v)), clear, m);
+  }
+  if (picAt.z > 0.0) {                      // the mood's picture, painted on: it takes the folds and the threads with it
+    vec2 b = vec2(50.0, 30.0) + (p + (vec2(noise(p * 0.3), noise(p * 0.3 + 5.0)) - 0.5) * 1.3 - vec2(0.0, picAt.x)) / picAt.y;
+    if (b.x > 0.0 && b.x < 100.0 && b.y > 0.0 && b.y < 60.0) {
+      vec4 paint = texture2D(pic, b / vec2(100.0, 60.0));
+      paint *= smoothstep(0.0, 2.5, min(b.x, 100.0 - b.x)) * max(smoothstep(0.0, 15.0, 60.0 - b.y), picAt.z - 1.0);   // no hard end to a glow
+      dye = dye * (1.0 - paint.a) + paint.rgb;
+      m = max(m * (1.0 - paint.a), paint.a * 0.55 * dot(paint.rgb, vec3(0.33)));
+      clear = mix(clear, paint.rgb / max(paint.a, 0.01), paint.a);
+    }
+  }
   // linen: thick and thin threads both ways
   float slub = noise(vec2(p.x * 1.1, p.y * 0.03 + seed)) + noise(vec2(p.x * 0.03 + seed, p.y * 1.1)) - 1.0;
   slub += (fbm(p * 0.006 + seed * 3.0) - 0.5) * 1.1;                // and the dye never takes quite evenly
@@ -233,8 +275,6 @@ void main() {
   gl_FragColor = vec4(clamp(c, 0.0, 1.0) * a, a);
 }`;
 
-const rgbs = new Map();
-const hexRgb = (h) => { if (!rgbs.has(h)) rgbs.set(h, [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)); return rgbs.get(h); };
 
 class Cloths {
   /** Throws when there is no WebGL. */
@@ -263,7 +303,7 @@ class Cloths {
     gl.attachShader(p, shader(gl.FRAGMENT_SHADER, CLOTH_FRAGMENT));
     gl.linkProgram(p);
     gl.useProgram(p);
-    this.at = Object.fromEntries(['res', 'box', 't', 'wind', 'seed', 'kind', 'pattern', 'lit', 'open', 'day', 'ca', 'cb', 'tide', 'slit'].map((n) => [n, gl.getUniformLocation(p, n)]));
+    this.at = Object.fromEntries(['res', 'box', 't', 'wind', 'seed', 'kind', 'pattern', 'lit', 'open', 'day', 'ca', 'cb', 'cc', 'cw', 'pic', 'picAt', 'tide', 'slit'].map((n) => [n, gl.getUniformLocation(p, n)]));
     const NX = this.columns, NY = SHEET.NY, points = [], order = [];
     for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) points.push(x / NX, y / NY);
     for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = y * (NX + 1) + x; order.push(i, i + 1, i + NX + 1, i + 1, i + NX + 2, i + NX + 1); }
@@ -280,8 +320,28 @@ class Cloths {
     gl.bindBuffer(gl.ARRAY_BUFFER, this.bent);
     gl.bufferData(gl.ARRAY_BUFFER, (NX + 1) * (NY + 1) * 16, gl.DYNAMIC_DRAW);
     gl.vertexAttribPointer(this.bend, 4, gl.FLOAT, false, 0, 0);
+    this.textures = new Map();
+    this.none = this.texture();
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+
+  texture() {
+    const { gl } = this, x = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, x);
+    for (const [k, v] of [['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE']]) gl.texParameteri(gl.TEXTURE_2D, gl[`TEXTURE_${k}`], gl[v]);
+    return x;
+  }
+
+  /** The picture on a cloth has changed. */
+  paint(canvas) {
+    const { gl } = this;
+    if (this.lost) return;
+    if (!this.textures.has(canvas)) this.textures.set(canvas, this.texture());
+    gl.bindTexture(gl.TEXTURE_2D, this.textures.get(canvas));
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
   }
 
   resize(w, h, dpr) {
@@ -299,7 +359,9 @@ class Cloths {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(at.res, this.w, this.h);
     gl.uniform1f(at.t, t);
-    gl.uniform1f(at.day, day ? 1 : 0);
+    gl.uniform1f(at.day, day);
+    gl.uniform3f(at.picAt, 0, 1, 0);
+    gl.bindTexture(gl.TEXTURE_2D, this.none);
     return true;
   }
 
@@ -319,8 +381,8 @@ class Cloths {
   }
 
   /**
-   * @param {{x, y, w, h, look, seed, lit, open, floor, t, slit, bend: Float32Array}[]} list lit and open 0–1; t: its own clock; bend: Sheet.shape(); floor: how far its light reaches below it
-   * @param {boolean} day the light theme
+   * @param {{x, y, w, h, look, seed, lit, open, floor, t, slit, bend: Float32Array, picture: {canvas, y, scale}|null}[]} list lit and open 0–1; t: its own clock; bend: Sheet.shape(); floor: how far its light reaches below it
+   * @param {number} day 0: by lamplight, 1: by day
    */
   draw(list, day) {
     const { gl, at } = this;
@@ -339,6 +401,11 @@ class Cloths {
       gl.uniform1f(at.open, c.open);
       gl.uniform3fv(at.ca, hexRgb(c.look.a));
       gl.uniform3fv(at.cb, hexRgb(c.look.b));
+      gl.uniform3fv(at.cc, hexRgb(c.look.c));
+      gl.uniform3fv(at.cw, hexRgb(c.look.w || c.look.b));
+      const tex = kind === 0 && c.picture && this.textures.get(c.picture.canvas);
+      gl.uniform3f(at.picAt, tex ? c.picture.y : 0, tex ? c.picture.scale : 1, tex ? (c.picture.hem ? 2 : 1) : 0);
+      if (tex) gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
     };
     for (const c of list) if (c.open > 0.01) one({ ...c, lit: c.open * c.lit }, 1, c.x - c.w * 1.1, c.y - c.h * 0.2, c.w * 3.2, c.h * 1.5);

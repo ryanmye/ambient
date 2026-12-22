@@ -1,6 +1,6 @@
 # Night
 
-Low chimes, after the last window has gone dark.
+Low chimes under a thin moon.
 
 - key: C minor
 - chords: one

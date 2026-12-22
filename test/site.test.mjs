@@ -17,7 +17,7 @@ import { build } from '../tools/sync.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'test/out');
 const { chromium } = createRequire(join(process.env.PLAYWRIGHT || join(ROOT, '../worship-rig'), 'package.json'))('playwright');
-const shown = JSON.parse(readFileSync(join(ROOT, 'moods.json'))).moods.filter((m) => m.takes?.length);
+const ALL = JSON.parse(readFileSync(join(ROOT, 'moods.json'))).moods, shown = ALL.filter((m) => m.takes?.length);
 
 /** Even noise: a join that isn't at equal power would be heard, and measured, as a hole. */
 function noise(sec) {
@@ -39,9 +39,10 @@ after(async () => { await browser?.close(); site?.close(); });
 
 const OVERLAP = 4;   // seconds, for pieces this short
 const moodsAs = (change) => (p) => p.route('**/moods.json', async (r) => { const d = await (await r.fetch()).json(); d.overlap = OVERLAP; change?.(d); r.fulfill({ json: d }); });
-async function open(o = {}, { url = site.url, route = moodsAs() } = {}) {
+async function open(o = {}, { url = site.url, route = moodsAs(), ready = 'html[data-ready]' } = {}) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...o });
   const page = await context.newPage();
+  page.strand = () => page.evaluate(() => ambient.bringStrand());
   page.bad = [];
   page.asked = [];
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver/.test(m.text())) page.bad.push(m.text()); });
@@ -49,7 +50,7 @@ async function open(o = {}, { url = site.url, route = moodsAs() } = {}) {
   page.on('request', (r) => page.asked.push(r.url()));
   if (route) await route(page);
   await page.goto(url);
-  await page.waitForSelector('html[data-ready]');
+  await page.waitForSelector(ready);
   return page;
 }
 const state = (page) => page.evaluate(() => {
@@ -67,9 +68,20 @@ test('shows only the moods that can be heard, asks nobody else for anything, and
   assert.equal(await page.title(), JSON.parse(readFileSync(join(ROOT, 'site.json'))).title);
   assert.equal((await page.context().cookies()).length, 0);
   assert.equal(await page.$('audio'), null, 'no audio element on the page, so nothing with a download button');
-  const files = ['index.html', 'style.css', 'favicon.svg', 'moods.json', ...readdirSync(join(ROOT, 'js')).map((f) => `js/${f}`), 'fonts/Ysabeau-wght.woff2'];
-  const kb = files.reduce((s, f) => s + statSync(join(ROOT, f)).size, 0) / 1024;
-  assert.ok(kb < 400, `${kb.toFixed(0)} KB`);
+  const cards = await page.$$eval('#others h3', (l) => l.map((e) => e.textContent));
+  assert.deepEqual(cards, ALL.filter((m) => !m.takes).map((m) => m.label));
+  assert.ok((await page.$$eval('#others p', (l) => l.map((e) => e.textContent))).every((x) => x.length > 8), 'every one has its line');
+  await page.context().close();
+});
+
+test('a visitor who only listens gets little to load', async () => {
+  const page = await open();
+  await page.waitForTimeout(800);
+  const got = page.asked.filter((u) => u.startsWith(site.url)).map((u) => u.slice(site.url.length) || 'index.html');
+  assert.ok(!got.some((f) => /film\.mp4|ambient-lib|audio\//.test(f)), `too early: ${got}`);
+  const kb = got.filter((f) => f !== 'film.jpg').reduce((n, f) => n + statSync(join(ROOT, f)).size, 0) / 1024;
+  assert.ok(kb < 300, `${kb.toFixed(0)} KB`);
+  assert.ok(statSync(join(ROOT, 'film.mp4')).size < 2e6 && statSync(join(ROOT, 'film.jpg')).size < 15e4);
   await page.context().close();
 });
 
@@ -167,6 +179,7 @@ test('everything by keyboard', async () => {
   await page.waitForFunction(() => ambient.player.playing);
   await page.keyboard.press('Space');
   await page.waitForFunction(() => !ambient.player.playing);
+  await page.strand();
   await page.focus('.cord');
   const was = await page.textContent('#chord-name');
   const text = await page.inputValue('#mood-text');
@@ -180,6 +193,7 @@ test('everything by keyboard', async () => {
 
 test('a word makes a strand, a cord is pulled, the text is read back', async () => {
   const page = await open();
+  await page.strand();
   await page.fill('#word', 'Anna');
   const one = await page.inputValue('#mood-text');
   assert.match(one, /^# Anna\n/);
@@ -210,8 +224,8 @@ test('a word makes a strand, a cord is pulled, the text is read back', async () 
 
 test('the plugin reads the example files without a remark, and they are what they say', () => {
   const read = (f) => readFileSync(join(ROOT, f), 'utf8');
-  const MoodText = new Function(`${read('js/ambient-lib.js')}${read('js/mood-text.js')};return MoodText;`)();
-  for (const id of JSON.parse(read('moods.json')).examples) {
+  const MoodText = new Function(`${read('js/ambient-look.js')}${read('js/ambient-lib.js')}${read('js/mood-text.js')};return MoodText;`)();
+  for (const id of readdirSync(join(ROOT, 'moods')).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3))) {
     const text = read(`moods/${id}.md`), r = MoodText.read(text);
     assert.deepEqual(r.notes, [], id);
     assert.equal(r.chords[0].name, /home chord: (.*)/.exec(text)[1], id);
@@ -234,6 +248,7 @@ test('reduced motion: nothing moves by itself', async () => {
 
 test('the cloth waves once when it is chosen, by hand or by keyboard, and comes to rest', async () => {
   const page = await open();
+  await page.evaluate(() => { ambient.ease.level = 1; ambient.ease.took = () => {}; });   // a browser without a graphics chip would give up waving
   const read = () => page.evaluate(() => [...ambient.hero.state.values()].map((x) => ({ speed: x.sheet.speed, out: Math.max(...x.sheet.z.map(Math.abs)) })));
   const draws = (ms) => page.evaluate((t) => new Promise((done) => {
     const { cloths } = ambient.hero, was = cloths.draw;
@@ -242,6 +257,7 @@ test('the cloth waves once when it is chosen, by hand or by keyboard, and comes 
     setTimeout(() => { cloths.draw = was; done(n); }, t);
   }), ms);
   await page.waitForFunction(() => ambient.hero.tick.pace === '', null, { timeout: 15000 });
+  await page.waitForTimeout(500);
   assert.equal(await draws(800), 0, 'nothing is drawn while nothing moves');
   await page.focus('.hang');
   await page.keyboard.press('Enter');
@@ -256,8 +272,8 @@ test('the cloth waves once when it is chosen, by hand or by keyboard, and comes 
 });
 
 test('a wave is gentle, and over in some four seconds', () => {
-  const { Sheet, LOOKS } = new Function(`${readFileSync(join(ROOT, 'js/air.js'), 'utf8')}${readFileSync(join(ROOT, 'js/looks.js'), 'utf8')};return { Sheet, LOOKS };`)();
-  for (const [id, look] of Object.entries(LOOKS)) for (const v of [0.1, 0.5, 0.95]) {
+  const { Sheet, CLOTHS } = new Function(`${['ambient-look', 'looks', 'air'].map((f) => readFileSync(join(ROOT, `js/${f}.js`), 'utf8')).join('\n')};return { Sheet, CLOTHS };`)();
+  for (const [id, look] of Object.entries(CLOTHS)) for (const v of [0.1, 0.5, 0.95]) {
     const s = new Sheet(look.air, 3);
     s.puff(0.4, v, 1);
     let top = 0, fast = 0;
@@ -285,15 +301,54 @@ test('fits small and large screens, with targets a finger can hit', async () => 
   }
 });
 
-test('words can be read on every ground', () => {
-  const LOOKS = new Function(`${readFileSync(join(ROOT, 'js/looks.js'), 'utf8')};return LOOKS;`)();
-  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
-  const mix = (a, b, k) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`;
-  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-  for (const [id, l] of Object.entries(LOOKS)) {
-    // the ground with the light of the room at its strongest on it
-    assert.ok(ratio('#bdb5a9', mix(l.dark, l.a, 0.8 * 0.34)) >= 4.5, `${id} dark ${ratio('#bdb5a9', mix(l.dark, l.a, 0.8 * 0.34)).toFixed(1)}`);
-    assert.ok(ratio('#403830', mix(l.light, l.a, 0.8 * 0.3)) >= 4.5, `${id} light ${ratio('#4a4238', mix(l.light, l.a, 0.8 * 0.3)).toFixed(1)}`);
+test('words can be read in every world', () => {
+  const { worldOf, lightOf, AmbientLib } = new Function(`${['ambient-look', 'looks'].map((f) => readFileSync(join(ROOT, `js/${f}.js`), 'utf8')).join('\n')};return { worldOf, lightOf, AmbientLib };`)();
+  const { contrast, mix, lookOf } = AmbientLib.looks;
+  for (const id of [null, ...ALL.map((m) => m.id)]) for (const how of ['mood', 'dark', 'light']) {
+    const w = worldOf(id, how);
+    if (how !== 'mood') assert.equal(w.dark, how === 'dark', `${id} ${how}`);
+    // the ground from top to bottom, with the light of the room at its strongest on it
+    for (const g of [w.top, w.ground]) {
+      const on = mix(g, w.air, 0.8 * lightOf(w));
+      for (const [k, least] of [['ink', 6], ['soft', 4.5]]) assert.ok(contrast(w[k], on) >= least, `${id} ${how}: ${k} ${contrast(w[k], on).toFixed(2)} on ${on}`);
+    }
+    assert.ok(contrast(w.accent, w.accentInk) >= 4.5);
+  }
+  for (const m of ALL) { const w = lookOf(m.id); for (const g of [w.top, w.ground]) assert.ok(contrast(w.soft, g) >= 4.5, m.id); }
+});
+
+test('the page takes on the world of the mood, or stays as someone wants it', async () => {
+  const page = await open();
+  const dark = () => page.evaluate(() => document.documentElement.dataset.theme);
+  assert.equal(await dark(), 'dark');
+  await page.click('.hang[data-mood=garden]');
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  await page.click('#theme');
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  assert.match(await page.getAttribute('#theme', 'aria-label'), /^Colours: dark\. Change to light/);
+  await page.reload();
+  await page.waitForSelector('html[data-ready]');
+  await page.click('.hang[data-mood=morning]');
+  await page.waitForTimeout(900);
+  assert.equal(await dark(), 'dark', 'remembered');
+  await page.click('#theme');
+  await page.click('#theme');
+  assert.equal(await page.evaluate(() => localStorage.getItem('theme')), null, 'and with the mood again nothing is kept');
+  assert.deepEqual(page.bad, []);
+  await page.context().close();
+});
+
+test('the film plays only where it can be seen, can be stopped, and waits for someone who wants no motion', async () => {
+  const film = (p) => p.route('**/film.mp4', (r) => r.abort());   // this Chromium has no H.264
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const page = await open({ reducedMotion }, { route: async (p) => { await film(p); await moodsAs()(p); await p.addInitScript(() => { window.plays = 0; HTMLMediaElement.prototype.play = ((was) => function () { if (this.id === 'film') { window.plays++; return Promise.resolve(); } return was.call(this); })(HTMLMediaElement.prototype.play); }); } });
+    assert.equal(await page.evaluate(() => window.plays), 0);
+    await page.evaluate(() => document.querySelector('#film').scrollIntoView());
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => window.plays), reducedMotion === 'reduce' ? 0 : 1);
+    await page.click('#film-go');
+    assert.ok(await page.evaluate(() => window.plays) >= 1);
+    await page.context().close();
   }
 });
 
@@ -312,26 +367,48 @@ test('index.html and the copy of moods.json are in step', () => {
   for (const [p, text] of Object.entries(build())) assert.equal(readFileSync(join(ROOT, p), 'utf8'), text, `run node tools/sync.mjs (${p})`);
 });
 
-test('the download section has two states, and never a button that leads nowhere', () => {
-  const now = build({ download: '' })['index.html'], out = build({ download: 'https://example.org/ambient.zip' })['index.html'];
-  assert.match(now, /<div data-when="soon">/);
-  assert.match(now, /<div data-when="out" hidden>/);
-  assert.match(out, /<div data-when="soon" hidden>/);
-  assert.match(out, /<div data-when="out">/);
-  assert.match(out, /id="get-it" href="https:\/\/example\.org\/ambient\.zip"/);
+test('the install part has three states, and never a link that leads nowhere', () => {
+  const zip = 'https://example.org/ambient.zip', sounds = 'https://example.org/sounds.zip';
+  const states = (o) => { const html = build(o)['index.html']; return { html, on: [...html.matchAll(/<div data-when="(\w+)">/g)].map((m) => m[1]).join(), links: Object.fromEntries([...html.matchAll(/id="(get-(?:it|zip|sounds))"(?: href="([^"]*)")?/g)].map((m) => [m[1], m[2]])) }; };
+  const soon = states({ catalogue: false, download: '' }), folder = states({ catalogue: false, download: zip }), listed = states({ catalogue: true, download: zip, sounds });
+  assert.deepEqual([soon.on, folder.on, listed.on], ['soon', 'folder', 'catalogue']);
+  assert.deepEqual(Object.values(soon.links), [undefined, undefined, undefined]);
+  assert.deepEqual(folder.links, { 'get-sounds': undefined, 'get-zip': undefined, 'get-it': zip });
+  assert.deepEqual(listed.links, { 'get-sounds': sounds, 'get-zip': zip, 'get-it': undefined });
+  assert.equal(states({ catalogue: true, download: zip, sounds: '' }).links['get-sounds'], zip);
+  assert.match(listed.html, /Under Available, find/);
   assert.throws(() => build({ download: 'ambient.zip' }));
+  assert.throws(() => build({ catalogue: true, download: '' }));
 });
 
-test('every path in the page is relative and there', () => {
-  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-  for (const [, , url] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
+test('the page of sources names every mood, and a source and a licence for everything', async () => {
+  const html = readFileSync(join(ROOT, 'sounds.html'), 'utf8');
+  for (const m of ALL) assert.match(html, new RegExp(`<div id="mood-${m.id}"><dt>${m.label}</dt><dd><a `), m.id);
+  assert.ok((html.match(/<li id="/g) || []).length > 90);
+  for (const block of html.split('<section>').slice(1)) {
+    const by = block.slice(block.indexOf('<p class="by">'), block.indexOf('</p>')), each = block.split('<li').slice(1);
+    assert.ok(/licenses|kogl|publicdomain|polyform|Public domain/.test(by) || each.every((l) => /licenses|publicdomain|nps\.gov|Public domain/.test(l)), block.slice(0, 200));
+  }
+  for (const words of ['provided courtesy of NASA and The University of Iowa', '공공누리 제1유형', 'does not sponsor or endorse Ambient']) assert.ok(html.includes(words), words);
+  const page = await open({ viewport: { width: 390, height: 844 } }, { url: `${site.url}sounds.html`, ready: 'h1' });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390);
+  assert.deepEqual(page.bad, []);
+  assert.deepEqual(page.asked.filter((u) => !u.startsWith(site.url)), []);
+  await page.context().close();
+});
+
+test('every path in both pages is relative and there', () => {
+  for (const name of ['index.html', 'sounds.html']) {
+  const html = readFileSync(join(ROOT, name), 'utf8');
+  for (const [, , url] of html.matchAll(/\s(href|src|poster)="([^"]*)"/g)) {
     if (/^(https:|#)/.test(url)) continue;
     assert.ok(!url.startsWith('/') && url, `"${url}"`);
     assert.ok(statSync(join(ROOT, url)).isFile(), url);
   }
-  for (const m of shown) for (const t of m.takes) assert.ok(statSync(join(ROOT, t)).size > 1e5, t);
+  if (name === 'index.html') for (const m of shown) for (const t of m.takes) assert.ok(statSync(join(ROOT, t)).size > 1e5, t);
   for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
   assert.ok(!/<(script|link|img|iframe|audio)[^>]+(src|href)="https?:(?![^"]*"[^>]*)/.test(html.replace(/<link rel="canonical"[^>]*>/, '')));
+  }
 });
 
 // Names that must not be in here (a person outside licences and credits, products, artists), as hashes, so that this file doesn't
@@ -345,7 +422,7 @@ const NOT_HERE = new Set([
   'ea32511df650', '9204cc6506e4', 'ba320518eac1', '7ce496a2e81d', 'd0b821ab766e', '6f18615988e7', 'd867c2ad9322', '072cb146609c', '096a27260451',
 ]);
 test('no names, products or places on a disk that don\'t belong in public', () => {
-  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter((f) => !/(^|\/)(LICENSE|OFL-)|\.(m4a|woff2|jpg)$/.test(f));
+  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter((f) => !/(^|\/)(LICENSE|OFL-)|\.(m4a|mp4|woff2|jpg)$/.test(f));
   assert.ok(files.length > 20);
   const hash = (x) => createHash('sha256').update(`ambient:${x}`).digest('hex').slice(0, 12);
   for (const f of files) {

@@ -1,13 +1,25 @@
 {
-  "about": "The moods on the page, in this order. One without takes doesn't appear. sounds: extra = recorded with sounds that are not in the download, free = with the ones that are; the page says so while it plays. overlap: for how many seconds the end of a take and the next round cross. examples: the mood files (moods/) one can start from. How a mood looks is in js/looks.js. After a change: node tools/sync.mjs",
+  "about": "All the moods of the plugin, in the order of the page. One with takes can be heard; the others are shown with their picture and line. sounds: extra = recorded with sounds that are not in the download, free = with the ones that are; the page says so while it plays. overlap: for how many seconds the end of a take and the next round cross. examples: the mood files (moods/) one can start from. A mood's colours, picture and line are the plugin's own (js/ambient-look.js), its cloth is in js/looks.js. After a change: node tools/sync.mjs",
   "overlap": 12,
   "moods": [
-    { "id": "rain", "label": "Rain", "says": "Rain on leaves, thunder a long way off, a soft piano somewhere indoors.", "sounds": "extra", "takes": ["audio/rain.m4a"] },
-    { "id": "morning", "label": "Morning", "says": "The light comes up slowly, and nobody has spoken yet.", "sounds": "extra", "takes": ["audio/morning.m4a"] },
-    { "id": "night", "label": "Night", "says": "Low chimes, after the last window has gone dark.", "sounds": "extra", "takes": ["audio/night-a.m4a", "audio/night-b.m4a"] },
-    { "id": "alley", "label": "Alley", "says": "Wet streets under old signs, a bamboo flute, the city humming far off.", "sounds": "extra", "takes": ["audio/alley.m4a"] },
-    { "id": "cavern", "label": "Cavern", "says": "One deep note in a stone room, and water dripping where you can't see it.", "sounds": "free" },
-    { "id": "veil", "label": "Veil", "says": "Thin bright air, wind in the trees, a touch of glass.", "sounds": "free" }
+    { "id": "rain", "label": "Rain", "sounds": "extra", "takes": ["audio/rain.m4a"] },
+    { "id": "morning", "label": "Morning", "sounds": "extra", "takes": ["audio/morning.m4a"] },
+    { "id": "garden", "label": "Garden", "sounds": "free", "takes": ["audio/garden.m4a"] },
+    { "id": "night", "label": "Night", "sounds": "extra", "takes": ["audio/night-a.m4a", "audio/night-b.m4a"] },
+    { "id": "alley", "label": "Alley", "sounds": "extra", "takes": ["audio/alley.m4a"] },
+    { "id": "cavern", "label": "Cavern", "sounds": "free", "takes": ["audio/cavern.m4a"] },
+    { "id": "space", "label": "Space", "sounds": "free", "takes": ["audio/space.m4a"] },
+    { "id": "reentry", "label": "Reentry", "sounds": "free", "takes": ["audio/reentry.m4a"] },
+    { "id": "focus", "label": "Focus" },
+    { "id": "focus-room", "label": "Quiet room" },
+    { "id": "still", "label": "Still" },
+    { "id": "lofi", "label": "Lofi" },
+    { "id": "horizon", "label": "Horizon" },
+    { "id": "first-light", "label": "First light" },
+    { "id": "ethereal", "label": "Ethereal" },
+    { "id": "veil", "label": "Veil" },
+    { "id": "fairytale", "label": "Fairy tale" },
+    { "id": "court", "label": "Royal court" }
   ],
   "examples": ["rain", "night", "alley"]
 }
