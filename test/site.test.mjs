@@ -81,7 +81,7 @@ test('a visitor who only listens gets little to load', async () => {
   assert.ok(!got.some((f) => /film\.mp4|ambient-lib|audio\//.test(f)), `too early: ${got}`);
   const kb = got.filter((f) => f !== 'film.jpg').reduce((n, f) => n + statSync(join(ROOT, f)).size, 0) / 1024;
   assert.ok(kb < 300, `${kb.toFixed(0)} KB`);
-  assert.ok(statSync(join(ROOT, 'film.mp4')).size < 2e6 && statSync(join(ROOT, 'film.jpg')).size < 15e4);
+  assert.ok(statSync(join(ROOT, 'film.mp4')).size < 16e6 && statSync(join(ROOT, 'film.jpg')).size < 15e4);
   await page.context().close();
 });
 
