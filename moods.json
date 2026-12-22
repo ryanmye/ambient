@@ -1,0 +1,13 @@
+{
+  "about": "The moods on the page, in this order. One without takes doesn't appear. sounds: extra = recorded with sounds that are not in the download, free = with the ones that are; the page says so while it plays. overlap: for how many seconds the end of a take and the next round cross. examples: the mood files (moods/) one can start from. How a mood looks is in js/looks.js. After a change: node tools/sync.mjs",
+  "overlap": 12,
+  "moods": [
+    { "id": "rain", "label": "Rain", "says": "Rain on leaves, thunder a long way off, a soft piano somewhere indoors.", "sounds": "extra", "takes": ["audio/rain.m4a"] },
+    { "id": "morning", "label": "Morning", "says": "The light comes up slowly, and nobody has spoken yet.", "sounds": "extra", "takes": ["audio/morning.m4a"] },
+    { "id": "night", "label": "Night", "says": "Low chimes, after the last window has gone dark.", "sounds": "extra", "takes": ["audio/night-a.m4a", "audio/night-b.m4a"] },
+    { "id": "alley", "label": "Alley", "says": "Wet streets under old signs, a bamboo flute, the city humming far off.", "sounds": "extra", "takes": ["audio/alley.m4a"] },
+    { "id": "cavern", "label": "Cavern", "says": "One deep note in a stone room, and water dripping where you can't see it.", "sounds": "free" },
+    { "id": "veil", "label": "Veil", "says": "Thin bright air, wind in the trees, a touch of glass.", "sounds": "free" }
+  ],
+  "examples": ["rain", "night", "alley"]
+}

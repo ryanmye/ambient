@@ -1,0 +1,42 @@
+Ambient's website: third-party notices
+======================================
+
+What is under which licence:
+  the page and the plugin's code in it   PolyForm Noncommercial 1.0.0 (LICENSE)
+  mood files, moods/*.md                 MIT (moods/LICENSE)
+  recordings, audio/                     for listening on this page, all rights reserved (audio/LICENSE)
+  typeface, fonts/                       SIL Open Font License 1.1 (fonts/OFL-Ysabeau.txt)
+
+js/ambient-lib.js is a copy of the Ambient plugin's music library. It borrows ideas, parameters and logic (not files)
+from these works:
+
+1. generativefm/generators, by Alex Bainter (https://github.com/generativefm/generators)
+   Licence: MIT, Copyright (c) 2018, 2019 Alexander Bainter
+
+2. tonal, packages/voicing and packages/voice-leading (https://github.com/tonaljs/tonal)
+   Licence: MIT, Copyright (c) 2020 felixroos (voicing); MIT, tonal's contributors (voice-leading)
+   Used: LOW_INTERVAL_LIMITS; passesLowIntervalLimits, and the search over arrangements, adapted.
+
+3. Chord statistics: SONG_PLACES and SONG_NEXT were fitted to transition totals counted from Chordonomicon
+   (https://huggingface.co/datasets/ailsntua/Chordonomicon), licence CC BY-NC 4.0. Only the fitted totals are here; no
+   chart and no data from it is included. Non-commercial.
+
+4. The typeface is Ysabeau, Copyright 2023 The Ysabeau Project Authors, SIL Open Font License 1.1: fonts/OFL-Ysabeau.txt.
+
+The recordings are credited on the page (index.html, "Thanks").
+
+The MIT licence text, for 1 and 2:
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+   permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+   the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+   THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
