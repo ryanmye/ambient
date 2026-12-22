@@ -78,10 +78,10 @@ test('a visitor who only listens gets little to load', async () => {
   const page = await open();
   await page.waitForTimeout(800);
   const got = page.asked.filter((u) => u.startsWith(site.url)).map((u) => u.slice(site.url.length) || 'index.html');
-  assert.ok(!got.some((f) => /film\.mp4|ambient-lib|audio\//.test(f)), `too early: ${got}`);
-  const kb = got.filter((f) => f !== 'film.jpg').reduce((n, f) => n + statSync(join(ROOT, f)).size, 0) / 1024;
+  assert.ok(!got.some((f) => /film[\w-]*\.mp4|ambient-lib|audio\//.test(f)), `too early: ${got}`);
+  const kb = got.filter((f) => f !== 'film.webp').reduce((n, f) => n + statSync(join(ROOT, f)).size, 0) / 1024;
   assert.ok(kb < 300, `${kb.toFixed(0)} KB`);
-  assert.ok(statSync(join(ROOT, 'film.mp4')).size < 16e6 && statSync(join(ROOT, 'film.jpg')).size < 15e4);
+  for (const [f, most] of [['film.mp4', 13e6], ['film-hevc.mp4', 9e6], ['film-small.mp4', 3.5e6], ['film.webp', 15e4]]) assert.ok(statSync(join(ROOT, f)).size < most, f);
   await page.context().close();
 });
 
@@ -339,7 +339,7 @@ test('the page takes on the world of the mood, or stays as someone wants it', as
 });
 
 test('the film plays only where it can be seen, can be stopped, and waits for someone who wants no motion', async () => {
-  const film = (p) => p.route('**/film.mp4', (r) => r.abort());   // this Chromium has no H.264
+  const film = (p) => p.route('**/film*.mp4', (r) => r.abort());   // this Chromium has no H.264
   for (const reducedMotion of ['no-preference', 'reduce']) {
     const page = await open({ reducedMotion }, { route: async (p) => { await film(p); await moodsAs()(p); await p.addInitScript(() => { window.plays = 0; HTMLMediaElement.prototype.play = ((was) => function () { if (this.id === 'film') { window.plays++; return Promise.resolve(); } return was.call(this); })(HTMLMediaElement.prototype.play); }); } });
     assert.equal(await page.evaluate(() => window.plays), 0);
@@ -348,6 +348,16 @@ test('the film plays only where it can be seen, can be stopped, and waits for so
     assert.equal(await page.evaluate(() => window.plays), reducedMotion === 'reduce' ? 0 : 1);
     await page.click('#film-go');
     assert.ok(await page.evaluate(() => window.plays) >= 1);
+    await page.context().close();
+  }
+});
+
+test('the film for the screen: the small one on a phone, a large one elsewhere', async () => {
+  for (const [width, want] of [[390, /^film-small\.mp4$/], [1280, /^film(-hevc)?\.mp4$/]]) {
+    const asked = [], page = await open({ viewport: { width, height: 800 } }, { route: async (p) => { await moodsAs()(p); await p.route('**/film*.mp4', (r) => { asked.push(new URL(r.request().url()).pathname.split('/').pop()); r.abort(); }); await p.addInitScript(() => { HTMLMediaElement.prototype.canPlayType = () => 'maybe'; }); } });
+    await page.evaluate(() => document.querySelector('#film').scrollIntoView());
+    await page.waitForTimeout(700);
+    assert.match(asked[0] || '', want, `${width}: ${asked}`);
     await page.context().close();
   }
 });
@@ -422,7 +432,7 @@ const NOT_HERE = new Set([
   'ea32511df650', '9204cc6506e4', 'ba320518eac1', '7ce496a2e81d', 'd0b821ab766e', '6f18615988e7', 'd867c2ad9322', '072cb146609c', '096a27260451',
 ]);
 test('no names, products or places on a disk that don\'t belong in public', () => {
-  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter((f) => !/(^|\/)(LICENSE|OFL-)|\.(m4a|mp4|woff2|jpg)$/.test(f));
+  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter((f) => !/(^|\/)(LICENSE|OFL-)|\.(m4a|mp4|woff2|jpg|webp)$/.test(f));
   assert.ok(files.length > 20);
   const hash = (x) => createHash('sha256').update(`ambient:${x}`).digest('hex').slice(0, 12);
   for (const f of files) {
