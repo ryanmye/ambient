@@ -53,7 +53,7 @@ const TABLES = 1;
 const COLOUR_TONES = Object.freeze({
   maj: [0, 4, 7], min: [0, 3, 7], sus2: [0, 2, 7], sus4: [0, 5, 7], add9: [0, 4, 7, 2], maj7: [0, 4, 7, 11],
   m7: [0, 3, 7, 10], maj9: [0, 4, 7, 11, 2], m9: [0, 3, 7, 10, 2], 69: [0, 4, 7, 9, 2], '7sus4': [0, 5, 7, 10], '9sus4': [0, 5, 7, 10, 2],
-  // Lofi only (GENOME.md, exceptions by style): dominants with their tritone, 13 without its 5th
+  // Lofi only (exceptions by style): dominants with their tritone, 13 without its 5th
   7: [0, 4, 7, 10], 9: [0, 4, 7, 10, 2], 13: [0, 4, 10, 2, 9], m11: [0, 3, 7, 10, 2, 5], m6: [0, 3, 7, 9],
   // Ethereal, Veil and Alley only: the raised 11th without its 5th, chords with no 3rd at all
   lyd: [0, 4, 11, 2, 6], 5: [0, 7], 62: [0, 2, 7, 9], 57: [0, 7, 2, 10],
@@ -61,7 +61,7 @@ const COLOUR_TONES = Object.freeze({
 const COLOUR_NAME = { maj: '', min: 'm', sus2: 'sus2', sus4: 'sus4', add9: 'add9', maj7: 'maj7', m7: 'm7', maj9: 'maj9',
   m9: 'm9', 69: '6/9', '7sus4': '7sus4', 7: '7', 9: '9', 13: '13', '9sus4': '9sus4', m11: 'm11', m6: 'm6', lyd: 'maj9#11', 5: '5', 62: '6/9 sus', 57: '7sus2' };
 
-// Eight colours per degree: a codon's low half picks one; repeats are weights (THEORY.md COLOUR, rules 4 and 5).
+// Eight colours per degree: a codon's low half picks one; repeats are weights.
 const COL = {
   I: ['add9', 'maj7', 'sus2', 'maj9', '69', 'maj', 'add9', 'sus4'],
   II: ['m7', 'm9', 'sus2', 'm7', 'min', 'sus4', 'm9', 'm7'],
@@ -99,7 +99,7 @@ const JAZZ_COLOURS = Object.freeze({
   minor: { 0: JAZZ.i, 2: JAZZ.I, 3: JAZZ.i, 4: JAZZ.v, 5: ['maj9', 'maj7', '69', 'maj9', 'maj7', '69', 'maj9', 'maj7'], 6: JAZZ.V },
 });
 
-// The loop is eight chords; each place has eight choices (a codon's high half). THEORY.md PLACES: fitted so that chords
+// The loop is eight chords; each place has eight choices (a codon's high half). Fitted so that chords
 // follow each other about as often as they do in worship and ambient songs. Degree 0–6; true = over its third.
 const c = (deg, over3 = false) => ({ deg, over3 });
 const SONG_PLACES = {
@@ -133,7 +133,7 @@ const SONG_NEXT = {
  * Harmony by style. places: the loop (above); next: how often one degree follows another, what random() and mutate()
  * weigh their picks by; colours: per degree. chromatic: colours that leave the key on purpose, and the degrees they
  * must lead to; anywhere else decodeLoop puts a plain colour of the degree instead, and never more than two a loop.
- *   song     THEORY.md: fitted to about 24,000 chord charts, most of them worship songs (NOTICE)
+ *   song     fitted to about 24,000 chord charts, most of them worship songs (NOTICE)
  *   ambient  fitted to 358 major and 120 minor ambient charts (genre-counts.json: the minor side is thin evidence);
  *            fewer Vs and more ii and iii than counted, as in `song` (inference)
  *   open     the ambient motions with open colours (Garden)
@@ -217,7 +217,7 @@ const STYLES = Object.freeze({
 
 
 /**
- * Key changes, by semitones up from the old tonic to the new (THEORY.md §5). via: chords both keys have, [degree of the
+ * Key changes, by semitones up from the old tonic to the new. via: chords both keys have, [degree of the
  * NEW key, colour], best first; hop: no chord in common, so one chord of that key (semitones from the old tonic) first.
  */
 const PIVOTS = Object.freeze({
@@ -235,7 +235,7 @@ const ARRIVE = '7sus4';
 const LOW_INTERVAL_LIMITS = Object.freeze({ 1: 52, 2: 51, 3: 48, 4: 46, 5: 46, 6: 46, 7: 34, 8: 43, 9: 41, 10: 41,
   11: 41, 13: 40, 14: 39, 15: 36, 16: 34 });
 
-/** What a pad voicing pays for, beside the semitones its voices move (THEORY.md rules 9, 10, 14, 15). */
+/** What a pad voicing pays for, beside the semitones its voices move. */
 const VOICING = Object.freeze({
   register: 0.35, spacing: 0.45, wide: 8, second: 1.5,          // off centre; off the wanted gap; a gap over an octave; a 2nd
   leap4: 4, leap7: 8, together: 6, parallel: 6, common: -8,      // a voice over 4 / 7; all one way; 5ths or 8ves with the bass; a tone kept
@@ -272,7 +272,7 @@ const COMPS = Object.freeze([
 const ANSWERS = Object.freeze(['echo', 'fall', 'vary', 'turn', 'echo', 'rise', 'vary', 'fall']);
 
 /**
- * Motif shapes (THEORY.md §6, our own): `start` in semitones over the root, notes as [move in chord tones, pulses],
+ * Motif shapes (our own): `start` in semitones over the root, notes as [move in chord tones, pulses],
  * null = a rest. random() and mutate() spell them as codons.
  */
 const MOTIFS = Object.freeze({
@@ -294,7 +294,7 @@ const MOTIFS = Object.freeze({
   "rocking three": { for: 'keys', start: 0, notes: [[0, 1.5], [2, 1.5], [-1, 3]] },
 });
 /**
- * What the bells do on each chord of the loop (THEORY.md §6, "developing one motif over a loop"): the motif, again on
+ * What the bells do on each chord of the loop (developing one motif over a loop): the motif, again on
  * the new chord, a rest, with its last note changed, again, an answer, its first two notes, then slow to the end.
  */
 const FORM = Object.freeze(['same', 'same', 'rest', 'vary', 'same', 'answer', 'two', 'slow']);
@@ -356,7 +356,8 @@ return { TABLES, COLOUR_TONES, COLOUR_NAME, STYLES, PIVOTS, ARRIVE, LOW_INTERVAL
 AmbientLib['own'] = (() => {
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 //
-// What the free sounds ask of the moods: how long they take to arrive (seconds, measured), which have velocity layers.
+// What the free sounds ask of the moods: how long they take to arrive (seconds, measured), which have velocity layers, which sets there are. The moods in
+// moods.js are written for other sounds; moods.js arrange('free') puts these in.
 const at = (lead, more = {}) => Object.freeze({ lead, layered: [], ...more });
 const OWN = Object.freeze({
   rain: at({ pad: 1.4, air: 1.25, drone: 1.2 }),
@@ -375,7 +376,7 @@ const OWN = Object.freeze({
   ethereal: at({ pad: 1.4, air: 1.5, drone: 1.2 }),
   veil: at({ pad: 0.9, air: 1.3, drone: 1.2 }),
   alley: at({ pad: 1.1, air: 1.3, drone: 1.2 }, { layered: ['keys', 'low', 'steel'] }),
-  // four pairs take turns, of the leads and answers that were liked
+  // four pairs of a lead and an answer take turns
   cavern: at({ pad: 2.3, air: 1.3, drone: 0.6 }, { layered: ['keys', 'keysAlt'], sets: [
     { id: 'daegeum', label: 'Daegeum and geomungo', share: 0.52 },
     { id: 'shakuhachi', label: 'Shakuhachi and soft koto', share: 0.16, places: { line: 'lineAlt', keys: 'keysAlt' }, plays: { line: { range: [62, 77], solo: { breath: [3.2, 6.5], silence: [5, 12] } }, keys: { range: [48, 65] } } },
@@ -389,6 +390,7 @@ const OWN = Object.freeze({
     { id: 'moving', label: 'Moving pad', share: 0, places: { pad: 'padAltD', line: 'lineAlt', keys: 'keysAltC', bells: 'bellsAltD' } }, // the second version: only when it is picked
   ] }),
 });
+/** Moods that this build doesn't have. */
 const LEFT_OUT = Object.freeze([]);
 
 return { OWN, LEFT_OUT };
@@ -404,7 +406,7 @@ AmbientLib['moods'] = (() => {
 //
 // every: how often something happens over the pad in the calm moods, in seconds from one small figure to the next, with Busy in
 // the middle: scaled by the genes, by who is on stage and by Busy (`(0.75 / busy) ^ 1.6`). weather: the bed it brings.
-// motifs: shapes of tables.js. loops (four chords, said twice with changes; style `song`: THEORY.md's most used): eight chords, "degree[b for over the third]:colour", in home.mode; they must be spellable from tables.js's
+// motifs: shapes of tables.js. loops (four chords, said twice with changes; style `song`: the most used): eight chords, "degree[b for over the third]:colour", in home.mode; they must be spellable from tables.js's
 // tables (a test checks). layered: which of the mood song's sounds have several velocity layers (feel.js TOUCH). alleles: for each codon of each gene, the values random() and mutate() choose from.
 
 const { withBed } = AmbientLib['feel'];
@@ -955,8 +957,38 @@ const MOODS = {
     },
   },
 };
-for (const [id, o] of Object.entries(OWN)) Object.assign(MOODS[id], o, { lead: { ...MOODS[id].lead, ...o.lead } });
+/**
+ * Fuller: what is rare, oftener. Without it an average ten minutes can pass with hardly one of the rare events.
+ * Only how often: strokes, loudness, reasons, and the distances of percussion.js (APART, RARE) stay, and so do the lines, the pad and the tide.
+ * The steady moods (Focus, Quiet room, Lofi) and the others without rare things of their own aren't here.
+ */
+const FULLER = Object.freeze({ rain: 2, garden: 2, night: 2, alley: 1.6, cavern: 2.2, veil: 2.8, still: 1.8, ethereal: 2.8 });
+for (const [id, x] of Object.entries(FULLER)) {
+  const m = MOODS[id];
+  if (m.hits) m.hits = m.hits.map((h) => (h.run ? h : { ...h, chance: +Math.min(0.7, h.chance * x).toFixed(2), apart: Math.round(h.apart / x), hour: Math.round(h.hour * x) }));
+  if (m.guests) m.guests = m.guests.map((g) => ({ ...g, ...(g.every ? { every: Math.round(g.every / x) } : {}), ...(g.often ? { often: +Math.min(0.9, g.often * x).toFixed(2) } : {}) }));
+}
 for (const id of LEFT_OUT) delete MOODS[id];
+/**
+ * Two arrangements of the same moods. `own`, as they are written above: for songs that people set up with sounds of their own (FORMAT.md, Your own
+ * arrangement of a mood). `free`: with what the free sounds ask for (own.js). The plugin sets it to the one of the song that plays. Each is an object
+ * of its own, so what is worked out from a mood (feel.js) belongs to one of them.
+ */
+const ARRANGED = { own: { ...MOODS }, free: Object.fromEntries(Object.entries(MOODS).map(([id, m]) => { const o = OWN[id] || {}; return [id, { ...m, ...o, lead: { ...m.lead, ...o.lead } }]; })) };
+let arranged = 'own';
+const arrangement = () => arranged;
+/** A set of sounds that the mood has in one of them (only there it can be chosen: genome.js setOf). */
+const hasSet = (mood, id) => Object.values(ARRANGED).some((a) => a[mood]?.sets?.some((x) => x.id === id));
+/** A mood as one of them has it. */
+const moodIn = (which, id) => ARRANGED[which][id];
+/** @param {'free'|'own'} which @returns {boolean} whether it changed */
+function arrange(which) {
+  if (which === arranged || !ARRANGED[which]) return false;
+  arranged = which;
+  for (const id of Object.keys(ARRANGED[which])) MOODS[id] = ARRANGED[which][id];
+  return true;
+}
+
 /** Whether a mood has drums, bells or small metals for the Percussion control. */
 const hasDrums = (m) => !!(m && (m.hits || m.beatKit || m.arc?.cues || m.guests?.some((g) => g.perc)));
 const MOOD_IDS = Object.freeze(Object.keys(MOODS));
@@ -968,7 +1000,7 @@ function withMood(mood, fn) {
   try { return fn(id); } finally { delete MOODS[id]; }
 }
 
-return { MOODS, hasDrums, MOOD_IDS, withMood };
+return { MOODS, FULLER, arrangement, hasSet, moodIn, arrange, hasDrums, MOOD_IDS, withMood };
 })();
 
 // ──────────── lib/harmony.js ────────────
@@ -1190,7 +1222,7 @@ function voicePad(chord, o, tries = 0) {
   walk(0, []);
   if (best) return best.v;
   if (tries === 0) return voicePad(chord, { ...o, lo: lo - 4, hi: hi + 4 }, 1); // a little more room
-  if (tries === 1) return voicePad(chord, { ...o, lo: lo - 3, hi: hi + 3 }, 2);  // closer than liked
+  if (tries === 1) return voicePad(chord, { ...o, lo: lo - 3, hi: hi + 3 }, 2);  // closer than it should be
   return count > 3 ? voicePad(chord, { ...o, count: count - 1 }, 0) : [];
 }
 
@@ -1212,7 +1244,7 @@ return { COLOUR_TONES, lineScale, scaleOf, pcName, keyName, decodeLoop, chordIn,
 AmbientLib['genome'] = (() => {
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 //
-// The genome (GENOME.md): a strand of A, C, G, T decides the music. Every strand decodes to something in key: codons
+// The genome: a strand of A, C, G, T decides the music. Every strand decodes to something in key: codons
 // pick from musical tables (harmony.js) and ranges (moods.js), never raw pitches. Pure functions; everything random
 // comes from a seed, so the same call gives the same child.
 //
@@ -1228,7 +1260,7 @@ AmbientLib['genome'] = (() => {
 const { Rng } = AmbientLib['rng'];
 const { parseKey, PC_NAMES } = AmbientLib['theory'];
 const { chordIn, decodeLoop } = AmbientLib['harmony'];
-const { MOODS, MOOD_IDS } = AmbientLib['moods'];
+const { hasSet, MOODS, MOOD_IDS } = AmbientLib['moods'];
 const { TABLES, ANSWERS, FIRST, LENGTHS, MOTIFS, MOVES, STARTS, STYLES } = AmbientLib['tables'];
 
 const LETTERS = 'ACGT';
@@ -1643,7 +1675,7 @@ function sanitize(o) {
   const k = parseKey(o.key);
   const h = MOODS[o.mood].home;
   return { v: 1, tables: Number.isInteger(o.tables) && o.tables >= 1 && o.tables <= TABLES ? o.tables : 1, id: /^[a-z0-9]{1,24}$/i.test(o.id) ? o.id : `o${hash(o.dna).toString(36)}`, name: str(o.name, 24) || nameFor(o.dna), mood: o.mood,
-    key: PC_NAMES[k ? k.tonic : h.tonic], mode: o.mode === 'minor' || o.mode === 'major' ? o.mode : h.mode, dna: o.dna, ...(setOf(o.mood, o.set) ? { set: o.set } : {}),
+    key: PC_NAMES[k ? k.tonic : h.tonic], mode: o.mode === 'minor' || o.mode === 'major' ? o.mode : h.mode, dna: o.dna, ...(hasSet(o.mood, o.set) ? { set: o.set } : {}),
     locks: Array.isArray(o.locks) ? GENE_IDS.filter((g) => o.locks.includes(g)) : [],
     parents: Array.isArray(o.parents) ? o.parents.filter((p) => typeof p === 'string').slice(0, 2).map((p) => str(p, 24)) : [],
     born: Number.isFinite(o.born) ? o.born : 0, kept: o.kept === true };
@@ -1798,7 +1830,7 @@ const ROLE_JOB = Object.freeze({ bed: 'middle, endless: the piece itself', under
   answer: 'another colour, phrases: replies', sparkle: 'high, short: rare points of light', depth: 'low, short: rare weight', drums: 'far drums', glint: 'a rare bright stroke', sweeps: 'rare runs', cries: 'very rare, far away', doubling: 'sings the theme along', chimes: 'rare tones of stone or iron' });
 /** Which roles may speak only now and then, each alone (guests.js). */
 const GUESTS = Object.freeze(['depth', 'drums', 'glint', 'sweeps', 'cries', 'chimes']);
-/** Rig's words for kinds of instruments (song topic, SONGMAKE.md). */
+/** Rig's words for kinds of instruments (song topic). */
 const KINDS = Object.freeze(['piano', 'keys', 'organ', 'pad', 'synth', 'lead', 'bells', 'guitar', 'bass', 'strings', 'choir', 'drone', 'wind', 'plucked', 'percussion', 'other']);
 const MANNERS = Object.freeze(['drops', 'motif', 'pulse', 'lofi', 'glow', 'air', 'dark', 'deep']);
 const DAYS = ['rise', 'crest', 'fall', 'rest'];
@@ -1814,7 +1846,7 @@ const WISH = obj({ id: opt(text('id', 80)), name: opt(text('name', 80)), kind: o
 const RECORDING = obj({ on: { t: 'note', def: 'C3' }, seconds: num('', 0.1, 60, 3, 's'), holds: opt(list('', { t: 'pc' }, 12)), then: opt({ t: 'note', def: 'C3' }), inKey: opt({ t: 'key', def: 'D minor' }) });
 const BAND = obj({ on: yes(''), type: one('', ['peak', 'lowShelf', 'highShelf', 'lowshelf', 'highshelf', 'notch', 'lowpass', 'highpass'], 'peak'), hz: int('', 20, 20000, 1000, 'Hz'), db: num('', -24, 24, 0), q: num('', 0.1, 18, 0.9) });
 
-/** A place of the song, in the words, units and limits of Rig's own call for making songs (SONGMAKE.md). What is optional has Rig's default. */
+/** A place of the song, in the words, units and limits of Rig's own call for making songs. What is optional has Rig's default. */
 const SOUND = obj({
   level: num('level', 0, 2, 0.8, 'dB'), pan: num('pan', -1, 1, 0, 'pan'), width: num('width', 0, 1.5, 1, '%'), octave: int('octave', -2, 2, 0), transpose: opt(int('transpose', -12, 12, 0)),
   range: opt(list('keys', int('', 0, 127, 0), 2, [0, 127], { exact: 2 })), velocity: opt(one('velocity curve', ['soft', 'normal', 'hard', 'fixed'], 'normal')), fixedVelocity: opt(int('fixed velocity', 1, 127, 100)),
@@ -1928,7 +1960,7 @@ const OWN = Object.freeze({
   // the hum below in front (with the rumble: moods.js weather), the choir wide, the crystal all round, each tone with a place of its own; the thin tone of the blackout is the pad's first: straight ahead
   reentry: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(-72, { width: 70 }), at(72, { width: 70 }), at(-118, { width: 60 }), at(118, { width: 60 }), at(180, { dist: 'far', width: 90 })]) }),
     bells: Object.freeze({ each: 'tone', at: Object.freeze([at(35, { el: 30, dist: 'far' }), at(-60, { el: 20, dist: 'far' }), at(110, { el: 15, dist: 'far' }), at(-135, { el: 30, dist: 'far' }), at(165, { el: 20, dist: 'far' }), at(-20, { el: 45, dist: 'far' }), at(75, { el: 45, dist: 'far' }), at(-95, { el: 45, dist: 'far' })]) }), keys: at(-30, { el: 5, dist: 'far' }) },
-  // Alley and Rain sit as in the demo that was approved
+  // Alley and Rain have a seating plan of their own (`at`)
   alley: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(180, { dist: 'far', width: 60 }), at(0, { el: 52, dist: 'far' })]) }),
     // both sides have their share (test/stage.test.mjs): the flute a little right with the sweeps, the two kotos left, drums and bamboo cries by turns
     line: at(9, { el: 4, width: 14 }), gesture: at(9, { el: 4, width: 14 }), dark: at(-20, { dist: 'far', width: 14 }), keys: at(-50, { el: 2, width: 18 }), low: at(-30), steel: at(-80, { el: 12, dist: 'far' }), sweep: at(100, { el: 5, dist: 'far' }),
@@ -1948,7 +1980,7 @@ const MURMUR = Object.freeze({ each: 'phrase', at: Object.freeze([at(-122, { el:
 const singleOf = (mood, layer) => SINGLE[mood]?.[layer] || null;
 const murmurOf = (mood) => (mood === 'rain' ? MURMUR : null);
 
-/** Which of its layer's places a tone takes, as in the demo: semitones over the key note nearest D3 (B2 in Rain) to a number in `at`. Others take what is free. */
+/** Which of its layer's places a tone takes: semitones over the key note nearest D3 (B2 in Rain) to a number in `at`. Others take what is free. */
 const SEATS = Object.freeze({ alley: { pad: { 0: 0, 15: 1, 12: 2, 3: 3, 7: 4, 10: 5, 17: 6, 19: 7 } }, rain: { pad: { 10: 0, 19: 1, 17: 2, 14: 3, 15: 4, 24: 5, 26: 6, 29: 7 } } });
 
 /** One-shots of the weather: the first that fits. A list is taken in turn; `to` and `secs`: it moves there while it sounds. */
@@ -1977,7 +2009,7 @@ AmbientLib['moodfile'] = (() => {
 //   clean(value)            → {file, notes} | {error}      the same from an object: always a whole, valid file
 //   moodOf(file)            → what the engine plays (as in moods.js), with the numbers of feel.js
 //   pieceOf(file)           → the organism (genome.js)
-//   songOf(file)            → {name, song} for Rig's songs.make (SONGMAKE.md)
+//   songOf(file)            → {name, song} for Rig's songs.make
 //   fileOf(mood, sounds, …) → the file of a mood
 //
 // Text from outside is only ever compared, measured and copied; nothing in it is run, looked up or followed.
@@ -2317,7 +2349,7 @@ function moodOf(f) {
 const pieceOf = (f, born = 0) => G.asPiece({ dna: f.piece.strand, tables: f.piece.tables, mood: f.id, name: f.piece.name || f.name, key: f.piece.key, mode: f.piece.mode, set: f.piece.set, born });
 
 const uncut = ({ cutHz, hiCutHz, ...eq }) => ({ ...(cutHz > 20 ? { cutHz } : {}), ...(hiCutHz < 20000 ? { hiCutHz } : {}), ...eq });
-/** The song, for Rig's songs.make (SONGMAKE.md), which wants an instrument's id with its type in front. */
+/** The song, for Rig's songs.make, which wants an instrument's id with its type in front. */
 function songOf(f) {
   const last = Math.max(0, ...f.roles.flatMap((r) => r.places)), places = [];
   for (let n = 1; n <= last; n++) {
@@ -2341,7 +2373,7 @@ function shownOf(f) {
 
 const names = (pair) => pair.map(noteName);
 const less = (o, d) => Object.fromEntries(Object.entries(o).filter(([k, v]) => v !== undefined && JSON.stringify(v) !== JSON.stringify(d[k])));
-/** Rig's defaults (SONGMAKE.md): not written. */
+/** Rig's defaults: not written. */
 const RIG = Object.freeze({ transpose: 0, range: [0, 127], velocity: 'normal', mono: 'off', sustain: true, attack: 0 });
 const unrecord = (k) => ({ on: noteName(k.note), seconds: k.secs, ...(k.tones ? { holds: k.tones.map((t) => PC_NAMES[t]) } : {}), ...(k.far ? { then: noteName(k.far) } : {}), ...(k.key ? { inKey: `${PC_NAMES[k.key.tonic]} ${k.key.mode}` } : {}) });
 
@@ -2833,7 +2865,7 @@ return { showNum, writeMd, readMd, sayNote, readMood };
 AmbientLib['dna'] = (() => {
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 //
-// The strand's layout as GENOME.md fixes it, and small helpers on codons. Pure: no DOM.
+// The strand's layout as lib/genome.js fixes it, and small helpers on codons. Pure: no DOM.
 
 const LETTERS = 'ACGT';
 
