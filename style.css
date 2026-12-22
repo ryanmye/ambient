@@ -65,7 +65,9 @@ button { cursor: pointer; }
 .top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 1.5rem; height: 64px; padding: 0 var(--gutter); font-size: 1.1rem; }
 .top a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .top a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.brand { font-weight: 560; margin-right: auto; }
+.brand { margin: 0 auto 0 0; white-space: nowrap; }
+.brand a:last-child { font-weight: 560; }
+.brand > span { opacity: .5; margin-inline: .3em; }
 .top nav { display: flex; gap: 1.6rem; color: var(--soft); }
 .top nav .rig { color: var(--ink); }
 .theme { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.2rem; background: none; border: 0; color: var(--soft); }
