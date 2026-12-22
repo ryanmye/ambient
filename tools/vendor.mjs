@@ -9,7 +9,7 @@ import { basename, join } from 'node:path';
 
 const from = process.argv[2];
 if (!from) { console.error('usage: node tools/vendor.mjs <plugin folder>'); process.exit(2); }
-const FILES = ['rng', 'theory', 'tables', 'guests', 'feel', 'moods', 'harmony', 'genome', 'tide', 'arc', 'moodshape', 'moodfile', 'moodtext'].map((n) => `lib/${n}.js`)
+const FILES = ['rng', 'theory', 'tables', 'guests', 'feel', 'own', 'moods', 'harmony', 'genome', 'tide', 'arc', 'moodshape', 'where', 'moodfile', 'moodtext'].map((n) => `lib/${n}.js`)
   .concat(['window/js/dna.js', 'window/js/knots.js']);
 
 const done = new Set();

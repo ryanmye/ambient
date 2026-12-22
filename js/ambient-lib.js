@@ -543,6 +543,32 @@ const withBed = (...ids) => Object.freeze({ ...WEATHER, beds: Object.freeze(ids.
 return { TOUCHED, TIDE, feelOf, weatherOf, withBed };
 })();
 
+// ──────────── lib/own.js ────────────
+AmbientLib['own'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// What the free sounds ask of the moods: how long they take to arrive (seconds, measured), which have velocity layers.
+const at = (lead, more = {}) => Object.freeze({ lead, layered: [], ...more });
+const OWN = Object.freeze({
+  rain: at({ pad: 1.4, air: 1.25, drone: 1.2 }),
+  morning: at({ pad: 1.4, air: 1.25, drone: 1.2 }, { hands: 'piano' }),
+  night: at({ pad: 1.8, air: 1.25, drone: 1.2 }, { layered: ['line', 'bells'], sets: [{ id: 'vibes', label: 'Soft vibes' }, { id: 'bells', label: 'Hand chimes', places: { line: 'lineAlt', bells: 'bellsAlt' } }] }),
+  focus: at({ pad: 1.5, air: 1.25, drone: 1.2 }, { layered: ['bells'] }),
+  still: at({ pad: 1.8, air: 1.3, drone: 1.2 }),
+  lofi: at({ pad: 0.05, air: 0.7, drone: 0.1 }, { layered: ['line', 'bells'] }),
+  garden: at({ pad: 0.9, air: 1.3, drone: 1.2 }),
+  horizon: at({ pad: 1.6, air: 1.3, drone: 0.4, shade: 0.7 }),
+  'first-light': at({ pad: 1.9, air: 1.3, drone: 0.4 }),
+  ethereal: at({ pad: 1.4, air: 1.5, drone: 1.2 }),
+  veil: at({ pad: 0.9, air: 1.3, drone: 1.2 }),
+  alley: at({ pad: 1.1, air: 1.3, drone: 1.2 }, { layered: ['keys', 'low', 'steel'] }),
+  cavern: at({ pad: 2.3, air: 1.3, drone: 0.6 }),
+});
+const LEFT_OUT = Object.freeze([]);
+
+return { OWN, LEFT_OUT };
+})();
+
 // ──────────── lib/moods.js ────────────
 AmbientLib['moods'] = (() => {
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
@@ -557,6 +583,7 @@ AmbientLib['moods'] = (() => {
 // tables (a test checks). layered: which of the mood song's sounds have several velocity layers (feel.js TOUCH). alleles: for each codon of each gene, the values random() and mutate() choose from.
 
 const { withBed } = AmbientLib['feel'];
+const { LEFT_OUT, OWN } = AmbientLib['own'];
 
 // a motif codon from a move (chord tones up or down, or rest) and a length in pulses: genome.js MOVES and LENGTHS
 const MOVE = { 1: 0, '-1': 1, 2: 2, 0: 3, '-2': 4, 3: 5, rest: 6 };
@@ -925,6 +952,8 @@ const MOODS = {
     },
   },
 };
+for (const [id, o] of Object.entries(OWN)) Object.assign(MOODS[id], o, { lead: { ...MOODS[id].lead, ...o.lead } });
+for (const id of LEFT_OUT) delete MOODS[id];
 const MOOD_IDS = Object.freeze(Object.keys(MOODS));
 
 /** Do something with a mood that isn't among them (one from a file). */
@@ -1830,6 +1859,11 @@ const KINDS = Object.freeze(['piano', 'keys', 'organ', 'pad', 'synth', 'lead', '
 const MANNERS = Object.freeze(['drops', 'motif', 'pulse', 'lofi', 'glow', 'air', 'dark', 'deep']);
 const DAYS = ['rise', 'crest', 'fall', 'rest'];
 
+/** Distances a place may have in words (metres for Rig: 2.5, 6, 16, 45). */
+const FAR = Object.freeze(['near', 'middle', 'far', 'horizon']);
+/** Where a sound comes from, for Rig's Surround: around, one place (which may move), or places that its tones or its phrases take in turn. */
+const WHERE = Object.freeze({ az: num('', -180, 180, 0, '', 0), el: num('', -30, 75, 0, '', 0), metres: num('', 2, 60, 6, '', 1), width: num('', 0, 120, 16, '', 0), secs: num('', 1, 120, 30, 's', 0), places: 16 });
+
 /** One wish for an instrument: the exact one by id or name, or any of a kind. */
 const WISH = obj({ id: opt(text('id', 80)), name: opt(text('name', 80)), kind: opt(one('kind', KINDS, 'other')), pack: opt(text('pack', 60)) });
 /** A recording that sits on one key: which key, how long it is, the pitch classes it holds, one still farther away that may follow, the only key it fits. */
@@ -1854,10 +1888,10 @@ const PLAYS = obj({
   room: opt(list('quiet before and after', num('', 0, 60, 2.5, 's'), 2, [2.5, 3], { exact: 2, words: ['s before', 's after'] })), anyTone: opt(yes('any tone that agrees')),
   recordings: opt(list('recording', { ...RECORDING, t: 'recording' }, 32, [], { each: true })),
 });
-const ROLE = obj({ role: one('', Object.keys(ROLES), 'bed'), set: opt(text('in the set', 24)), empty: opt(text('empty because', 200)), places: list('place', int('', 1, 16, 1), 2, []), instrument: list('', { ...WISH, t: 'wish' }, 8, []), sound: opt(SOUND), plays: PLAYS, position: opt({ t: 'kept', label: 'position' }) });
+const ROLE = obj({ role: one('', Object.keys(ROLES), 'bed'), set: opt(text('in the set', 24)), empty: opt(text('empty because', 200)), places: list('place', int('', 1, 16, 1), 2, []), instrument: list('', { ...WISH, t: 'wish' }, 8, []), sound: opt(SOUND), plays: PLAYS, where: opt({ t: 'where', label: 'where' }) });
 
-/** A recording under the music. position: where it comes from; reserved for Rig's Surround (SPATIAL.md), kept as it is and not used yet. */
-const BED = { t: 'bed', fields: { id: { t: 'id', def: 'rain-leaves' }, level: num('', 0, 2, 1, '%'), position: opt({ t: 'kept', label: 'position' }) } };
+/** A recording under the music. */
+const BED = { t: 'bed', fields: { id: { t: 'id', def: 'rain-leaves' }, level: num('', 0, 2, 1, '%'), where: opt({ t: 'where', label: 'where' }) } };
 
 /** A tune: [chord of the stage from 0, beat of 4, step of the scale from the key note, beats]. */
 const TUNE = { t: 'tune', fields: { name: text('', 24, 'theme'), notes: list('', { t: 'tuneNote' }, 64) } };
@@ -1921,7 +1955,34 @@ function noteNumber(s) {
   return n >= 0 && n <= 127 ? n : null;
 }
 
-return { FORMAT, VERSION, RULES, ROLES, ROLE_OF, USUAL, ROLE_JOB, GUESTS, KINDS, MANNERS, WISH, RECORDING, SOUND, PLAYS, ROLE, MOOD, noteName, noteNumber };
+return { FORMAT, VERSION, RULES, ROLES, ROLE_OF, USUAL, ROLE_JOB, GUESTS, KINDS, MANNERS, FAR, WHERE, WISH, RECORDING, SOUND, PLAYS, ROLE, MOOD, noteName, noteNumber };
+})();
+
+// ──────────── lib/where.js ────────────
+AmbientLib['where'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Where each sound sits around the listener, for Rig's Surround (degrees: 0 in front, 90 right, 180 behind, -90 left; `el` up; `dist` near, middle, far,
+// horizon or metres; `width` between its own left and right). A mood's file carries it as `where`. Rigs without Surround ignore it. Data only.
+
+const at = (az, o = {}) => Object.freeze({ az, ...o });
+/** The bed is all around: each tone keeps a place of its own, the lowest in front. */
+const ROUND = Object.freeze({ each: 'tone', at: Object.freeze([at(0, { width: 120 }), at(-62), at(62), at(-100), at(115), at(-140), at(140), at(180)]) });
+/** The usual staging, by engine layer. */
+const STAGE = Object.freeze({
+  drone: at(0), pad: ROUND, shade: at(180, { dist: 'far', width: 60 }), air: Object.freeze({ each: 'tone', at: Object.freeze([at(-45, { el: 52 }), at(45, { el: 52 }), at(-120, { el: 45 }), at(120, { el: 45 })]) }),
+  line: at(18, { el: 4, width: 14 }), gesture: at(18, { el: 4, width: 14 }), dark: at(-24, { dist: 'far', width: 14 }), double: at(0, { width: 90 }), keys: at(-62, { el: 2, width: 18 }),
+  bells: Object.freeze({ each: 'phrase', at: Object.freeze([at(48, { el: 40, dist: 'far' }), at(-112, { el: 28, dist: 'far' }), at(95, { el: 32, dist: 'far' }), at(-150, { el: 20, dist: 'far' })]) }),
+  low: at(-35), strike: at(148, { dist: 'horizon' }), steel: at(78, { el: 12, dist: 'far' }), sweep: at(-100, { el: 5, dist: 'far' }), cry: at(118, { dist: 'horizon' }), chime: at(-78, { el: 14, dist: 'far' }),
+});
+const OWN = Object.freeze({
+  rain: { line: at(16, { el: 4, width: 14 }), bells: at(-58, { el: 10, width: 18 }) },          // its small bells answer from the left
+  lofi: { pad: at(0, { width: 60 }), drone: at(0), air: at(180, { dist: 'far', width: 90 }), line: at(35), keys: at(-40), bells: at(60, { el: 10 }), strike: at(0, { width: 50 }) }, // a small room, in front
+  horizon: { shade: ROUND, bells: at(-50, { el: 6, dist: 'far' }), line: at(0, { width: 40 }) }, // the strings open all around; the theme is ahead of you
+});
+const whereOf = (mood, layer) => OWN[mood]?.[layer] || STAGE[layer] || null;
+
+return { whereOf };
 })();
 
 // ──────────── lib/moodfile.js ────────────
@@ -1940,12 +2001,13 @@ AmbientLib['moodfile'] = (() => {
 // Text from outside is only ever compared, measured and copied; nothing in it is run, looked up or followed.
 
 const { feelOf, TOUCHED, weatherOf } = AmbientLib['feel'];
+const { whereOf } = AmbientLib['where'];
 const { parseChord } = AmbientLib['arc'];
 const { withMood } = AmbientLib['moods'];
 const G = AmbientLib['genome'];
 const { AmbientEngine } = AmbientLib['engine'];
 const { COLOUR_NAME, STYLES, TABLES } = AmbientLib['tables'];
-const { FORMAT, GUESTS, KINDS, MOOD, noteName, noteNumber, ROLE, ROLE_OF, ROLES, RULES, USUAL, VERSION } = AmbientLib['moodshape'];
+const { FORMAT, FAR, GUESTS, KINDS, MOOD, noteName, noteNumber, ROLE, ROLE_OF, ROLES, RULES, USUAL, VERSION, WHERE } = AmbientLib['moodshape'];
 const { mod12, parseKey, PC_NAMES } = AmbientLib['theory'];
 const { pcName } = AmbientLib['harmony'];
 
@@ -2068,7 +2130,7 @@ function check(v, s, at, say) {
       if (!Array.isArray(v) || !v.length || v.length > s.of || v.some((x) => !Number.isInteger(x) || x < 0 || x > 63)) return no(`needs whole numbers from 0 to 63, at most ${s.of} of them`);
       return [...v];
     }
-    case 'kept': { const x = keep(v, 0); return x === BAD ? no('has too much in it') : x; }
+    case 'where': { const x = cleanWhere(v, at, say); return x || no('needs "around", or a place such as { "az": 18, "dist": "middle" }'); }
     case 'list': {
       if (!Array.isArray(v)) return no('needs a list');
       if (s.exact && v.length !== s.exact) return no(`needs exactly ${s.exact}, and has ${v.length}`);
@@ -2091,18 +2153,24 @@ function check(v, s, at, say) {
     }
   }
 }
-/** Something a newer version may understand: kept as it is when it is small and plain. */
-function keep(v, depth) {
-  if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) return v;
-  if (typeof v === 'string') return plain(v, 80);
-  if (depth > 2 || typeof v !== 'object') return BAD;
-  const e = Array.isArray(v) ? v.map((x) => ['', x]) : Object.entries(v);
-  if (e.length > 12) return BAD;
-  const out = e.map(([k, x]) => [plain(k, 24), keep(x, depth + 1)]);
-  if (out.some(([k, x]) => x === BAD || k === '__proto__')) return BAD;
-  return Array.isArray(v) ? out.map(([, x]) => x) : Object.fromEntries(out);
+/** A place around the listener (moodshape.js WHERE), or null. */
+function cleanWhere(v, at, say, inside = false) {
+  if (v === 'around' && !inside) return v;
+  if (!isObj(v)) return null;
+  const n = (k, x = v[k]) => check(x, WHERE[k], `${at}, ${k}`, say), out = {};
+  for (const k of Object.keys(v).slice(0, 40)) if (!(inside ? ['az', 'el', 'dist', 'width'] : ['az', 'el', 'dist', 'width', 'to', 'secs', 'each', 'at']).includes(k)) say(at, `has a field I don't know, ${quote(k)}`);
+  if (!inside && (v.each !== undefined || v.at !== undefined)) {
+    const list = Array.isArray(v.at) ? v.at.slice(0, WHERE.places).map((x) => cleanWhere(x, at, say, true)).filter(Boolean) : [];
+    return list.length ? { each: v.each === 'phrase' ? 'phrase' : 'tone', at: list } : null;
+  }
+  if (typeof v.az !== 'number') return null;
+  out.az = n('az') === -180 ? 180 : n('az');
+  if (v.el) out.el = n('el');
+  if (FAR.includes(v.dist)) { if (v.dist !== 'middle') out.dist = v.dist; } else if (typeof v.dist === 'number') out.dist = n('metres', v.dist);
+  if (typeof v.width === 'number') out.width = n('width');
+  if (!inside && isObj(v.to) && typeof v.to.az === 'number') { const to = cleanWhere(v.to, at, say, true); if (to) { out.to = to; out.secs = v.secs === undefined ? WHERE.secs.def : n('secs'); } }
+  return out;
 }
-
 /** Everyday words for Rig's kinds. */
 const WORDS = Object.freeze({ flute: 'wind', flutes: 'wind', whistle: 'wind', koto: 'plucked', harp: 'plucked', zither: 'plucked', pluck: 'plucked', drum: 'percussion', drums: 'percussion', mallet: 'bells', bell: 'bells', chimes: 'bells', vibraphone: 'bells', voices: 'choir', vocal: 'choir', epiano: 'keys', rhodes: 'keys', string: 'strings', cello: 'strings', violin: 'strings', pads: 'pad', sound: 'other', instrument: 'other' });
 /** 'any flute' → 'wind'; null when it isn't such a wish. */
@@ -2248,8 +2316,10 @@ function moodOf(f) {
   m.sets?.forEach((s) => { for (const [l, name] of Object.entries(s.places || {})) touch[name] = f.roles.find((r) => r.set === s.id && ROLES[r.role] === l).plays.touch || single; });
   m.feel = { fadeIn: bed.fadeIn ?? 2.4, fadeCounts: bed.fadeCounts ?? bed.fadeIn ?? 2.4, swell: [...f.form.swell.level], opens: [...f.form.swell.tone], strike, touch, tide: { big: t.big, small: t.small, smallChance: t.smallChance, bigHeight: t.bigHeight, smallHeight: t.smallHeight, risen: t.risen, crest: t.crest, bend: t.bend, rest: t.rest },
     melody: { now: f.melody.now, more: f.melody.more }, quiet: { echoes: f.quiet.echoes, light: f.quiet.light, leaning: f.quiet.leaning, memory: f.quiet.memory, murmur: f.quiet.murmur }, percussion: { little: f.percussion.little, more: f.percussion.more }, answers: f.weather.answers };
+  const seats = f.roles.filter((r) => r.where && !r.set).map((r) => [ROLES[r.role], r.where]);
+  if (seats.length) m.where = Object.fromEntries(seats);
   const w = f.weather;
-  m.weather = { beds: w.beds.map(({ id, level }) => ({ id, level })), level: w.level, breath: w.breath, fadeIn: w.fadeIn, fadeOut: w.fadeOut, room: w.room, apart: w.apart, every: w.every, loud: w.loud };
+  m.weather = { beds: w.beds.map(({ id, level, where }) => ({ id, level, ...(where ? { where } : {}) })), level: w.level, breath: w.breath, fadeIn: w.fadeIn, fadeOut: w.fadeOut, room: w.room, apart: w.apart, every: w.every, loud: w.loud };
   return m;
 }
 
@@ -2313,6 +2383,8 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
       const { id, ...sound } = s, i = instruments(id);
       out.instrument = [{ id: i.id, name: i.name, pack: i.pack }, { kind: i.kind }];
       out.sound = less(sound, RIG);
+      const where = (m.where && m.where[l]) || whereOf(m.id, l);
+      if (where) out.where = where;
     } else out.empty = empty[ROLE_OF[l]] || 'not in this mood';
     roles.push(out);
   };
@@ -2326,7 +2398,7 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
     form: { manner: m.texture, fadeIn: m.fadeIn, looseness: m.humanMs / 1000, tide: { pace: m.pace ?? 1, ...f.tide }, swell: { level: f.swell, tone: f.opens } },
     melody: { hands: m.hands, answeredBy: ROLE_OF[m.partner], gaps: m.lineRare ?? 1, from: m.talkFrom ?? 0, longest: m.short ?? 9, slower: m.lineSlow ?? 1, ...f.melody },
     quiet: { figures: m.every ? 'now and then' : 'with the chords', figureEvery: m.every, ...f.quiet }, percussion: { amount: m.perc || 'off', ...f.percussion },
-    weather: { ...w, answers: f.answers }, volume, fx, sets: sets.map(({ id, label }) => ({ id, label })), roles,
+    weather: { ...w, beds: w.beds.map((b) => ({ where: 'around', ...b })), answers: f.answers }, volume, fx, sets: sets.map(({ id, label }) => ({ id, label })), roles,
     newPieces: { motifs: { sparkle: m.motifs.bells, answer: m.motifs.keys }, strand: m.alleles },
     piece: { name: piece.name, strand: piece.dna, tables: piece.tables, key: piece.key, mode: piece.mode, set: piece.set, seed, settings },
   };
@@ -2380,7 +2452,7 @@ AmbientLib['moodtext'] = (() => {
 // line that isn't understood is named and left out. Nothing in the text is run, looked up or followed.
 
 const { anyKind, clean, didYouMean, MAX_CHARS, plain, readJson, shownOf } = AmbientLib['moodfile'];
-const { FORMAT, MOOD, noteName, noteNumber, PLAYS, ROLE_JOB, ROLES, SOUND, VERSION } = AmbientLib['moodshape'];
+const { FAR, FORMAT, MOOD, noteName, noteNumber, PLAYS, ROLE_JOB, ROLES, SOUND, VERSION } = AmbientLib['moodshape'];
 const { parseKey } = AmbientLib['theory'];
 
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -2448,6 +2520,37 @@ function readWish(t) {
   if (s.trim()) out.name = s.trim();
   return out;
 }
+/** A place around the listener: "18 right, 4 up, far, 14 wide". */
+function showSpot(p) {
+  const az = p.az === 0 ? 'in front' : p.az === 180 ? 'behind' : `${Math.abs(p.az)} ${p.az < 0 ? 'left' : 'right'}`;
+  return [az, ...(p.el ? [`${Math.abs(p.el)} ${p.el < 0 ? 'down' : 'up'}`] : []), ...(p.dist === undefined ? [] : [typeof p.dist === 'number' ? `${p.dist} m` : p.dist]), ...(p.width === undefined ? [] : [`${p.width} wide`])].join(', ');
+}
+const showWhere = (w) => (w === 'around' ? 'all around' : w.each ? `each ${w.each}: ${w.at.map(showSpot).join(' / ')}` : `${showSpot(w)}${w.to ? `, moving in ${w.secs} s to ${showSpot(w.to)}` : ''}`);
+const SIDES = Object.freeze({ 'in front': 0, front: 0, ahead: 0, 'front left': -35, 'front right': 35, left: -90, right: 90, 'behind left': -140, 'behind right': 140, behind: 180 });
+function readSpot(t) {
+  const out = {};
+  for (const part of t.toLowerCase().split(/\s*,\s*/).filter(Boolean)) {
+    const m = new RegExp(`^(${NUM})\\s*(?:degrees\\s+)?(left|right|up|down|m|metres|wide)$`).exec(part);
+    if (own(SIDES, part)) out.az = SIDES[part];
+    else if (FAR.includes(part)) out.dist = part;
+    else if (!m) return null;
+    else if (m[2] === 'left' || m[2] === 'right') out.az = (m[2] === 'left' ? -1 : 1) * toNum(m[1]);
+    else if (m[2] === 'up' || m[2] === 'down') out.el = (m[2] === 'down' ? -1 : 1) * toNum(m[1]);
+    else if (m[2] === 'wide') out.width = toNum(m[1]);
+    else out.dist = toNum(m[1]);
+  }
+  if (out.az === undefined) { if (!Object.keys(out).length) return null; out.az = 0; }
+  return out;
+}
+function readWhere(t) {
+  const w = t.trim(), m = /^each\s+(tone|phrase)\s*:\s*(.+)$/i.exec(w);
+  if (/^(all around|around|everywhere)$/i.test(w)) return 'around';
+  if (m) { const at = m[2].split(/\s*\/\s*/).slice(0, 40).map(readSpot); return at.includes(null) ? null : { each: m[1].toLowerCase(), at }; }
+  const [a, b] = w.split(/,?\s*moving in\s+/i), spot = readSpot(a);
+  if (!spot || b === undefined) return spot;
+  const y = new RegExp(`^(${NUM})\\s*s\\s+to\\s+(.+)$`, 'i').exec(b), to = y && readSpot(y[2]);
+  return to ? { ...spot, to, secs: toNum(y[1]) } : null;
+}
 /** A value as words. */
 function show(v, s) {
   switch (s.t) {
@@ -2458,7 +2561,7 @@ function show(v, s) {
     case 'one': return nice(v);
     case 'strand': return v.match(/.../g).join(' ');
     case 'codons': return v.join(' ');
-    case 'kept': return JSON.stringify(v);
+    case 'where': return showWhere(v);
     case 'wish': return showWish(v);
     case 'set': return `${v.label} (${v.id})`;
     case 'tune': { // chord by chord, each note 'beat step length'
@@ -2468,7 +2571,7 @@ function show(v, s) {
     }
     case 'stage': return [v.name, `chords ${v.chords}`, `seconds ${v.seconds.join(' ')}`, `full ${show(v.full, s.fields.full)}`, `ground ${v.ground}`, ...['bed', 'strings'].filter((k) => v[k]).map((k) => `${k} ${v[k][0]} from ${noteName(v[k][1])} to ${noteName(v[k][2])}`), ...(v.sings ? [`sings ${v.sings}`] : []), ...(v.answers ? [`answers ${v.answers}`] : []),
       ...(v.strength !== undefined ? [`strength ${v.strength}`] : []), ...(v.octaves ? ['in octaves'] : []), ...(v.doubled ? ['doubled'] : []), ...(v.arrival ? ['the arrival'] : [])].join('; ');
-    case 'bed': return `${v.id} at ${showNum(v.level, s.fields.level)}${v.position !== undefined ? `, position ${JSON.stringify(v.position)}` : ''}`;
+    case 'bed': return `${v.id} at ${showNum(v.level, s.fields.level)}${v.where !== undefined ? `, where: ${showWhere(v.where)}` : ''}`;
     case 'band': return `${v.type} ${v.db > 0 ? '+' : ''}${v.db} dB at ${showNum(v.hz, s.fields.hz)}, q ${v.q}${v.on ? '' : ', off'}`;
     case 'recording': return [`${v.on} for ${v.seconds} s`, ...(v.holds ? [`holds ${v.holds.join(' ')}`] : []), ...(v.then ? [`then ${v.then}`] : []), ...(v.inKey ? [`in ${v.inKey}`] : [])].join('; ');
     case 'list': return s.words ? v.map((x, i) => [`${x}`, s.words[i]]).map(([x, w], i) => (w === 'around' ? `${w} ${x}` : i && !w ? x : `${x} ${w}`)).join(s.words[1] === 'around' ? ' ' : ', ') : s.of.t === 'num' ? v.join(s.exact ? ' to ' : ', ') : v.map((x) => show(x, s.of)).join(' | ');
@@ -2490,7 +2593,7 @@ function read(t, s) {
     case 'yes': return /^(yes|on|true)$/.test(low) ? true : /^(no|off|false|never)$/.test(low) ? false : undefined;
     case 'one': return s.of.includes(w) ? w : s.of.find((x) => x.toLowerCase() === low || nice(x) === low) ?? w;
     case 'codons': return w ? w.split(/[\s,]+/).slice(0, 80).map(Number) : undefined;
-    case 'kept': try { return JSON.parse(w); } catch { return undefined; }
+    case 'where': return readWhere(w) ?? undefined;
     case 'wish': return readWish(w);
     case 'tune': {
       const m = /^([^:]{1,40}):\s*(.+)$/.exec(w);
@@ -2514,10 +2617,10 @@ function read(t, s) {
     }
     case 'set': { const m = /^(.*?)\s*\(([^()]*)\)$/.exec(w); return m ? { id: m[2], label: m[1] } : { id: w, label: w }; }
     case 'bed': {
-      const [head, pos] = w.split(/,\s*position\s+/), m = /^(.*?)(?:\s+at\s+(.+))?$/i.exec(head), level = m[2] === undefined ? 1 : readNum(m[2], s.fields.level);
+      const [head, pos] = w.split(/,\s*where:?\s+/), m = /^(.*?)(?:\s+at\s+(.+))?$/i.exec(head), level = m[2] === undefined ? 1 : readNum(m[2], s.fields.level);
       if (level === null) return undefined;
-      const position = pos === undefined ? undefined : read(pos, { t: 'kept' });
-      return { id: m[1], level, ...(position === undefined ? {} : { position }) };
+      const where = pos === undefined ? undefined : readWhere(pos);
+      return where === null ? undefined : { id: m[1], level, ...(where === undefined ? {} : { where }) };
     }
     case 'band': {
       const m = new RegExp(`^([a-z]+)\\s+(${NUM})\\s*db\\s+at\\s+(${NUM}\\s*k?hz)(?:,\\s*q\\s*(${NUM}))?(,\\s*off)?$`, 'i').exec(w);
@@ -2560,7 +2663,7 @@ const put = (map, label, path, s) => { const k = norm(label); if (map.has(k)) th
   }
 }(MOOD, []));
 for (const [k, s] of [['sound', SOUND], ['plays', PLAYS]]) (function walk(o, path) { for (const [n, f] of Object.entries(o.fields)) if (f.t === 'obj') walk(f, [...path, n]); else put(UNDER, f.label, [...path, n], f); }(s, [k]));
-for (const k of ['set', 'empty', 'places', 'position']) { const f = MOOD.fields.roles.of.fields[k]; put(UNDER, f.label, [k], f); }
+for (const k of ['set', 'empty', 'places', 'where']) { const f = MOOD.fields.roles.of.fields[k]; put(UNDER, f.label, [k], f); }
 const at = (o, path) => path.reduce((x, k) => (x === undefined || x === null ? undefined : x[k]), o);
 const line = ({ path, s, label }, o) => { const v = at(o, path); return v === undefined || (s.t === 'list' && !v.length) ? (label === 'place' && o.instrument.length ? ['place: none'] : []) : s.each ? v.map((x) => `${label}: ${show(x, s.of)}`) : [`${label}: ${show(v, s)}`]; };
 const under = (r, test) => [...UNDER.values()].filter((x) => test(x.path)).flatMap((x) => (x.s.each ? [] : line(x, r)));
@@ -2572,7 +2675,7 @@ function role(r) {
   sub(under(r, (p) => p[0] === 'sound' && p.length === 3 && !/^b\d$/.test(p[2])));
   for (const l of under(r, (p) => p[0] === 'sound' && /^b\d$/.test(p[2]))) sub([l]);
   sub(under(r, (p) => p[0] === 'plays'));
-  if (r.position !== undefined) sub([`position: ${show(r.position, { t: 'kept' })}`]);
+  if (r.where !== undefined) sub([`where: ${showWhere(r.where)}`]);
   for (const l of line(UNDER.get('recording'), r)) sub([l]);
   return out;
 }
@@ -2665,7 +2768,7 @@ function readMd(text) {
     const first = /^\s*([^:]{1,60}?)\s*:\s*(.*)$/.exec(t);
     if (!first) return say(n, `I didn't understand this line: "${plain(t, 40)}". A line looks like "chords: one".`);
     if (!inside || !cur || !UNDER.has(norm(first[1]))) return one(first[1], first[2], n, inside);
-    if (['empty because', 'position'].includes(norm(first[1]))) return one(first[1], first[2], n, true);
+    if (['empty because', 'where'].includes(norm(first[1]))) return one(first[1], first[2], n, true);
     let rest = t;
     const cuts = [0];
     for (const m of rest.matchAll(/,\s+(?=([A-Za-z][A-Za-z0-9 ]{0,40}?)\s*:)/g)) cuts.push(m.index);
@@ -2692,7 +2795,7 @@ function readMd(text) {
   notes.sort((a, b) => (a.line ?? 1e9) - (b.line ?? 1e9));
   return { file: res.file, notes };
 }
-const HINTS = { num: (s) => `It needs a number, such as ${showNum(s.def ?? 1, s)}`, span: (s) => `It looks like ${show(s.def, s)}`, notes: () => 'It looks like D4 to A5', yes: () => 'It needs yes or no', recording: () => 'It looks like "E3 for 6.6 s; holds A D"', band: () => 'It looks like "peak -3 dB at 3 kHz, q 0.9"' };
+const HINTS = { num: (s) => `It needs a number, such as ${showNum(s.def ?? 1, s)}`, span: (s) => `It looks like ${show(s.def, s)}`, notes: () => 'It looks like D4 to A5', yes: () => 'It needs yes or no', where: () => 'It looks like "18 right, 4 up, far", "behind left" or "all around"', recording: () => 'It looks like "E3 for 6.6 s; holds A D"', band: () => 'It looks like "peak -3 dB at 3 kHz, q 0.9"' };
 const hint = (s) => (own(HINTS, s.t) ? ` ${HINTS[s.t](s)}.` : '');
 /** The words of the line a remark is about. */
 function labelAt(spot) {
