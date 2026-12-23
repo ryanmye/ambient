@@ -1,7 +1,5 @@
 # Cavern
 
-One deep note in a hall of stone.
-
 - key: A minor
 - chords: one
 - busy: 75 %

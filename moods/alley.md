@@ -1,7 +1,5 @@
 # Alley
 
-Wet streets, a bamboo flute.
-
 - key: D minor
 - chords: one
 - busy: 60 %

@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 //
 // Mood files on the page. The reader is the plugin's own (moodtext.js and moodfile.js in ambient-lib.js), so what it says
-// here it says there; this only joins it to the strand and puts it into sentences.
+// here it says there; this only joins it to the strand.
 
 const MoodText = (() => {
-  const { genome, harmony, moods, moodfile, moodtext, moodshape } = AmbientLib;
+  const { genome, harmony, moods, moodfile, moodtext } = AmbientLib;
   const spaced = (dna) => dna.match(/.{3}/g).join(' ');
   const lineOf = (key) => new RegExp(`^([-*+•]\\s*${key}\\s*:\\s*).*$`, 'im');
   const put = (text, key, value) => (lineOf(key).test(text) ? text.replace(lineOf(key), (_, head) => head + value) : null);
 
-  /** @returns {{file, org, one: boolean, chords: {name, tones}[], says: object, silent: string[], notes: string[]} | {error: string}} */
+  /** @returns {{file, org, one: boolean, chords: {name, tones}[], silent: string[], notes: string[]} | {error: string}} */
   function read(text) {
     const r = moodtext.readMood(text);
     if (r.error) return r;
@@ -23,7 +23,7 @@ const MoodText = (() => {
       return {
         file, org, one, plan, notes: r.notes.map(moodtext.sayNote),
         chords: list.map((c) => ({ name: c.name, tones: c.pcs.map((pc) => harmony.pcName(pc, plan.key)) })),
-        says: genome.describe(org), silent: genome.planShape(plan).silent,
+        silent: genome.planShape(plan).silent,
       };
     });
   }
@@ -43,6 +43,5 @@ const MoodText = (() => {
   }
 
   const setCodon = (r, i, value) => genome.toDna(genome.values(r.org.dna).map((v, k) => (k === i ? value : v)));
-  const jobs = (file) => file.roles.filter((r) => r.places.length && !r.set).map((r) => [r.role, moodshape.ROLE_JOB[r.role]]);
-  return { read, withStrand, named, setCodon, jobs };
+  return { read, withStrand, named, setCodon };
 })();

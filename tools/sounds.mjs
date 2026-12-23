@@ -23,7 +23,7 @@ for (const s of doc.sounds) {
   all.push(x);
 }
 const ids = Object.keys(doc.moods), moodList = [...order.map((m) => m.id).filter((id) => ids.includes(id)), ...ids.filter((id) => !order.some((m) => m.id === id))];
-const name = (m) => { const x = order.find((y) => y.id === m); return x?.en ? `<span lang="zh-Hans">${esc(x.label)}</span> ${esc(x.en)}` : esc(doc.moods[m]); };
+const name = (m) => { const x = order.find((y) => y.id === m); return x?.en ? `<span lang="zh-Hans">${esc(x.label)}</span><span class="sr">, ${esc(x.en)}</span>` : esc(doc.moods[m]); };
 const licence = (s) => `${s.licenceLink ? a(s.licenceLink, esc(s.licence)) : esc(s.licence)}`;
 const moods = (x) => (x.moods.length ? x.moods.map((m) => `<a href="#mood-${m}">${name(m)}</a>`).join(', ') : x.kind === 'nature' || x.kind === 'space' ? 'for any mood you like' : 'songs of version 1.0');
 const placed = new Set(), anchor = (x) => { if (placed.has(x.id)) return ''; placed.add(x.id); return ` id="${esc(x.id)}"`; };
@@ -48,16 +48,16 @@ if (single.length) instruments.push(`  <section>\n    <h3>${a('https://freesound
 
 // ── what we made ourselves ──
 const made = all.filter((x) => x.made), ours = made[0]?.sources[0];
-const own = !made.length ? '' : `  <section>\n    <h3>Made for ${esc(site.name)}</h3>\n    <p class="by">Nobody recorded these. A program adds them up from sine waves and noise. Free to use with ${esc(site.name)}, ${licence(ours)}.</p>\n    <ul>\n${made.map((x) => `      <li${anchor(x)}><b>${esc(x.name)}</b> <i>${moods(x)}</i></li>`).join('\n')}\n    </ul>\n  </section>`;
+const own = !made.length ? '' : `  <section>\n    <h3>Made for ${esc(site.name)}</h3>\n    <p class="by">Computed from sine waves and noise. Free to use with ${esc(site.name)}, ${licence(ours)}.</p>\n    <ul>\n${made.map((x) => `      <li${anchor(x)}><b>${esc(x.name)}</b> <i>${moods(x)}</i></li>`).join('\n')}\n    </ul>\n  </section>`;
 
 // ── outdoors and space: each recording has its own maker ──
 const out = all.filter((x) => /^(nature|space)$/.test(x.kind) && !x.made);
 const part = (title, note, list) => (list.length ? `  <section>\n    <h3>${title}</h3>\n    <p class="by">${note}</p>\n    <ul>\n${list.map((x) => `      <li${anchor(x)}><b>${esc(x.name)}</b>${x.times > 1 ? `, ${x.times} times` : ''} <span>${x.sources.map((s) => `${a(s.link, `“${esc(s.title)}”`)} by ${esc(s.maker)}. ${licence(s)}.`).join(' ')}</span> <i>${moods(x)}</i></li>`).join('\n')}\n    </ul>\n  </section>` : '');
 const where = (x) => x.sources[0].collection || '', aporee = out.filter((x) => /aporee/.test(where(x))), parks = out.filter((x) => /NPS/.test(where(x))), space = out.filter((x) => x.kind === 'space'), free = out.filter((x) => where(x) === 'Freesound'), rest = out.filter((x) => ![...aporee, ...parks, ...space, ...free].includes(x));
 const outdoors = [
-  part('Listeners around the world', `Recorded by the people named below for ${a('https://aporee.org/maps/', 'radio aporee ::: maps')}, a map of sounds, and kept by the Internet Archive.`, aporee),
+  part('radio aporee', `Recorded by the people named below for ${a('https://aporee.org/maps/', 'radio aporee ::: maps')}, a map of sounds, and kept by the Internet Archive.`, aporee),
   part('National parks', 'From the sound libraries of the US National Park Service.', parks),
-  part('Far out', 'Radio waves received by spacecraft, made audible.', space),
+  part('Space', 'Radio waves received by spacecraft, made audible.', space),
   part('Freesound', `Shared by the people named below on ${a('https://freesound.org/', 'Freesound')}.`, free),
   part('Old film libraries and others', 'Kept by the Internet Archive.', rest),
 ].filter(Boolean);
@@ -83,7 +83,7 @@ const html = `<!doctype html>
 <header class="top"><a class="brand" href="index.html">${esc(site.name)}</a></header>
 <main id="top">
   <h1>Where the sounds come from</h1>
-  <p class="lead">Every sound in the download, who made it, and the moods that use it: ${played} instruments and sets of drums, and ${all.length - played} recordings from outdoors and from space. Our thanks to all of these people.</p>
+  <p class="lead">Every sound in the download, who made it, and the moods that use it: ${played} instruments and sets of drums, and ${all.length - played} recordings from outdoors and from space.</p>
   <h2>Mood by mood</h2>
   <dl>
 ${byMood.join('\n')}
@@ -91,7 +91,7 @@ ${byMood.join('\n')}
   <h2>Instruments</h2>
 ${instruments.join('\n')}
 ${own}
-  <h2>Outdoors and beyond</h2>
+  <h2>Outdoors and space</h2>
 ${outdoors.join('\n')}
   <h2>What was done to them</h2>
   <p>All were cut, filtered and levelled. Instruments were tuned to A = 440 and set in notes; long recordings were joined end to beginning. The file <code>sounds.json</code> in

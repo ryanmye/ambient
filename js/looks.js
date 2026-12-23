@@ -4,7 +4,7 @@
 // each mood, and a darker or lighter take of a world for someone who asked the page to stay dark or light.
 
 /** How each mood's cloth looks. a and c: what the dye lets through at the top and at the hem; b (and w): the pattern, kept clear of
- *  it; pattern: its place in cloth.js; wind: how much the pattern itself drifts; tide: the dye of the long cloth further down, where c is too dark for it; picture: where the plugin's picture sits on it, 'top',
+ *  it; pattern: its place in cloth.js; wind: how much the pattern itself drifts; picture: where the plugin's picture sits on it, 'top',
  *  'hem' or 0–1 from top to hem; span: how much of its width a closed cloth shows. air is how the cloth takes the air (air.js): give (how easily it is moved), damp (how soon it is still
  *  again), breeze (its own slow air while it plays), lift (how much a swell of the music raises it), drops (small knocks), gusts. */
 const CLOTHS = {
@@ -14,10 +14,10 @@ const CLOTHS = {
   garden: { a: '#cdeea0', c: '#7cc84a', b: '#f3ffdc', pattern: 5, wind: 0.75, picture: 'hem', air: { give: 1.15, damp: 1.8, breeze: 0.8, lift: 1.2 } },
   ethereal: { a: '#c9d6f2', c: '#9db6e6', b: '#ffffff', pattern: 6, wind: 0.45, picture: 0.45, air: { give: 1.2, damp: 1.8, breeze: 0.6, lift: 1.3 } },
   veil: { a: '#a9d8dc', c: '#8cc8cf', b: '#fbffff', pattern: 7, wind: 1.0, picture: 'top', air: { give: 1.3, damp: 1.7, breeze: 0.9, lift: 1.5 } },
-  alley: { a: '#1d0a14', c: '#0d0812', b: '#ff3148', w: '#2fd6dc', tide: '#a3213c', pattern: 8, wind: 0.25, picture: 'top', air: { give: 1, damp: 2, breeze: 0.15, lift: 0.7, gusts: 1 } },
+  alley: { a: '#1d0a14', c: '#0d0812', b: '#ff3148', w: '#2fd6dc', pattern: 8, wind: 0.25, picture: 'top', air: { give: 1, damp: 2, breeze: 0.15, lift: 0.7, gusts: 1 } },
   cavern: { a: '#22333e', c: '#4b6c7e', b: '#c4e8ef', pattern: 9, wind: 0.1, picture: 'top', air: { give: 0.7, damp: 2.6, breeze: 0.05, lift: 0.4 } },
-  space: { a: '#1c1250', c: '#0d0828', b: '#f3e6bd', tide: '#4f3bc0', pattern: 12, wind: 0.08, picture: 0.4, span: 74, air: { give: 0.8, damp: 2.3, breeze: 0.08, lift: 0.5 } },
-  reentry: { a: '#0d0b1c', c: '#4f9bea', b: '#ffe9c6', w: '#ff7d63', tide: '#c2527a', pattern: 13, wind: 0.3, air: { give: 0.95, damp: 2.1, breeze: 0.25, lift: 1.2 } },
+  space: { a: '#1c1250', c: '#0d0828', b: '#f3e6bd', pattern: 12, wind: 0.08, picture: 0.4, span: 74, air: { give: 0.8, damp: 2.3, breeze: 0.08, lift: 0.5 } },
+  reentry: { a: '#0d0b1c', c: '#4f9bea', b: '#ffe9c6', w: '#ff7d63', pattern: 13, wind: 0.3, air: { give: 0.95, damp: 2.1, breeze: 0.25, lift: 1.2 } },
 };
 /** Any other mood gets a plain cloth in its own colours, with its picture. */
 function clothOf(id) {

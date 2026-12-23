@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>Ambient, for Worship Rig</title>
-<meta name="description" content="Quiet music that keeps going by itself, in moods. Listen to a few, then run it inside Worship Rig on a Mac.">
+<meta name="description" content="Music that plays by itself, in Worship Rig on a Mac.">
 <link rel="canonical" href="https://ryanmye.github.io/ambient/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ryanmye.github.io/ambient/">
 <meta property="og:title" content="Ambient, for Worship Rig">
-<meta property="og:description" content="Quiet music that keeps going by itself, in moods.">
+<meta property="og:description" content="Music that plays by itself, in Worship Rig on a Mac.">
 <meta property="og:image" content="https://ryanmye.github.io/ambient/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,6 @@
 <script src="js/air.js" defer></script>
 <script src="js/cloth.js" defer></script>
 <script src="js/player.js" defer></script>
-<script src="js/breath.js" defer></script>
 <script src="js/page.js" defer></script>
 </head>
 <body>
@@ -40,7 +39,7 @@
   <p class="brand"><a href="https://ryanmye.github.io/">Ryan Ye</a> <span aria-hidden="true">/</span> <a href="#listen" data-name>Ambient</a></p>
   <nav aria-label="Page">
     <a href="#moods">Moods</a>
-    <a href="#window">The window</a>
+    <a href="#window">Film</a>
     <a href="#text">Mood files</a>
     <a href="#get">Download</a>
     <a class="rig" href="https://ryanmye.github.io/worship-rig/">Worship Rig</a>
@@ -56,102 +55,51 @@
   <div class="say">
     <h1 id="h" data-name>Ambient</h1>
     <div class="now">
-      <p id="now-line">Something in the background while you do other things. Touch a cloth and it begins.</p>
-      <p class="small" id="now-note"><a href="#moods">There are more moods further down.</a></p>
+      <p>Music that plays by itself, in Worship Rig on a Mac.</p>
+      <p class="small" id="now-note"></p>
     </div>
   </div>
   <noscript><p class="small">The moods play with JavaScript on. Everything below can be read without it.</p></noscript>
 </section>
 
-<section class="what" aria-labelledby="what-h">
-  <h2 id="what-h">You choose a mood and it goes on for as long as you leave it. One soft chord holds underneath, a few notes
-    cross it now and then, and in some moods there is weather: rain, wind in the trees, a city a long way off.</h2>
-  <p>What you hear on this page is short: recordings of a minute or two, going round. The real thing doesn't go round. It
-    makes itself up as it goes, and doesn't come back to the same place.</p>
-</section>
-
 <section class="moods" id="moods" aria-labelledby="wall-n">
-  <div class="head">
-    <h2 id="wall-n">All the moods</h2>
-    <p>Some are weather, some are hardly more than a chord. The newest are places: an old hotel's elevator, a night train, the last metro home. Things happen
-      there, and never twice in the same way. Many can be heard here.</p>
-  </div>
+  <h2 class="sr" id="wall-n">All the moods</h2>
   <div id="wall"></div>
 </section>
 
 <section class="window" id="window" aria-labelledby="window-h">
-  <div class="head">
-    <h2 id="window-h">Every mood is a world of its own</h2>
-    <p>In the plugin a mood fills the whole window: its colours, its air, its picture. The cords that hang there are the piece. When a note
-      sounds, its cord swings. Pull one, and the music follows.</p>
-  </div>
+  <h2 class="sr" id="window-h">The plugin's window</h2>
   <figure>
     <video id="film" muted loop playsinline preload="none" poster="film.webp" width="1100" height="760" aria-label="The plugin's window. Cords with coloured knots hang on two threads in a light green world and sway; a hand brushes through them, pulls one and lets it go, then turns a knot, and a note says: Keys, how often, seldom, now quite often. A wall of moods opens, Alley is chosen, and the whole window turns black and neon red. Then Reentry: a glow in coral and gold, and after it blue.">
       <source src="film-small.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="film-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.B0"'>
       <source src="film.mp4" type="video/mp4">
     </video>
-    <figcaption><span>The plugin's real window, without sound.</span> <button type="button" id="film-go">Play the film</button></figcaption>
+    <figcaption><button type="button" id="film-go">Play the film</button></figcaption>
   </figure>
-  <dl>
-    <div><dt>It evolves by itself</dt><dd>Every few minutes one small thing changes, never far from where it began. Hold a piece you like, or turn it off.</dd></div>
-    <div><dt>All around you</dt><dd>With Surround on, the tones, the rain and the thunder each come from a place of their own. For headphones or two
-      speakers.</dd></div>
-    <div><dt>Far drums, if you like</dt><dd>Wood, stone, small metals, soft and only now and then. One switch, and there are none.</dd></div>
-    <div><dt>It brings everything along</dt><dd>Its sounds come with it, and the song a mood needs is put in your library when you press Start. There is nothing to set up.</dd></div>
-  </dl>
-</section>
-
-<section class="breath" aria-labelledby="breath-h">
-  <h2 id="breath-h">How it breathes</h2>
-  <figure>
-    <canvas id="breath" role="img" aria-label="A long strip of cloth. Dye climbs it in slow waves of different heights and sinks back; along the bottom a dark band never stops; small beads gather where the waves are high; rain falls on part of it."></canvas>
-    <canvas id="breath-beads" aria-hidden="true"></canvas>
-    <figcaption id="breath-cap">Ten minutes, left to right. The waves are drawn by the plugin's own tide; the beads are only a sketch.</figcaption>
-  </figure>
-  <dl>
-    <div><dt>One chord, always there</dt><dd>The dark band at the bottom. It never stops. If the chord changes, it changes one voice at a time.</dd></div>
-    <div><dt>A tide</dt><dd>Every few minutes the music rises, stays up for a moment and falls back. More notes come with it. No two waves are alike.</dd></div>
-    <div><dt>Weather</dt><dd>Real rain, sea, birds and streets, recorded outdoors. Turn it up, turn it down, or leave it out.</dd></div>
-  </dl>
 </section>
 
 <section class="strand" id="strand" aria-labelledby="strand-h">
-  <div class="head">
-    <h2 id="strand-h">Every piece is a strand</h2>
-    <div>
-      <p>It is written in four letters, the way DNA is, and each letter is a bead. Any word makes one. The same word always
-        makes the same one.</p>
-      <label for="word">Your name, or any word</label>
-      <input id="word" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Type it here">
-    </div>
-  </div>
+  <h2 class="sr" id="strand-h">A strand of your own</h2>
+  <label for="word">Your name, or any word</label>
+  <input id="word" type="text" maxlength="24" autocomplete="off" spellcheck="false">
   <div class="hung">
     <p class="chord" id="chord" aria-live="polite"><b id="chord-name"></b><span id="chord-tones"></span></p>
-    <p class="hint" id="chord-hint">Pull a cord up or down: its chord changes.</p>
-    <div class="cords" id="cords" role="group" aria-label="The eight chords of the strand"><canvas aria-hidden="true"></canvas></div>
+    <div class="cords" id="cords" role="group" aria-label="The eight chords of the strand. Pull a cord up or down and its chord changes."><canvas aria-hidden="true"></canvas></div>
     <div class="genes" id="genes"></div>
   </div>
-  <p class="small">Pulling a cord doesn't change what you hear on this page: that is a recording. In the plugin the music follows
-    your hand, and there you can also vary a piece a little, blend two of them, and keep the ones you like.</p>
 </section>
 
 <section class="text" id="text" aria-labelledby="text-h">
-  <div class="head">
-    <h2 id="text-h">Moods are text</h2>
-    <p>A mood is a small file you can read. Change a line, copy it, send it to a friend, paste theirs into the plugin. This is
-      the strand from above: pull a cord and its line changes, change a line and the cords do.</p>
-  </div>
+  <h2 id="text-h">Mood files</h2>
   <div class="paper">
     <div class="write">
       <div class="bar"><label for="mood-text" id="file-name">rain.md</label><button type="button" id="copy">Copy</button></div>
       <textarea id="mood-text" spellcheck="false" autocomplete="off" autocapitalize="off" rows="38"></textarea>
     </div>
     <div class="read">
-      <h3>What it says</h3>
+      <div class="shelf" id="shelf" role="group" aria-label="Mood files to open"></div>
       <div id="reading" aria-live="polite"></div>
-      <h3 id="shelf-h">Start from another</h3>
-      <div class="shelf" id="shelf" role="group" aria-labelledby="shelf-h"></div>
     </div>
   </div>
 </section>
@@ -159,23 +107,20 @@
 <section class="get" id="get" aria-labelledby="get-h">
   <h2 id="get-h">Put it on your Mac</h2>
   <div>
-    <p class="needs">Runs inside Worship Rig on a Mac (<span data-needs>2.8</span> or later).</p>
-    <p>Worship Rig is a free app for playing pads and keys. <span data-name>Ambient</span> lives in a tab of it, plays by itself, and steps
-      back when you play.</p>
+    <p class="needs">Runs inside <a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a> <span data-needs>2.8</span> or later, a free app for pads and keys on a Mac.</p>
     <!-- Which of these is shown, and the links, come from site.json (tools/sync.mjs): "catalogue" true: Rig's own list first; else
          "download"; else soon. -->
     <div data-when="soon" hidden>
       <p class="almost">The download is almost here.</p>
-      <p>Until then you can listen, and <a href="https://ryanmye.github.io/worship-rig/">have a look at Worship Rig</a>.</p>
+      <p><a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a></p>
     </div>
     <div data-when="catalogue">
       <ol>
         <li>Get <a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a>, if you don't have it.</li>
-        <li>In Worship Rig, open Settings › Plugins. Under Available, press Install beside <span data-name>Ambient</span>. Read what it may do and press Enable. Its sounds
-          come along by themselves, and you can play meanwhile.</li>
+        <li>In Worship Rig, open Settings › Plugins. Under Available, press Install beside <span data-name>Ambient</span>. Read what it may do and press Enable. Its sounds come with it.</li>
         <li>Open the <span data-name>Ambient</span> tab beside your setlist, pick a mood and press Start.</li>
       </ol>
-      <p>That is all. New versions come by themselves too. <a href="sounds.html">Where the sounds come from</a>.</p>
+      <p>New versions come by themselves. <a href="sounds.html">Where the sounds come from</a>.</p>
       <details>
         <summary>From a download, or with an older Worship Rig</summary>
         <p><b>Worship Rig <span data-needs>2.8</span> or later:</b> download <a id="get-zip" href="https://github.com/ryanmye/ambient/releases/download/v1.3.0/Ambient-1.3.0.zip"><span data-name>Ambient</span> as a zip</a> and open it. In Settings › Plugins, go to “Add a plugin from a folder”,
@@ -196,16 +141,15 @@
         <li>Open the <span data-name>Ambient</span> tab beside your setlist, pick a mood and press Start.</li>
       </ol>
     </div>
-    <p class="small">Free for any noncommercial use. Some pieces on this page were recorded with extra sounds that aren't in the download; they say so
-      when they play.</p>
+    <p class="small">Free for any noncommercial use. The pieces on this page are short recordings. Some were made with extra sounds that aren't in the download;
+      they say so when they play.</p>
   </div>
 </section>
 
 <section class="credits" id="credits" aria-labelledby="credits-h">
   <h2 id="credits-h">Thanks</h2>
   <div>
-    <p>To the people who stood still outdoors with a microphone and gave the recordings away, and to those who opened their instruments
-      to everyone. What you hear on this page:</p>
+    <p>To the people whose recordings and instruments are heard on this page:</p>
     <ul>
       <li><b>Rain</b>: light rain by Felix Blume, in Veracruz, Mexico; far thunder by J. Job, for the US National Park Service.</li>
       <li><b>Garden</b>: harp and small bells from the <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a> (CC0); stone chimes, and a stroke
@@ -217,25 +161,25 @@
       <li><b>Cavern</b>: large bamboo flute and deep zither by musicians of the National Gugak Center; guitar harmonics from
         <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar">Shinyguitar</a> by Karoryfer Samples (CC0); far drums, stones and water drops from several people,
         among them david m (<a href="https://archive.org/details/aporee_32713_37596">“water butt suikinkutsu”</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); the hum of a tunnel in Minsk by alas23/sala.</li>
-      <li><b>Space</b>: radio wind from the edge of the Sun's reach, received by Voyager 1. Original space audio recordings provided courtesy of NASA and
+      <li><b>Space</b>: radio waves received by Voyager 1. Original space audio recordings provided courtesy of NASA and
         <a href="https://space-audio.org/">The University of Iowa</a> (<a href="https://space.physics.uiowa.edu/space-audio/vgr-helio.html">“Voyager 1 Heliospheric Radio Emissions, 1982-2003”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Bowed vibraphone and small bells from the
         Versilian library.</li>
       <li><b>Reentry</b>: strings from <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a> by Versilian Studios (CC0); wind by Nicolas Germain. The low rumble is made from
         filtered noise.</li>
       <li><b>Elevator</b>: brushes from <a href="https://github.com/sfzinstruments/karoryfer.swirly-drums">Swirly Drums</a> and the double bass from <a href="https://github.com/sfzinstruments/karoryfer.sneakybass">Sneakybass</a>, both by Karoryfer Samples; guitar by bangcorrupt; vibraphone, flute and strings by Versilian Studios. A hotel lobby by craigsmith, the lift by edhutschek, its doors by KrystianPawlowski (all CC0).</li>
-      <li><b><span lang="zh-Hans">绿皮车</span>, the green train</b>: rails in Severodvinsk by Nikolaj Terent'ev (<a href="https://archive.org/details/aporee_16535_19172">“tambour train, Severodvinsk, Russia - tambour train”</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); a thermos flask by MaslovyTygr (<a href="https://freesound.org/s/736139/">“Thermos flask”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); a market by 1980793749 (<a href="https://freesound.org/s/792911/">“Rural market in Beijing's outskirts 2”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); stations and a passing train by Wu Tsan-Cheng, brakes by Piotrek Zyla, a horn by Jean-François Cavro, the dining car by triadtravelogues. Erhu by tarane468, dizi by Hypnotriod.</li>
-      <li><b><span lang="zh-Hans">地铁</span>, the metro</b>: line 10 in Shanghai, recorded by Wu Tsan-Cheng; the xiao, a deep bamboo flute, by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the pipa from <a href="https://zenodo.org/records/6760047">PipaSet</a> by Yuancheng Wang, Yuyang Jing and others (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); dizi by Hypnotriod.</li>
-      <li><b>Aurora</b>: the “chorus” that space itself sings around the Earth, received by the Van Allen Probes. NASA and The University of Iowa (<a href="https://space.physics.uiowa.edu/plasma-wave/rbsp/audio/">“Van Allen Probes A, EMFISIS Waves audio, 2 March 2014”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Violins and wine glasses by Versilian Studios.</li>
+      <li><b><span lang="zh-Hans">绿皮车</span><span class="sr">, the green train</span></b>: rails in Severodvinsk by Nikolaj Terent'ev (<a href="https://archive.org/details/aporee_16535_19172">“tambour train, Severodvinsk, Russia - tambour train”</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); a thermos flask by MaslovyTygr (<a href="https://freesound.org/s/736139/">“Thermos flask”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); a market by 1980793749 (<a href="https://freesound.org/s/792911/">“Rural market in Beijing's outskirts 2”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); stations and a passing train by Wu Tsan-Cheng, brakes by Piotrek Zyla, a horn by Jean-François Cavro, the dining car by triadtravelogues. Erhu by tarane468, dizi by Hypnotriod.</li>
+      <li><b><span lang="zh-Hans">地铁</span><span class="sr">, the metro</span></b>: line 10 in Shanghai, recorded by Wu Tsan-Cheng; the xiao by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the pipa from <a href="https://zenodo.org/records/6760047">PipaSet</a> by Yuancheng Wang, Yuyang Jing and others (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); dizi by Hypnotriod.</li>
+      <li><b>Aurora</b>: radio waves received by the Van Allen Probes. NASA and The University of Iowa (<a href="https://space.physics.uiowa.edu/plasma-wave/rbsp/audio/">“Van Allen Probes A, EMFISIS Waves audio, 2 March 2014”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Violins and wine glasses by Versilian Studios.</li>
       <li><b>Deep sea</b>: whales from the US National Oceanic and Atmospheric Administration; dolphins by aguasonic (<a href="https://freesound.org/s/52099/">“common_dolphins_isla_san_jose_16jan2002”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and geraldfiebig; the water by alas23/sala, felix.blume and thaighaudio.</li>
-      <li><b>Christmas Eve</b>: a horse and sleigh from YleArkisto, the archive of Finland’s public broadcaster (<a href="https://freesound.org/s/333793/">“A horse-drawn sleigh, sledge, driving on a snowy road at a trot”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with bells by beerbelly38; a night of snow by TSP-Talk and florianreichelt, steps in it by CJ3. Piano and strings by Versilian Studios.</li>
+      <li><b>Christmas Eve</b>: a horse and sleigh from YleArkisto, the archive of Finland’s public broadcaster (<a href="https://freesound.org/s/333793/">“A horse-drawn sleigh, sledge, driving on a snowy road at a trot”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with bells by beerbelly38; snow by TSP-Talk and florianreichelt, steps in it by CJ3. Piano and strings by Versilian Studios.</li>
       <li><b>Xianxia</b>: the guqin by RafaelCaro (<a href="https://freesound.org/s/176266/">“Guqin-open-strings”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the xiao by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); voices from <a href="https://zenodo.org/records/1193957">VocalSet</a> by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); drums by musicians of the National Gugak Center; dizi by Hypnotriod, erhu by tarane468. Wind by csargent9.</li>
-      <li><b><span lang="zh-Hans">江湖</span>, the wanderer’s road</b>: the guqin by RafaelCaro (<a href="https://freesound.org/s/176266/">“Guqin-open-strings”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the xiao by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the pipa from <a href="https://zenodo.org/records/6760047">PipaSet</a> by Yuancheng Wang, Yuyang Jing and others (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); a jaw harp by t-man95, a singing bowl by hollandm, steps by ralph.whitehead. Rain by Felix Blume, bamboo in the wind by csargent9, an oar by bruno.auzet.</li>
+      <li><b><span lang="zh-Hans">江湖</span><span class="sr">, the wanderer’s road</span></b>: the guqin by RafaelCaro (<a href="https://freesound.org/s/176266/">“Guqin-open-strings”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the xiao by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the pipa from <a href="https://zenodo.org/records/6760047">PipaSet</a> by Yuancheng Wang, Yuyang Jing and others (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); a jaw harp by t-man95, a singing bowl by hollandm, steps by ralph.whitehead. Rain by Felix Blume, bamboo in the wind by csargent9, an oar by bruno.auzet.</li>
     </ul>
     <p>All of them were cut, filtered and levelled, and the long ones joined end to beginning. The recordings of the National Gugak Center (국립국악원) are used under
       <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01">KOGL Type 1</a>. Most of the soft pads are computed, and so are the electric piano and the drums of the metro; nobody plays them.</p>
     <p class="more"><a href="sounds.html">Where every sound comes from</a>: all the instruments and recordings of the download, mood by mood.</p>
-    <p>To open source, for ideas and a few lines of music theory: <a href="https://github.com/generativefm/generators">generators</a> by
-      Alex Bainter and <a href="https://github.com/tonaljs/tonal">tonal</a> by its contributors (both MIT). Which chord likes to follow which was counted in
+    <p>To open source: <a href="https://github.com/generativefm/generators">generators</a> by
+      Alex Bainter and <a href="https://github.com/tonaljs/tonal">tonal</a> by its contributors (both MIT). Which chord follows which was counted in
       <a href="https://github.com/spyroskantarelis/chordonomicon">Chordonomicon</a> (CC BY-NC 4.0). The letters on this page are
       <a href="https://github.com/CatharsisFonts/Ysabeau">Ysabeau</a>, by its project authors (OFL 1.1). The notices are in <a href="NOTICE">NOTICE</a>.</p>
   </div>
@@ -244,10 +188,9 @@
 </main>
 
 <footer>
-  <p><span data-name>Ambient</span> is made for <a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a>.</p>
   <p>The page and the plugin's code in it: <a href="LICENSE">PolyForm Noncommercial 1.0.0</a>. The mood files are yours to use and share
     (<a href="moods/LICENSE">MIT</a>). The music is for listening here, all rights reserved.</p>
-  <p>This page sets no cookies and asks no other site for anything. It remembers only how you like its colours.</p>
+  <p>This page sets no cookies and asks no other site for anything. It remembers only the colours you choose.</p>
 </footer>
 
 <div class="player" id="player" role="region" aria-label="Player">

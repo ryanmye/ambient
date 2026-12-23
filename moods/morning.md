@@ -1,7 +1,5 @@
 # Morning
 
-The first sun, before anyone speaks.
-
 - key: D major
 - chords: one
 - busy: 75 %

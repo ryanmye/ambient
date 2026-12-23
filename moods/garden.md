@@ -1,7 +1,5 @@
 # Garden
 
-Green after rain, a slow breeze.
-
 - key: E major
 - chords: one
 - busy: 75 %

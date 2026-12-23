@@ -6,17 +6,13 @@
 
 const CLOTH_VERTEX = `
 attribute vec2 a; attribute vec4 bend;   // bend: how far it stands out, how far it is lifted, its slope down and across
-uniform vec2 res; uniform vec4 box; uniform float t, wind, seed, kind, tide[49];
-varying vec2 uv; varying float level; varying vec4 air;
+uniform vec2 res; uniform vec4 box; uniform float t, wind, seed, kind;
+varying vec2 uv; varying vec4 air;
 void main() {
   uv = a;
   air = bend;
-  int k = int(floor(a.x * 47.999));
-  level = kind > 2.5 ? mix(tide[k], tide[k + 1], fract(a.x * 47.999)) : 0.0;
   vec2 p = box.xy + a * box.zw;
-  if (kind > 2.5) {
-    p.y += (1.0 - a.y) * abs(sin(a.x * 3.14159 * 9.0)) * 7.0 + a.y * (sin(a.x * 21.0) * 2.4 + sin(a.x * 9.0) * 3.0);
-  } else if (kind < 0.5) {
+  if (kind < 0.5) {
     float v = a.y, u = a.x;
     p.x -= (u - 0.5) * box.z * 0.05 * (1.0 - cos(v * 2.6 + seed)) * v;
     p.y += (1.0 - v) * abs(sin(u * 3.14159 * 3.0)) * 5.0;
@@ -30,7 +26,7 @@ void main() {
 
 const CLOTH_FRAGMENT = `
 precision highp float;
-varying vec2 uv; varying float level; varying vec4 air;
+varying vec2 uv; varying vec4 air;
 uniform vec4 box; uniform float t, wind, seed, kind, pattern, lit, open, day, slit;
 uniform vec3 ca, cb, cc, cw; uniform sampler2D pic; uniform vec3 picAt;   // picAt: the middle of the picture (its height on the cloth), points to a unit, 0 none, 1, 2 where it grows from the hem
 
@@ -166,35 +162,8 @@ vec3 reentryDye(vec2 p, vec2 size, out float m) {
   return mix(mix(ca, vec3(0.9, 0.9, 1.0), star), mix(glow, cb, edge * 0.8), max(below, edge));
 }
 
-// the long cloth of "How it breathes": hung over the water, with the dye as high as the tide
-void tideCloth(vec2 size) {
-  vec2 p = uv * size;
-  float ph = p.x * 0.034 + sin(uv.y * 1.8) * 0.9 + noise(vec2(p.x * 0.006, uv.y * 1.3 - t * 0.04)) * 5.0;
-  float fold = sin(ph) * 0.6 + sin(ph * 1.7 + 1.0) * 0.4, slope = cos(ph) * 0.6 + cos(ph * 1.7 + 1.0) * 0.68;
-  float slub = noise(vec2(p.x * 1.1, p.y * 0.03)) + noise(vec2(p.x * 0.03, p.y * 1.1)) - 1.0 + (fbm(p * 0.007) - 0.5) * 1.1;
-  // each thread drinks a little higher or lower than the next
-  float creep = (fbm(vec2(p.x * 0.03, p.y * 0.012)) - 0.5) * 26.0 + (noise(vec2(p.x * 0.55, p.y * 0.02)) - 0.5) * 5.0;
-  float line = size.y * (0.83 - 0.58 * level) - p.y + creep;       // < 0: under the water line
-  float in1 = 1.0 - smoothstep(-3.0, 5.0, line);
-  float deep = 1.0 - smoothstep(-size.y * 0.3, 0.0, line);
-  float rim = exp(-pow((line + 1.0) / 5.0, 2.0));                  // where the water stood, the dye is darkest
-  float old = exp(-pow((line - 17.0) / 3.5, 2.0)) * 0.3;
-  float pad = smoothstep(size.y * 0.86 - 2.0, size.y * 0.86 + 3.0, p.y + (noise(vec2(p.x * 0.05, 3.0)) - 0.5) * 5.0);
-  vec3 linen = mix(vec3(0.9, 0.86, 0.79), cb, 0.22);
-  vec3 dye = mix(linen, ca, clamp(in1 * (0.7 + 0.2 * deep) + rim * 0.3 + old + pad * 0.5, 0.0, 1.0));
-  float density = 1.0 + fold * 0.34 + slub * 0.22 + rim * 0.3 + pad * 0.75;
-  vec3 c = pow(max(dye, vec3(0.012)), vec3(max(density, 0.2)));
-  // at night the lamp is behind the wet part, and the dry linen above it stays in the dark
-  float night = (0.16 + 0.1 * exp(-max(line, 0.0) / 60.0) + in1 * (0.55 + 0.5 * lit) * (0.75 + 0.45 * exp(-pow((uv.y - 0.72) / 0.22, 2.0)))) * (1.0 + pad * 0.35);
-  float lamp = mix(night, 1.02, day);
-  c = c * lamp + slope * 0.022;
-  float a = 0.94 * smoothstep(0.0, 1.5, size.y - p.y);
-  gl_FragColor = vec4(clamp(c, 0.0, 1.0) * a, a);
-}
-
 void main() {
   vec2 size = box.zw;
-  if (kind > 2.5) { tideCloth(size); return; }
   if (kind > 1.5) {                         // the light it throws on the floor
     float x = (uv.x - 0.5) * 2.0;
     float w = 0.42 + 0.5 * uv.y;
@@ -303,7 +272,7 @@ class Cloths {
     gl.attachShader(p, shader(gl.FRAGMENT_SHADER, CLOTH_FRAGMENT));
     gl.linkProgram(p);
     gl.useProgram(p);
-    this.at = Object.fromEntries(['res', 'box', 't', 'wind', 'seed', 'kind', 'pattern', 'lit', 'open', 'day', 'ca', 'cb', 'cc', 'cw', 'pic', 'picAt', 'tide', 'slit'].map((n) => [n, gl.getUniformLocation(p, n)]));
+    this.at = Object.fromEntries(['res', 'box', 't', 'wind', 'seed', 'kind', 'pattern', 'lit', 'open', 'day', 'ca', 'cb', 'cc', 'cw', 'pic', 'picAt', 'slit'].map((n) => [n, gl.getUniformLocation(p, n)]));
     const NX = this.columns, NY = SHEET.NY, points = [], order = [];
     for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) points.push(x / NX, y / NY);
     for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = y * (NX + 1) + x; order.push(i, i + 1, i + NX + 1, i + 1, i + NX + 2, i + NX + 1); }
@@ -363,21 +332,6 @@ class Cloths {
     gl.uniform3f(at.picAt, 0, 1, 0);
     gl.bindTexture(gl.TEXTURE_2D, this.none);
     return true;
-  }
-
-  /** The long cloth over the whole canvas; look: {a, b} as [r, g, b] 0–1; tide: 49 heights, 0–1, from left to right. */
-  drawTide(tide, look, lit, t, day) {
-    const { gl, at } = this;
-    if (!this.begin(t, day)) return;
-    gl.disableVertexAttribArray(this.bend);
-    gl.vertexAttrib4f(this.bend, 0, 0, 0, 0);
-    gl.uniform4f(at.box, -8, 0, this.w + 16, this.h - 8);
-    gl.uniform1f(at.kind, 3);
-    gl.uniform1f(at.lit, lit);
-    gl.uniform3fv(at.ca, look.a);
-    gl.uniform3fv(at.cb, look.b);
-    gl.uniform1fv(at.tide, tide);
-    gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0);
   }
 
   /**

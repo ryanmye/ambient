@@ -1,7 +1,5 @@
 # Rain
 
-Rain on leaves, a soft piano.
-
 - key: B minor
 - chords: one
 - busy: 75 %

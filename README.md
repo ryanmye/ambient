@@ -1,6 +1,6 @@
 # Ambient: the listening page
 
-Quiet music that keeps going by itself, for [Worship Rig](https://ryanmye.github.io/worship-rig/). This is its page:
+Music that plays by itself, for [Worship Rig](https://ryanmye.github.io/worship-rig/). This is its page:
 <https://ryanmye.github.io/ambient/>. Plain HTML, CSS and JavaScript; no build, no trackers, nothing loaded from elsewhere.
 
     node tools/serve.mjs          # http://127.0.0.1:8620/ambient/

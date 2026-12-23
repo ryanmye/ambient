@@ -68,14 +68,19 @@ test('shows only the moods that can be heard, asks nobody else for anything, and
   assert.equal(await page.title(), JSON.parse(readFileSync(join(ROOT, 'site.json'))).title);
   assert.equal((await page.context().cookies()).length, 0);
   assert.equal(await page.$('audio'), null, 'no audio element on the page, so nothing with a download button');
-  const cards = await page.$$eval('.wallrow li', (l) => l.map((e) => ({ name: e.querySelector('h3').textContent, line: e.querySelector('p').textContent, hear: e.querySelector('.hear')?.getAttribute('aria-label') || '' })));
+  const cards = await page.$$eval('.wallrow li', (l) => l.map((e) => ({ name: e.querySelector('h3').textContent, words: [...e.querySelectorAll('h3, .hear')].map((x) => [...x.childNodes].filter((n) => !n.classList?.contains('sr')).map((n) => n.textContent).join('')), all: e.innerText, art: e.querySelector('canvas').getAttribute('aria-label'), hear: e.querySelector('.hear')?.getAttribute('aria-label') || '' })));
   assert.equal(cards.length, 26);
-  assert.deepEqual(cards.map((c) => c.name), ALL.map((m) => (m.en ? `${m.label} ${m.en}` : m.label)), 'the order of the plugin is the order of moods.json');
-  assert.ok(cards.every((c) => c.line.length > 8), 'every one has its line');
+  assert.deepEqual(cards.map((c) => c.name), ALL.map((m) => (m.en ? `${m.label}, ${m.en}` : m.label)), 'the order of the plugin is the order of moods.json');
+  assert.deepEqual(cards.map((c) => c.words), ALL.map((m) => (heard.includes(m) ? [m.label, 'Listen'] : [m.label])), 'a card shows a picture, a name and Listen, no more');
+  assert.ok(cards.every((c) => c.art.length > 8), 'what the picture shows is said to who can\'t see it');
+  for (const [i, c] of cards.entries()) assert.equal(c.all.replace(/\s+/g, ''), `${ALL[i].label}${ALL[i].en ? `, ${ALL[i].en}` : ''}${c.hear ? 'Listen' : ''}`.replace(/\s+/g, ''));
+  const seen = await page.evaluate(() => { document.querySelectorAll('.sr').forEach((e) => e.remove()); return document.body.innerText; });
+  for (const c of cards) assert.ok(!seen.includes(c.art), c.art);
+  for (const m of ALL) if (m.en) assert.ok(!seen.includes(m.en), m.en);
   assert.deepEqual(cards.filter((c) => c.hear).map((c) => c.hear), heard.map((m) => `Listen to ${m.en ? `${m.label}, ${m.en}` : m.label}`));
   assert.equal(await page.$$eval('.wallrow', (l) => l.length), 5);
   assert.ok(!(await page.textContent('#wall')).match(/Under the sky|Somewhere|Once upon/), 'the rows stand without names');
-  for (const m of ALL) assert.ok(!/[\u4e00-\u9fff]/.test(m.label) || (m.en && /^[ -~]+$/.test(m.en)), `${m.label} has an English line`);
+  for (const m of ALL) assert.ok(!/[\u4e00-\u9fff]/.test(m.label) || (m.en && /^[ -~]+$/.test(m.en)), `${m.label} says in English what it means, for screen readers`);
   await page.context().close();
 });
 
@@ -86,9 +91,9 @@ test('a mood on the wall can be heard, and the page goes to its world', async ()
   await page.waitForFunction(() => ambient.player.playing);
   assert.equal(await at(), 'metro');
   assert.equal(await card.locator('.hear').textContent(), 'Playing');
-  assert.equal(await page.textContent('#mood-now'), '地铁 The metro');
+  assert.equal(await page.textContent('#mood-now'), '地铁, The metro');
   assert.equal(await page.getAttribute('#mood-now span', 'lang'), 'zh-Hans');
-  assert.match(await page.title(), /^地铁, The metro · /);
+  assert.match(await page.title(), /^地铁 · /);
   await page.locator('.wallrow li', { hasText: 'Peaceful beach' }).scrollIntoViewIfNeeded();
   await page.locator('.wallrow li', { hasText: 'Xianxia' }).locator('.hear').focus();
   await page.keyboard.press('Enter');
@@ -152,12 +157,15 @@ test('a mood fades in, another crossfades, a round follows a round', async () =>
 test('quick changes of mind end on the last one', async () => {
   const page = await open();
   for (const m of [...shown, ...shown]) await page.click(`.hang[data-mood=${m.id}]`, { noWaitAfter: true });
-  const last = shown.at(-1).id;
-  await page.waitForTimeout(7500);
+  // on a busy machine the last piece may take seconds to begin: wait for the end, not for a time
+  const last = shown.at(-1).id, alone = ([id, change]) => {
+    const p = ambient.player, t = p.now(), on = p.decks.filter((d) => d.busy && !d.el.paused);
+    return p.playing && !p.waiting && p.mood.id === id && on.length === 1 && on[0] === p.top && t > p.top.ramp.at + change;
+  };
+  await page.waitForFunction(alone, [last, 1], { timeout: 40000 });
+  await page.waitForTimeout(700);
   const s = await state(page);
-  assert.equal(s.mood, last);
-  assert.equal(s.playing, true);
-  assert.ok(s.loud.filter((x) => x[1] > 0.02).length <= 2, JSON.stringify(s.loud));
+  assert.deepEqual([s.mood, s.playing, s.loud.length], [last, true, 1], JSON.stringify(s));
   await page.context().close();
 });
 
@@ -243,8 +251,7 @@ test('a word makes a strand, a cord is pulled, the text is read back', async () 
   assert.notEqual(await page.inputValue('#mood-text'), one);
   await page.fill('#mood-text', one.replace(/- key: .*/, '- key: F major').replace(/chords: .*/, 'chords: moving') + '\n- shoes: red\n');
   const says = await page.textContent('#reading');
-  assert.match(says, /in F major/);
-  assert.match(says, /goes round/);
+  assert.match(await page.textContent('#chord-name'), /^[A-G]/);
   assert.match(says, /I don't know "shoes"/);
   await page.fill('#mood-text', '<img src=x onerror=alert(1)>');
   assert.equal(await page.$('#reading img'), null);
@@ -422,7 +429,7 @@ test('the install part has three states, and never a link that leads nowhere', (
 
 test('the page of sources names every mood, and a source and a licence for everything', async () => {
   const html = readFileSync(join(ROOT, 'sounds.html'), 'utf8');
-  for (const m of ALL) assert.match(html, new RegExp(`<div id="mood-${m.id}"><dt>${m.en ? `<span lang="zh-Hans">${m.label}</span> ${m.en}` : m.label}</dt><dd><a `), m.id);
+  for (const m of ALL) assert.match(html, new RegExp(`<div id="mood-${m.id}"><dt>${m.en ? `<span lang="zh-Hans">${m.label}</span><span class="sr">, ${m.en}</span>` : m.label}</dt><dd><a `), m.id);
   assert.ok((html.match(/<li id="/g) || []).length > 90);
   for (const block of html.split('<section>').slice(1)) {
     const by = block.slice(block.indexOf('<p class="by">'), block.indexOf('</p>')), each = block.split('<li').slice(1);

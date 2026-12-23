@@ -1,7 +1,5 @@
 # Night
 
-Low chimes under a thin moon.
-
 - key: C minor
 - chords: one
 - busy: 60 %

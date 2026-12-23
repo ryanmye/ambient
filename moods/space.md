@@ -1,7 +1,5 @@
 # Space
 
-Far out, slow and wide.
-
 - key: A major
 - chords: one
 - busy: 75 %

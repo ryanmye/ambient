@@ -35,7 +35,7 @@
     }
     return { wake() { clearTimeout(timer); ask(); }, get pace() { return pace; } };
   }
-  const NOTE = { extra: 'Recorded with extra sounds that don\'t come with the download.', free: 'Recorded with the sounds in the download.' };
+  const EXTRA = 'Recorded with extra sounds that don\'t come with the download.';
 
   let data = MOODS_COPY;
   if (/^http/.test(location.protocol)) {
@@ -45,15 +45,15 @@
   const moods = data.moods.map((m) => ({ ...m, says: SAYS[m.id] || '' }));
   const heard = moods.filter((m) => m.takes && m.takes.length), shown = heard.filter((m) => m.cloth);   // what plays, and which of it hangs at the top
   for (const m of heard) m.look = clothOf(m.id);
-  /** A mood's name: a Chinese one with what it means beside it. */
+  /** A mood's name: a Chinese one with what it means, for screen readers only. */
   function named(el, m) {
     if (!m.en) { el.textContent = m.label; return; }
     const zh = document.createElement('span'), en = document.createElement('span');
     zh.lang = 'zh-Hans';
     zh.textContent = m.label;
-    en.className = 'en';
-    en.textContent = m.en;
-    el.replaceChildren(zh, ' ', en);
+    en.className = 'sr';
+    en.textContent = `, ${m.en}`;
+    el.replaceChildren(zh, en);
   }
   const plainName = (m) => (m.en ? `${m.label}, ${m.en}` : m.label);
   const name = $('h1').textContent;
@@ -62,7 +62,6 @@
   // ── the player and what it says ──
 
   const player = new Player({ overlap: data.overlap, changed: () => say() });
-  const intro = $('#now-line').textContent, more = $('#now-note').innerHTML;
   let said = '';
   function say() {
     const m = player.mood;
@@ -72,8 +71,7 @@
     if (m) named($('#mood-now'), m); else $('#mood-now').textContent = 'Quiet';
     const state = player.error || (player.waiting ? 'coming in' : player.playing ? (player.endsAt ? left() : 'playing') : m ? 'paused' : 'pick one');
     $('#mood-state').textContent = state;
-    $('#now-line').textContent = m ? `${m.says}.` : intro;
-    if (m) $('#now-note').textContent = NOTE[m.sounds] || ''; else $('#now-note').innerHTML = more;
+    $('#now-note').textContent = m && m.sounds === 'extra' ? EXTRA : '';
     const moved = say.open !== m, was = moved && say.open !== undefined ? hero.measure() : null;
     say.open = m;
     for (const x of shown) {
@@ -90,9 +88,9 @@
     if (!player.endsAt && $('#timer').value !== '0') $('#timer').value = '0';
     const news = player.error || (m && !player.waiting ? `${plainName(m)}, ${player.playing ? 'playing' : 'paused'}` : '');
     if (news !== said) { said = news; $('#live').textContent = news; }
-    document.title = player.playing ? `${plainName(m)} · ${title}` : title;
+    document.title = player.playing ? `${m.label} · ${title}` : title;
     if (navigator.mediaSession) {
-      navigator.mediaSession.metadata = m && window.MediaMetadata ? new MediaMetadata({ title: plainName(m), artist: name }) : null;
+      navigator.mediaSession.metadata = m && window.MediaMetadata ? new MediaMetadata({ title: m.label, artist: name }) : null;
       navigator.mediaSession.playbackState = player.playing ? 'playing' : 'paused';
     }
     colour();
@@ -165,7 +163,6 @@
         for (const [k, v] of [['--ground', look.ground], ['--ink', look.ink], ['--soft', look.soft], ['--hair', look.line], ['--raised', look.raised], ['--accent', look.accent], ['--accent-ink', look.accentInk]]) s.setProperty(k, v);
         $('meta[name="theme-color"]').content = look.ground;
         strand?.layout();
-        breath.ink();
       };
       const r = m && (m.hang || m.li).getBoundingClientRect(), room = document.createElement('div');
       room.innerHTML = '<i></i>';
@@ -202,33 +199,6 @@
     theme();
     colour();
   });
-
-  const breath = {
-    view: new Breath($('#breath'), $('#breath-beads')), lit: 0.4, t: 8, seen: false, look: null,
-    start() {
-      new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.wake(); }).observe($('#breath'));
-      this.wake();
-    },
-    layout() {
-      $('#breath-cap').textContent = `${this.view.layout(ease.size) === 5 ? 'Five' : 'Ten'} minutes, left to right. The waves are drawn by the plugin's own tide; the beads are only a sketch.`;
-      this.ink();
-    },
-    ink() { this.view.sketch(world(), day()); this.wake(); },
-    wake() { if (this.seen && !document.hidden) this.tick.wake(); },
-    tick: ticker((dt) => {
-      const me = breath, m = player.mood, to = m ? { a: m.look.tide || m.look.c, b: m.look.b } : { a: '#8d8371', b: '#cfc6b4' }, k = ease.still ? 1 : 1 - Math.exp(-dt * 0.9);
-      if (!me.seen || document.hidden) return '';
-      me.look ||= { a: [...hexRgb(to.a)], b: [...hexRgb(to.b)] };
-      let far = 0;
-      for (const c of ['a', 'b']) hexRgb(to[c]).forEach((x, i) => { const d = x - me.look[c][i]; me.look[c][i] += d * k; far = Math.max(far, Math.abs(d)); });
-      const lit = player.playing ? 0.75 + 0.25 * hero.tide : 0.4;
-      far = Math.max(far, Math.abs(lit - me.lit));
-      me.lit += (lit - me.lit) * k;
-      if (player.playing && !ease.still) me.t += dt;
-      me.view.draw(me.look, me.lit, me.t, day() ? 1 : 0);
-      return !ease.still && (player.playing || far > 0.004) ? 'slow' : '';
-    }),
-  };
 
   // ── the cloths ──
 
@@ -393,10 +363,10 @@
     $('#wall').append(row);
     for (const m of here) {
       const li = document.createElement('li'), look = lookOf(m.id), box = document.createElement('div');
-      box.innerHTML = '<canvas aria-hidden="true"></canvas><h3></h3><p></p>';
+      box.innerHTML = '<canvas role="img"></canvas><h3></h3>';
       li.append(box);
       named($('h3', li), m);
-      $('p', li).textContent = m.says;
+      $('canvas', li).setAttribute('aria-label', m.says);   // the picture in words, for who can't see it; nobody else is told
       for (const [k, v] of [['--g', look.ground], ['--t', look.top], ['--i', look.ink], ['--s', look.soft]]) li.style.setProperty(k, v);
       if (heard.includes(m)) {
         m.listen = document.createElement('button');
@@ -462,19 +432,17 @@ $('#wall-n').textContent = `${['Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-thr
     threads();
     strand?.layout();
     drawOthers();
-    breath.layout();
     hero.wake();
   }
   theme();
   hero.start();
-  breath.start();
   say();
   layout();
   let wait, wide = innerWidth;
   addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (innerWidth !== wide || innerWidth > 760) { wide = innerWidth; layout(); } }, 160); });
-  document.addEventListener('visibilitychange', () => { hero.wake(); breath.wake(); });
-  calm.addEventListener('change', () => { wanted = !calm.matches && wanted; if (calm.matches) film.pause(); hero.wake(); breath.wake(); });
+  document.addEventListener('visibilitychange', () => { hero.wake(); });
+  calm.addEventListener('change', () => { wanted = !calm.matches && wanted; if (calm.matches) film.pause(); hero.wake(); });
   document.fonts?.ready.then(() => { hero.place(); hero.wake(); strand?.layout(); });
   root.dataset.ready = '';
-  window.ambient = { player, hero, breath, ease, bringStrand };   // for the tests
+  window.ambient = { player, hero, ease, bringStrand };   // for the tests
 })();
