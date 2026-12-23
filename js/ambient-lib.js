@@ -448,10 +448,10 @@ const HORIZON = Object.freeze({
   stages: [
     { name: 'alone', chords: '1:add9 4:maj@0', secs: [14, 12], full: [0, 0.1], ground: 'none', pad: [4, 58, 75], soft: 0.94 },
     { name: 'the floor', chords: '1:maj 5b:maj 6:m7 4:add9', secs: [11, 10.5, 10.5, 10], full: [0.1, 0.28], ground: 'root', pad: [4, 55, 74], soft: 0.92, answer: 'first answer' },
-    { name: 'the theme', chords: '1:maj 5b:maj 6:min 4:add9 4:maj 5:maj 6:min', secs: [9.4, 9.2, 9, 8.8, 8.8, 8.6, 9], full: [0.28, 0.55], ground: 'root', pad: [4, 55, 76], strings: [2, 62, 76], soft: 0.94, line: 'theme', answer: 'low answer' },
+    { name: 'the theme', chords: '1:maj 5b:maj 6:min 4:add9 4:maj 5:maj 6:min', secs: [9.4, 9.2, 9, 8.8, 8.8, 8.6, 9], full: [0.28, 0.55], ground: 'root', pad: [4, 55, 76], strings: [2, 62, 76], soft: 0.94, line: 'theme', passes: true, answer: 'low answer' },
     { name: 'in octaves', chords: '1:maj 5b:maj 6:min 4:maj 2:m7@-6 5:sus4 5:maj 5:maj@-2 5b:maj', secs: [8, 7.8, 7.6, 7.4, 7, 11, 3, 1.7, 2.3], full: [0.55, 0.86], ground: 'octaves', pad: [3, 55, 74], strings: [3, 66, 86], line: 'theme held back', octaves: true, double: true, answer: 'high answer' },
     { name: 'the arrival', chords: '1:maj 4:maj@0 1:maj 4:maj 1:add9', secs: [15, 8.5, 7.5, 7.5, 9.5], full: [1, 0.9], ground: 'octaves', pad: [3, 55, 72], strings: [3, 67, 92], line: 'arrival', octaves: true, double: true, answer: 'toll', arrival: true },
-    { name: 'it opens', chords: '4:add9 6:m7 4:maj9 1:add9', secs: [12, 12, 12, 17], full: [0.72, 0.06], ground: 'root', pad: [4, 55, 75], strings: [2, 64, 79], line: 'after', answer: 'last answer', soft: 0.88 },
+    { name: 'it opens', chords: '4:add9 6:m7 4:maj9 1:add9', secs: [12, 12, 12, 17], full: [0.72, 0.06], ground: 'root', pad: [4, 55, 75], strings: [2, 64, 79], line: 'after', passes: true, answer: 'last answer', soft: 0.88 },
   ],
 });
 
@@ -1713,11 +1713,11 @@ AmbientLib['arc'] = (() => {
 //   theme: base (semitones the theme's first step lies over the tonic of the floor's register)
 //   lines: {name: [[chord, beat, step, beats], ...]}   steps of the scale from the tonic (0; 7 = an octave up); four beats to a chord, however long it is
 //   stages: [{name, chords: 'degree[b]:colour[@bass step] ...', secs: one a chord, full: [from, to] 0..1, ground: 'none' | 'root' | 'octaves', pad: [voices, low, high], strings: [voices, low, high],
-//             line?, octaves?: true (the theme with its octave), double?: true (the strings sing it too), lent?: true (the strings are the doubling's sound, not the under-pad's: only where the stages beside it have none, or the same), answer?: a line for the bells, soft?: velocity against the mood's, arrival?: true, top?: true (its fullest part, where nothing arrives),
+//             line?, octaves?: true (the theme with its octave), double?: true (the strings sing it too), passes?: true (every second round the strings sing it instead), lent?: true (the strings are the doubling's sound, not the under-pad's: only where the stages beside it have none, or the same), answer?: a line for the bells, soft?: velocity against the mood's, arrival?: true, top?: true (its fullest part, where nothing arrives),
 //             also?: {layer: [[chord, beat, note, beats, stroke?, fade in?], ...]} (any layer, notes as for the first key), wheels?: 0..1 (how near the wheels are: engine.js), shots?: [[chord, beat, id, gain], ...] (recordings),
 //             gaps?: [[chord, beat, secs, dB], ...] (there the held tones step back by so much, for a recording to be heard),
 //             score?: [{t, layer, note, vel, secs, fade?, raw?: a key of a kit, not a pitch, indoors?: only with the mood's own sounds of nature}] and shots?: [{t, id, gain}] (seconds from the stage's start),
-//             says?: what happens in it, in words (at most 56 characters): a text, or [[seconds from its start, text, true?: a draught goes through the window's curtain], ...],
+//             says?: where one is in it, a name without more (at most 56 characters; the window shows the rest): a text, or [[seconds from its start, text, true?: a draught goes through the window's curtain], ...],
 //             exact?: true (its chords last just as long as written),
 //             weather?: [[from, to], [from, to]] 0..1: how much of the mood's first and second sound of nature}]
 // }
@@ -1849,7 +1849,7 @@ const { COLOUR_TONES, LINE_SCALES, MOTIFS, STYLES } = AmbientLib['tables'];
 const FORMAT = 'ambient-mood';
 const VERSION = 1;
 /** The rules by which the engine plays (engine.js, melody.js, legato.js, guests.js): a saved performance repeats note for note under the same number. */
-const RULES = 1;
+const RULES = 2; // 2: Horizon's theme passes to the strings every second round
 
 // ── kinds of value ──
 // num: {t, min, max, unit, dp (decimals kept), def}; label: its name in the readable view; opt: may be left out
@@ -1918,7 +1918,7 @@ const BED = { t: 'bed', fields: { id: { t: 'id', def: 'rain-leaves' }, level: nu
 const TUNE = { t: 'tune', fields: { name: text('', 24, 'theme'), notes: list('', { t: 'tuneNote' }, 64) } };
 /** A stretch of the arc. */
 const STAGE = { t: 'stage', fields: { name: text('', 24, 'stage'), chords: { t: 'chords', max: 16 }, seconds: list('', num('', 1, 120, 10), 16, [10]), full: { ...span('', 0, 1, [0, 1], '%'), free: true }, ground: one('', ['none', 'root', 'octaves'], 'root'), bed: list('', int('', 0, 127, 4), 3, [4, 55, 76], { exact: 3 }), strings: opt(list('', int('', 0, 127, 2), 3, [2, 62, 76], { exact: 3 })),
-  sings: opt(text('', 24)), answers: opt(text('', 24)), octaves: opt(yes('')), doubled: opt(yes('')), arrival: opt(yes('')), fullest: opt(yes('')), lent: opt(yes('')), weather: opt({ ...span('', 0, 1, [1, 1], '%'), free: true }), weather2: opt({ ...span('', 0, 1, [1, 1], '%'), free: true }), strength: opt(num('', 0.3, 1.5, 1, 'times')) } };
+  sings: opt(text('', 24)), answers: opt(text('', 24)), octaves: opt(yes('')), doubled: opt(yes('')), arrival: opt(yes('')), fullest: opt(yes('')), lent: opt(yes('')), passes: opt(yes('')), weather: opt({ ...span('', 0, 1, [1, 1], '%'), free: true }), weather2: opt({ ...span('', 0, 1, [1, 1], '%'), free: true }), strength: opt(num('', 0.3, 1.5, 1, 'times')) } };
 /** A kind of hit (percussion.js): when it may come, how far apart, how many an hour. */
 const HIT = { t: 'hit', fields: { name: text('', 24, 'hit'), keys: list('', { t: 'note', def: 'C2' }, 24, ['C2']), seconds: num('', 0.1, 30, 3), velocity: span('', 1, 90, [16, 28], '', 0), when: list('', { t: 'one', of: ['turn', 'crest', 'answer', 'thunder'], def: 'turn' }, 4, ['turn']), chance: num('', 0, 1, 0.2, '%'), apart: int('', 9, 7200, 60), hour: int('', 1, 60, 10),
   rare: opt(yes('')), bloom: opt(num('', 0, 8, 0.5)), second: opt(span('', 0.2, 10, [1, 2])), run: opt(obj({ every: span('', 0.4, 5, [1.15, 1.35]), seconds: span('', 2, 120, [20, 38]) })) } };
@@ -2010,7 +2010,7 @@ const OWN = Object.freeze({
     bells: Object.freeze({ each: 'tone', at: Object.freeze([at(35, { el: 30, dist: 'far' }), at(-60, { el: 20, dist: 'far' }), at(110, { el: 15, dist: 'far' }), at(-135, { el: 30, dist: 'far' }), at(165, { el: 20, dist: 'far' }), at(-20, { el: 45, dist: 'far' }), at(75, { el: 45, dist: 'far' }), at(-95, { el: 45, dist: 'far' })]) }), keys: at(-30, { el: 5, dist: 'far' }) },
   // the sky: above and around, the folds from side to side; its two guests stand in it, not in front of it
   aurora: { pad: Object.freeze({ each: 'tone', at: Object.freeze([at(0, { el: 48, width: 90 }), at(-48, { el: 40 }), at(48, { el: 40 }), at(-105, { el: 45 }), at(105, { el: 45 }), at(-150, { el: 55 }), at(150, { el: 55 })]) }), shade: at(-78, { el: 34, dist: 'far', width: 50 }), air: at(0, { el: 60, dist: 'far', width: 70 }), sweep: at(78, { el: 34, dist: 'far', width: 50 }),
-    low: at(0, { el: -5, width: 60 }), double: at(-34, { el: 16, dist: 'far', width: 20 }), line: at(38, { el: 38, dist: 'far', width: 50 }) },
+    low: at(0, { el: -5, width: 60 }), double: at(-34, { el: 16, dist: 'far', width: 20 }), line: at(8, { el: 38, dist: 'far', width: 50 }) },
   // out of the ceiling, all from one place; the bell is the elevator's own, over the doors
   elevator: { ...Object.fromEntries(['keys', 'low', 'line', 'double', 'bells', 'shade', 'strike'].map((l) => [l, at(0, { el: 62, width: 16 })])), chime: at(16, { el: 24, width: 10 }) },
   // the band in the room: in front, where they sit
@@ -2297,7 +2297,7 @@ function settle(f, say, given = {}) {
     a.stages = a.stages.filter((x) => x.chords);
     for (const x of a.tunes) x.notes.sort((p, q) => p[0] - q[0]);
     for (const x of a.stages) {
-      for (const k of ['octaves', 'doubled', 'arrival', 'fullest', 'lent']) if (!x[k]) delete x[k];
+      for (const k of ['octaves', 'doubled', 'arrival', 'fullest', 'lent', 'passes']) if (!x[k]) delete x[k];
       const n = x.chords.split(' ').length;
       while (x.seconds.length < n) x.seconds.push(x.seconds.at(-1));
       x.seconds.length = n;
@@ -2379,7 +2379,7 @@ function moodOf(f) {
   if (h.scales) m.scales = [...h.scales];
   if (f.arc) {
     m.arc = { lines: Object.fromEntries(f.arc.tunes.map((x) => [x.name, x.notes.map((n) => [...n])])), base: f.arc.base,
-      stages: f.arc.stages.map((x) => ({ name: x.name, chords: x.chords, secs: [...x.seconds], full: [...x.full], ground: x.ground, pad: [...x.bed], ...(x.strings ? { strings: [...x.strings] } : {}), ...(x.sings ? { line: x.sings } : {}), ...(x.answers ? { answer: x.answers } : {}), ...(x.octaves ? { octaves: true } : {}), ...(x.doubled ? { double: true } : {}), ...(x.arrival ? { arrival: true } : {}), ...(x.fullest ? { top: true } : {}), ...(x.lent ? { lent: true } : {}), ...(x.weather || x.weather2 ? { weather: [x.weather, x.weather2].map((w) => [...(w || [1, 1])]) } : {}), ...(x.strength ? { soft: x.strength } : {}) })) };
+      stages: f.arc.stages.map((x) => ({ name: x.name, chords: x.chords, secs: [...x.seconds], full: [...x.full], ground: x.ground, pad: [...x.bed], ...(x.strings ? { strings: [...x.strings] } : {}), ...(x.sings ? { line: x.sings } : {}), ...(x.answers ? { answer: x.answers } : {}), ...(x.octaves ? { octaves: true } : {}), ...(x.doubled ? { double: true } : {}), ...(x.passes ? { passes: true } : {}), ...(x.arrival ? { arrival: true } : {}), ...(x.fullest ? { top: true } : {}), ...(x.lent ? { lent: true } : {}), ...(x.weather || x.weather2 ? { weather: [x.weather, x.weather2].map((w) => [...(w || [1, 1])]) } : {}), ...(x.strength ? { soft: x.strength } : {}) })) };
   }
   if (f.form.scene) { const { arc, scene, places, ownKey } = MOODS[f.form.scene]; Object.assign(m, { arc, scene, places, ...(ownKey ? { ownKey } : {}) }); }
   if (h.barBeats) m.bar = h.barBeats;
@@ -2512,7 +2512,7 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
   const file = {
     format: FORMAT, version: VERSION, rules: RULES, tables: TABLES, id: m.id, name: m.label, about, play: { busy, melody },
     harmony: { key: PC_NAMES[m.home.tonic], mode: m.home.mode, movement: m.chords, style: m.style, homeColour: m.homeColour, darkens: m.shadow, scales: m.scales, bassRange: names(m.bass), chordSeconds: m.chordSec, pulseSeconds: m.beat, barBeats: m.bar, swing: m.swing, loops: m.loops },
-    arc: m.scene ? undefined : m.arc && { base: m.arc.base, tunes: Object.entries(m.arc.lines).map(([name, notes]) => ({ name, notes })), stages: m.arc.stages.map((x) => ({ name: x.name, chords: x.chords, seconds: x.secs, full: x.full, ground: x.ground, bed: x.pad, strings: x.strings, sings: x.line, answers: x.answer, octaves: x.octaves, doubled: x.double, arrival: x.arrival, fullest: x.top, lent: x.lent, weather: x.weather?.[0], weather2: x.weather?.[1], strength: x.soft })) },
+    arc: m.scene ? undefined : m.arc && { base: m.arc.base, tunes: Object.entries(m.arc.lines).map(([name, notes]) => ({ name, notes })), stages: m.arc.stages.map((x) => ({ name: x.name, chords: x.chords, seconds: x.secs, full: x.full, ground: x.ground, bed: x.pad, strings: x.strings, sings: x.line, answers: x.answer, octaves: x.octaves, doubled: x.double, passes: x.passes, arrival: x.arrival, fullest: x.top, lent: x.lent, weather: x.weather?.[0], weather2: x.weather?.[1], strength: x.soft })) },
     form: { scene: m.scene && m.arc.id, manner: m.texture, fadeIn: m.fadeIn, looseness: m.humanMs / 1000, tide: { pace: m.pace ?? 1, ...f.tide }, swell: { level: f.swell, tone: f.opens } },
     melody: { hands: m.hands, answeredBy: ROLE_OF[m.partner], gaps: m.lineRare ?? 1, from: m.talkFrom ?? 0, longest: m.short ?? 9, slower: m.lineSlow ?? 1, ...f.melody },
     quiet: { figures: m.steady ? 'a steady pulse' : m.every ? 'now and then' : 'with the chords', figureEvery: m.every, single: m.single, ...f.quiet }, percussion: { amount: m.perc || 'off', ...f.percussion, hits: m.hits?.map((h) => ({ name: h.name, keys: h.notes.map(noteName), seconds: h.secs, velocity: h.vel, when: h.when, chance: h.chance, apart: h.apart, hour: h.hour, rare: h.rare, bloom: h.bloom, second: h.second, run: h.run && { every: h.run.every, seconds: h.run.secs } })), beat: m.beatKit && Object.fromEntries(Object.entries(m.beatKit).map(([k, v]) => (k === 'vel' ? ['velocity', v] : [k, v.map(noteName)]))) },
@@ -2689,7 +2689,7 @@ function show(v, s) {
       return `${v.name}: ${Array.from(by, (x) => (x ? x.join(', ') : '-')).join(' | ')}`;
     }
     case 'stage': return [v.name, `chords ${v.chords}`, `seconds ${v.seconds.join(' ')}`, `full ${show(v.full, s.fields.full)}`, `ground ${v.ground}`, ...['bed', 'strings'].filter((k) => v[k]).map((k) => `${k} ${v[k][0]} from ${noteName(v[k][1])} to ${noteName(v[k][2])}`), ...(v.sings ? [`sings ${v.sings}`] : []), ...(v.answers ? [`answers ${v.answers}`] : []),
-      ...(v.strength !== undefined ? [`strength ${v.strength}`] : []), ...(v.octaves ? ['in octaves'] : []), ...(v.doubled ? ['doubled'] : []), ...(v.arrival ? ['the arrival'] : []), ...(v.fullest ? ['the fullest'] : []), ...(v.lent ? ['strings on the doubling'] : []), ...(v.weather ? [`first sound ${show(v.weather, s.fields.weather)}`] : []), ...(v.weather2 ? [`second sound ${show(v.weather2, s.fields.weather2)}`] : [])].join('; ');
+      ...(v.strength !== undefined ? [`strength ${v.strength}`] : []), ...(v.octaves ? ['in octaves'] : []), ...(v.doubled ? ['doubled'] : []), ...(v.arrival ? ['the arrival'] : []), ...(v.fullest ? ['the fullest'] : []), ...(v.lent ? ['strings on the doubling'] : []), ...(v.passes ? ['passes to the doubling every second round'] : []), ...(v.weather ? [`first sound ${show(v.weather, s.fields.weather)}`] : []), ...(v.weather2 ? [`second sound ${show(v.weather2, s.fields.weather2)}`] : [])].join('; ');
     case 'bed': return `${v.id} at ${showNum(v.level, s.fields.level)}${v.where !== undefined ? `, where: ${showWhere(v.where)}` : ''}`;
     case 'band': return `${v.type} ${v.db > 0 ? '+' : ''}${v.db} dB at ${showNum(v.hz, s.fields.hz)}, q ${v.q}${v.on ? '' : ', off'}`;
     case 'recording': return [`${v.on} for ${v.seconds} s`, ...(v.holds ? [`holds ${v.holds.join(' ')}`] : []), ...(v.then ? [`then ${v.then}`] : []), ...(v.inKey ? [`in ${v.inKey}`] : [])].join('; ');
@@ -2744,7 +2744,7 @@ function read(t, s) {
       const [name, ...rest] = w.split(/\s*;\s*/), out = { name };
       for (const x of rest) {
         const m = /^(chords|seconds|full|ground|bed|strings|sings|answers|strength|first sound|second sound)\s+(.+)$/i.exec(x), k = m && m[1].toLowerCase();
-        if (/^in octaves$/i.test(x)) out.octaves = true; else if (/^doubled$/i.test(x)) out.doubled = true; else if (/^the arrival$/i.test(x)) out.arrival = true; else if (/^the fullest$/i.test(x)) out.fullest = true; else if (/^strings on the doubling$/i.test(x)) out.lent = true;
+        if (/^in octaves$/i.test(x)) out.octaves = true; else if (/^doubled$/i.test(x)) out.doubled = true; else if (/^the arrival$/i.test(x)) out.arrival = true; else if (/^the fullest$/i.test(x)) out.fullest = true; else if (/^strings on the doubling$/i.test(x)) out.lent = true; else if (/^passes to the doubling every second round$/i.test(x)) out.passes = true;
         else if (!k) return undefined;
         else if (k === 'seconds') out.seconds = m[2].split(/\s+/).map(Number);
         else if (k === 'full') out.full = read(m[2], s.fields.full);
