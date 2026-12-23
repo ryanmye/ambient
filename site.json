@@ -4,6 +4,6 @@
   "address": "https://ryanmye.github.io/ambient/",
   "needs": "2.5",
   "catalogue": true,
-  "download": "https://github.com/ryanmye/ambient/releases/download/v1.1.0/Ambient-1.1.0.zip",
-  "sounds": "https://github.com/ryanmye/ambient/releases/download/v1.1.0/Ambient-sounds-1.1.0.zip"
+  "download": "https://github.com/ryanmye/ambient/releases/download/v1.2.0/Ambient-1.2.0.zip",
+  "sounds": "https://github.com/ryanmye/ambient/releases/download/v1.2.0/Ambient-sounds-1.2.0.zip"
 }
