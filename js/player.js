@@ -162,10 +162,13 @@ class Player {
     return undefined;
   }
 
+  /** How long two rounds of a mood sound together: a piece with a beat (overlap in moods.json) takes a short one. */
+  crossing(d) { return Math.min(d.mood?.overlap ?? this.overlap, d.el.duration / 3); }
+
   /** Before a take ends the next round comes in, at equal power: together they are as loud as one. */
   round(d) {
-    const left = d.el.duration - d.el.currentTime;
-    if (d === this.top && this.playing && !d.handed && left < Math.min(this.overlap, d.el.duration / 3)) this.next(d);
+    const cross = this.crossing(d), left = d.el.duration - d.el.currentTime;
+    if (d === this.top && this.playing && !d.handed && left < cross) this.next(d);
   }
 
   async next(d) {
@@ -178,7 +181,7 @@ class Player {
       n.take = take;
       n.mood = mood;
       this.top = n;
-      const sec = Math.min(this.overlap, Math.max(0.5, d.el.duration - d.el.currentTime - 0.05));
+      const sec = Math.min(this.crossing(d), Math.max(0.5, d.el.duration - d.el.currentTime - 0.05));
       this.fade(n, 1, sec);
       this.drop(d, sec);
       this.rounds = (this.rounds || 0) + 1;

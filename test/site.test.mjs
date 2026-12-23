@@ -17,7 +17,7 @@ import { build } from '../tools/sync.mjs';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'test/out');
 const { chromium } = createRequire(join(process.env.PLAYWRIGHT || join(ROOT, '../worship-rig'), 'package.json'))('playwright');
-const ALL = JSON.parse(readFileSync(join(ROOT, 'moods.json'))).moods, shown = ALL.filter((m) => m.takes?.length);
+const ALL = JSON.parse(readFileSync(join(ROOT, 'moods.json'))).moods, heard = ALL.filter((m) => m.takes?.length), shown = heard.filter((m) => m.cloth);
 
 /** Even noise: a join that isn't at equal power would be heard, and measured, as a hole. */
 function noise(sec) {
@@ -68,10 +68,40 @@ test('shows only the moods that can be heard, asks nobody else for anything, and
   assert.equal(await page.title(), JSON.parse(readFileSync(join(ROOT, 'site.json'))).title);
   assert.equal((await page.context().cookies()).length, 0);
   assert.equal(await page.$('audio'), null, 'no audio element on the page, so nothing with a download button');
-  const cards = await page.$$eval('#others h3', (l) => l.map((e) => e.textContent));
-  assert.deepEqual(cards, ALL.filter((m) => !m.takes).map((m) => m.label));
-  assert.ok((await page.$$eval('#others p', (l) => l.map((e) => e.textContent))).every((x) => x.length > 8), 'every one has its line');
+  const cards = await page.$$eval('.wallrow li', (l) => l.map((e) => ({ name: e.querySelector('h3').textContent, line: e.querySelector('p').textContent, hear: e.querySelector('.hear')?.getAttribute('aria-label') || '' })));
+  assert.equal(cards.length, 26);
+  assert.deepEqual(cards.map((c) => c.name), ALL.map((m) => (m.en ? `${m.label} ${m.en}` : m.label)), 'the order of the plugin is the order of moods.json');
+  assert.ok(cards.every((c) => c.line.length > 8), 'every one has its line');
+  assert.deepEqual(cards.filter((c) => c.hear).map((c) => c.hear), heard.map((m) => `Listen to ${m.en ? `${m.label}, ${m.en}` : m.label}`));
+  assert.equal(await page.$$eval('.wallrow', (l) => l.length), 5);
+  assert.ok(!(await page.textContent('#wall')).match(/Under the sky|Somewhere|Once upon/), 'the rows stand without names');
+  for (const m of ALL) assert.ok(!/[\u4e00-\u9fff]/.test(m.label) || (m.en && /^[ -~]+$/.test(m.en)), `${m.label} has an English line`);
   await page.context().close();
+});
+
+test('a mood on the wall can be heard, and the page goes to its world', async () => {
+  const page = await open();
+  const card = page.locator('.wallrow li', { hasText: 'The metro' }), at = () => page.evaluate(() => ambient.player.mood?.id);
+  await card.locator('.hear').click();
+  await page.waitForFunction(() => ambient.player.playing);
+  assert.equal(await at(), 'metro');
+  assert.equal(await card.locator('.hear').textContent(), 'Playing');
+  assert.equal(await page.textContent('#mood-now'), '地铁 The metro');
+  assert.equal(await page.getAttribute('#mood-now span', 'lang'), 'zh-Hans');
+  assert.match(await page.title(), /^地铁, The metro · /);
+  await page.locator('.wallrow li', { hasText: 'Peaceful beach' }).scrollIntoViewIfNeeded();
+  await page.locator('.wallrow li', { hasText: 'Xianxia' }).locator('.hear').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light' && ambient.player.mood.id === 'xianxia');
+  assert.equal(await card.locator('.hear').textContent(), 'Listen');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => !ambient.player.playing);
+  assert.deepEqual(page.bad, []);
+  await page.context().close();
+  // on a phone one pushes a line along, not the page
+  const phone = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  assert.deepEqual(await phone.evaluate(() => { const u = document.querySelector('.wallrow ul'); u.scrollLeft = 400; return [document.documentElement.scrollWidth <= innerWidth, u.scrollLeft > 200]; }), [true, true]);
+  await phone.context().close();
 });
 
 test('a visitor who only listens gets little to load', async () => {
@@ -378,22 +408,21 @@ test('index.html and the copy of moods.json are in step', () => {
 });
 
 test('the install part has three states, and never a link that leads nowhere', () => {
-  const zip = 'https://example.org/ambient.zip', sounds = 'https://example.org/sounds.zip';
-  const states = (o) => { const html = build(o)['index.html']; return { html, on: [...html.matchAll(/<div data-when="(\w+)">/g)].map((m) => m[1]).join(), links: Object.fromEntries([...html.matchAll(/id="(get-(?:it|zip|sounds))"(?: href="([^"]*)")?/g)].map((m) => [m[1], m[2]])) }; };
-  const soon = states({ catalogue: false, download: '' }), folder = states({ catalogue: false, download: zip }), listed = states({ catalogue: true, download: zip, sounds });
+  const zip = 'https://example.org/ambient.zip', older = 'https://example.org/older.zip';
+  const states = (o) => { const html = build(o)['index.html']; return { html, on: [...html.matchAll(/<div data-when="(\w+)">/g)].map((m) => m[1]).join(), links: Object.fromEntries([...html.matchAll(/id="(get-(?:it|zip|old))"(?: href="([^"]*)")?/g)].map((m) => [m[1], m[2]])) }; };
+  const soon = states({ catalogue: false, download: '' }), folder = states({ catalogue: false, download: zip }), listed = states({ catalogue: true, download: zip, older });
   assert.deepEqual([soon.on, folder.on, listed.on], ['soon', 'folder', 'catalogue']);
   assert.deepEqual(Object.values(soon.links), [undefined, undefined, undefined]);
-  assert.deepEqual(folder.links, { 'get-sounds': undefined, 'get-zip': undefined, 'get-it': zip });
-  assert.deepEqual(listed.links, { 'get-sounds': sounds, 'get-zip': zip, 'get-it': undefined });
-  assert.equal(states({ catalogue: true, download: zip, sounds: '' }).links['get-sounds'], zip);
-  assert.match(listed.html, /Under Available, find/);
+  assert.deepEqual(folder.links, { 'get-zip': undefined, 'get-old': undefined, 'get-it': zip });
+  assert.deepEqual(listed.links, { 'get-zip': zip, 'get-old': older, 'get-it': undefined });
+  assert.match(listed.html, /Under Available, press Install/);
   assert.throws(() => build({ download: 'ambient.zip' }));
-  assert.throws(() => build({ catalogue: true, download: '' }));
+  assert.throws(() => build({ catalogue: true, download: zip, older: '' }));
 });
 
 test('the page of sources names every mood, and a source and a licence for everything', async () => {
   const html = readFileSync(join(ROOT, 'sounds.html'), 'utf8');
-  for (const m of ALL) assert.match(html, new RegExp(`<div id="mood-${m.id}"><dt>${m.label}</dt><dd><a `), m.id);
+  for (const m of ALL) assert.match(html, new RegExp(`<div id="mood-${m.id}"><dt>${m.en ? `<span lang="zh-Hans">${m.label}</span> ${m.en}` : m.label}</dt><dd><a `), m.id);
   assert.ok((html.match(/<li id="/g) || []).length > 90);
   for (const block of html.split('<section>').slice(1)) {
     const by = block.slice(block.indexOf('<p class="by">'), block.indexOf('</p>')), each = block.split('<li').slice(1);
@@ -415,7 +444,7 @@ test('every path in both pages is relative and there', () => {
     assert.ok(!url.startsWith('/') && url, `"${url}"`);
     assert.ok(statSync(join(ROOT, url)).isFile(), url);
   }
-  if (name === 'index.html') for (const m of shown) for (const t of m.takes) assert.ok(statSync(join(ROOT, t)).size > 1e5, t);
+  if (name === 'index.html') for (const m of heard) for (const t of m.takes) assert.ok(statSync(join(ROOT, t)).size > 1e5, t);
   for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
   assert.ok(!/<(script|link|img|iframe|audio)[^>]+(src|href)="https?:(?![^"]*"[^>]*)/.test(html.replace(/<link rel="canonical"[^>]*>/, '')));
   }
@@ -443,5 +472,5 @@ test('no names, products or places on a disk that don\'t belong in public', () =
     const w = text.replace(/https:\/\/[^\s"')>]+/g, ' ').toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
     w.forEach((x, i) => { for (const n of [1, 2, 3]) { const words = w.slice(i, i + n).join(' '); assert.ok(!NOT_HERE.has(hash(words)), `${f}: “${words}”`); } });
   }
-  for (const m of shown) for (const t of m.takes) assert.ok(!/\/Users\/|©(nam|ART|cmt|too)/.test(readFileSync(join(ROOT, t), 'latin1').slice(0, 60000).replace(/©too....data/, '')), `${t} carries tags`);
+  for (const m of heard) for (const t of m.takes) assert.ok(!/\/Users\/|©(nam|ART|cmt|too)/.test(readFileSync(join(ROOT, t), 'latin1').slice(0, 60000).replace(/©too....data/, '')), `${t} carries tags`);
 });

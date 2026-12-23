@@ -27,6 +27,8 @@ for (const f of files) {
   const code = readFileSync(join(from, f), 'utf8')
     .replace(/^\/\/ (Private\. All rights reserved\.|SPDX-License-Identifier: .*)\n(\/\/ Copyright .*\n)?/, '// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0\n')
     .replace(/label: '[A-Z][a-z]+ glass'/, "label: 'Glass voice'")   // as the public build says it
+    // moods that are places are written round by round by code that the page doesn't need: here they have only a name and a look
+    .replace("import { scenes } from './scenes/index.js';\n", 'const scenes = () => ({});\n')
     .replace(/fromText\('\w+', 'morning'\)/, "fromText('Anna', 'morning')")
     .replace(/^import \{([^}]*)\} from '(?:\.\.?\/)+(?:lib\/)?([\w-]+)\.js';$/gm, (_, list, m) => `const {${list}} = AmbientLib['${m}'];`)
     .replace(/^import \* as (\w+) from '\.\/([\w-]+)\.js';$/gm, (_, as, m) => `const ${as} = AmbientLib['${m}'];`)

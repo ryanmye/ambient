@@ -57,7 +57,7 @@
     <h1 id="h" data-name>Ambient</h1>
     <div class="now">
       <p id="now-line">Something in the background while you do other things. Touch a cloth and it begins.</p>
-      <p class="small" id="now-note">More moods live in the plugin.</p>
+      <p class="small" id="now-note"><a href="#moods">There are more moods further down.</a></p>
     </div>
   </div>
   <noscript><p class="small">The moods play with JavaScript on. Everything below can be read without it.</p></noscript>
@@ -66,13 +66,17 @@
 <section class="what" aria-labelledby="what-h">
   <h2 id="what-h">You choose a mood and it goes on for as long as you leave it. One soft chord holds underneath, a few notes
     cross it now and then, and in some moods there is weather: rain, wind in the trees, a city a long way off.</h2>
-  <p>What you hear on this page is short: recordings of two minutes or so, going round. The real thing doesn't go round. It
+  <p>What you hear on this page is short: recordings of a minute or two, going round. The real thing doesn't go round. It
     makes itself up as it goes, and doesn't come back to the same place.</p>
 </section>
 
-<section class="moods" id="moods" aria-labelledby="others-n">
-  <h2 id="others-n">More in the plugin</h2>
-  <ul id="others"></ul>
+<section class="moods" id="moods" aria-labelledby="wall-n">
+  <div class="head">
+    <h2 id="wall-n">All the moods</h2>
+    <p>Some are weather, some are hardly more than a chord. The newest are places: an old hotel's elevator, a night train, the last metro home. Things happen
+      there, and never twice in the same way. Many can be heard here.</p>
+  </div>
+  <div id="wall"></div>
 </section>
 
 <section class="window" id="window" aria-labelledby="window-h">
@@ -94,7 +98,7 @@
     <div><dt>All around you</dt><dd>With Surround on, the tones, the rain and the thunder each come from a place of their own. For headphones or two
       speakers.</dd></div>
     <div><dt>Far drums, if you like</dt><dd>Wood, stone, small metals, soft and only now and then. One switch, and there are none.</dd></div>
-    <div><dt>It brings its own songs</dt><dd>Pick a mood and press Start: the song it needs is put in your library. There is nothing to set up.</dd></div>
+    <div><dt>It brings everything along</dt><dd>Its sounds come with it, and the song a mood needs is put in your library when you press Start. There is nothing to set up.</dd></div>
   </dl>
 </section>
 
@@ -155,7 +159,7 @@
 <section class="get" id="get" aria-labelledby="get-h">
   <h2 id="get-h">Put it on your Mac</h2>
   <div>
-    <p class="needs">Runs inside Worship Rig on a Mac (<span data-needs>2.5</span> or later).</p>
+    <p class="needs">Runs inside Worship Rig on a Mac (<span data-needs>2.8</span> or later).</p>
     <p>Worship Rig is a free app for playing pads and keys. <span data-name>Ambient</span> lives in a tab of it, plays by itself, and steps
       back when you play.</p>
     <!-- Which of these is shown, and the links, come from site.json (tools/sync.mjs): "catalogue" true: Rig's own list first; else
@@ -166,42 +170,31 @@
     </div>
     <div data-when="catalogue">
       <ol>
-        <li>Get <a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a> <span data-needs>2.5</span> or later, if you don't have it.</li>
-        <li>In Worship Rig, open Settings › Plugins. Under Available, find <span data-name>Ambient</span> and press Install. Read what it may do and press
-          Enable.</li>
+        <li>Get <a href="https://ryanmye.github.io/worship-rig/">Worship Rig</a>, if you don't have it.</li>
+        <li>In Worship Rig, open Settings › Plugins. Under Available, press Install beside <span data-name>Ambient</span>. Read what it may do and press Enable. Its sounds
+          come along by themselves, and you can play meanwhile.</li>
         <li>Open the <span data-name>Ambient</span> tab beside your setlist, pick a mood and press Start.</li>
       </ol>
-      <p>That is all. It plays at once, on Worship Rig's own instruments, and new versions come through the same list.</p>
-      <h3>The free sounds, if you want them</h3>
-      <p>With them every mood has instruments of its own: a bamboo flute, a harp, bells of stone, a computed choir.
-        <a href="sounds.html">Where they come from</a>.</p>
-      <p class="act"><a class="btn" id="get-sounds" href="https://github.com/ryanmye/ambient/releases/download/v1.2.0/Ambient-sounds-1.2.0.zip">Download the sounds</a></p>
-      <ol>
-        <li>Open the zip.</li>
-        <li>In Worship Rig, open Settings › Sounds &amp; Samples and press Open folder under My Samples. Drag the folder “Ambient sounds” into
-          it, then press Rescan.</li>
-        <li>In the <span data-name>Ambient</span> tab, press Make the songs. The moods you already have get the new sounds too.</li>
-      </ol>
+      <p>That is all. New versions come by themselves too. <a href="sounds.html">Where the sounds come from</a>.</p>
       <details>
-        <summary>Another way: by hand</summary>
-        <p><a id="get-zip" href="https://github.com/ryanmye/ambient/releases/download/v1.2.0/Ambient-1.2.0.zip">Download <span data-name>Ambient</span></a> as a zip and open it. In Settings › Plugins, go to “Add a plugin from a folder”, press Choose
-          folder… and pick the folder “Ambient”. Read what it may do and press Enable. The folder “Ambient sounds” beside it goes where
-          the steps above say.</p>
+        <summary>From a download, or with an older Worship Rig</summary>
+        <p><b>Worship Rig <span data-needs>2.8</span> or later:</b> download <a id="get-zip" href="https://github.com/ryanmye/ambient/releases/download/v1.3.0/Ambient-1.3.0.zip"><span data-name>Ambient</span> as a zip</a> and open it. In Settings › Plugins, go to “Add a plugin from a folder”,
+          press Choose folder… and pick the whole folder. The plugin and its sounds are both in it.</p>
+        <p><b>Worship Rig 2.5 to 2.7</b> can run <span data-name>Ambient</span> 1.2, without the newest moods. Download <a id="get-old" href="https://github.com/ryanmye/ambient/releases/download/v1.2.0/Ambient-1.2.0.zip">Ambient 1.2 as a zip</a> and open it. In Settings › Plugins, go to “Add a
+          plugin from a folder”, press Choose folder… and pick the folder “Ambient” inside. For its sounds, open Settings › Sounds &amp; Samples, press Open folder under My Samples, drag
+          the folder “Ambient sounds” into it and press Rescan.</p>
       </details>
     </div>
     <div data-when="folder" hidden>
       <p class="act"><a class="btn" id="get-it">Download for Mac</a>
         <a class="btn quiet" href="https://ryanmye.github.io/worship-rig/">Get Worship Rig</a></p>
       <ol>
-        <li>Install Worship Rig <span data-needs>2.5</span> or later, if you don't have it.</li>
+        <li>Install Worship Rig <span data-needs>2.8</span> or later, if you don't have it.</li>
         <li>Download <span data-name>Ambient</span> and open the zip.</li>
-        <li>In Worship Rig, open Settings › Plugins, go to “Add a plugin from a folder”, press Choose folder… and pick the folder “Ambient”. Read what it
-          may do and press Enable.</li>
-        <li>In Worship Rig, open Settings › Sounds &amp; Samples and press Open folder under My Samples. Drag the folder “Ambient sounds” into
-          it, then press Rescan.</li>
+        <li>In Worship Rig, open Settings › Plugins, go to “Add a plugin from a folder”, press Choose folder… and pick the whole folder. Read what it may do and press
+          Enable.</li>
         <li>Open the <span data-name>Ambient</span> tab beside your setlist, pick a mood and press Start.</li>
       </ol>
-      <p class="small">Without step 4 it plays too, on Worship Rig's own instruments.</p>
     </div>
     <p class="small">Free for any noncommercial use. Some pieces on this page were recorded with extra sounds that aren't in the download; they say so
       when they play.</p>
@@ -229,9 +222,17 @@
         Versilian library.</li>
       <li><b>Reentry</b>: strings from <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a> by Versilian Studios (CC0); wind by Nicolas Germain. The low rumble is made from
         filtered noise.</li>
+      <li><b>Elevator</b>: brushes from <a href="https://github.com/sfzinstruments/karoryfer.swirly-drums">Swirly Drums</a> and the double bass from <a href="https://github.com/sfzinstruments/karoryfer.sneakybass">Sneakybass</a>, both by Karoryfer Samples; guitar by bangcorrupt; vibraphone, flute and strings by Versilian Studios. A hotel lobby by craigsmith, the lift by edhutschek, its doors by KrystianPawlowski (all CC0).</li>
+      <li><b><span lang="zh-Hans">绿皮车</span>, the green train</b>: rails in Severodvinsk by Nikolaj Terent'ev (<a href="https://archive.org/details/aporee_16535_19172">“tambour train, Severodvinsk, Russia - tambour train”</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); a thermos flask by MaslovyTygr (<a href="https://freesound.org/s/736139/">“Thermos flask”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); a market by 1980793749 (<a href="https://freesound.org/s/792911/">“Rural market in Beijing's outskirts 2”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); stations and a passing train by Wu Tsan-Cheng, brakes by Piotrek Zyla, a horn by Jean-François Cavro, the dining car by triadtravelogues. Erhu by tarane468, dizi by Hypnotriod.</li>
+      <li><b><span lang="zh-Hans">地铁</span>, the metro</b>: line 10 in Shanghai, recorded by Wu Tsan-Cheng; the xiao, a deep bamboo flute, by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the pipa from <a href="https://zenodo.org/records/6760047">PipaSet</a> by Yuancheng Wang, Yuyang Jing and others (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); dizi by Hypnotriod.</li>
+      <li><b>Aurora</b>: the “chorus” that space itself sings around the Earth, received by the Van Allen Probes. NASA and The University of Iowa (<a href="https://space.physics.uiowa.edu/plasma-wave/rbsp/audio/">“Van Allen Probes A, EMFISIS Waves audio, 2 March 2014”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Violins and wine glasses by Versilian Studios.</li>
+      <li><b>Deep sea</b>: whales from the US National Oceanic and Atmospheric Administration; dolphins by aguasonic (<a href="https://freesound.org/s/52099/">“common_dolphins_isla_san_jose_16jan2002”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and geraldfiebig; the water by alas23/sala, felix.blume and thaighaudio.</li>
+      <li><b>Christmas Eve</b>: a horse and sleigh from YleArkisto, the archive of Finland’s public broadcaster (<a href="https://freesound.org/s/333793/">“A horse-drawn sleigh, sledge, driving on a snowy road at a trot”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with bells by beerbelly38; a night of snow by TSP-Talk and florianreichelt, steps in it by CJ3. Piano and strings by Versilian Studios.</li>
+      <li><b>Xianxia</b>: the guqin by RafaelCaro (<a href="https://freesound.org/s/176266/">“Guqin-open-strings”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the xiao by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); voices from <a href="https://zenodo.org/records/1193957">VocalSet</a> by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); drums by musicians of the National Gugak Center; dizi by Hypnotriod, erhu by tarane468. Wind by csargent9.</li>
+      <li><b><span lang="zh-Hans">江湖</span>, the wanderer’s road</b>: the guqin by RafaelCaro (<a href="https://freesound.org/s/176266/">“Guqin-open-strings”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the xiao by xserra (<a href="https://freesound.org/s/161912/">“xiao-1”</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); the pipa from <a href="https://zenodo.org/records/6760047">PipaSet</a> by Yuancheng Wang, Yuyang Jing and others (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); a jaw harp by t-man95, a singing bowl by hollandm, steps by ralph.whitehead. Rain by Felix Blume, bamboo in the wind by csargent9, an oar by bruno.auzet.</li>
     </ul>
     <p>All of them were cut, filtered and levelled, and the long ones joined end to beginning. The recordings of the National Gugak Center (국립국악원) are used under
-      <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01">KOGL Type 1</a>. The pads of Garden, Cavern, Space and Reentry are computed; nobody plays them.</p>
+      <a href="https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp?pTab=01">KOGL Type 1</a>. Most of the soft pads are computed, and so are the electric piano and the drums of the metro; nobody plays them.</p>
     <p class="more"><a href="sounds.html">Where every sound comes from</a>: all the instruments and recordings of the download, mood by mood.</p>
     <p>To open source, for ideas and a few lines of music theory: <a href="https://github.com/generativefm/generators">generators</a> by
       Alex Bainter and <a href="https://github.com/tonaljs/tonal">tonal</a> by its contributors (both MIT). Which chord likes to follow which was counted in

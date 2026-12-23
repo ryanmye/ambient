@@ -389,6 +389,9 @@ const OWN = Object.freeze({
     { id: 'keys', label: 'Chimes answer', share: 0.1, places: { keys: 'keysAltC' }, plays: { keys: { range: [57, 72] } } },
     { id: 'moving', label: 'Moving pad', share: 0, places: { pad: 'padAltD', line: 'lineAlt', keys: 'keysAltC', bells: 'bellsAltD' } }, // the second version: only when it is picked
   ] }),
+  sea: at({ pad: 2.3, shade: 1.3, drone: 1.2 }),
+  train: at({ pad: 1.4, shade: 0.8, drone: 1.2 }),
+  xianxia: at({ pad: 1.4, shade: 0.7, drone: 1.2, air: 0.3 }),
 });
 /** Moods that this build doesn't have. */
 const LEFT_OUT = Object.freeze([]);
@@ -411,6 +414,7 @@ AmbientLib['moods'] = (() => {
 
 const { withBed } = AmbientLib['feel'];
 const { LEFT_OUT, OWN } = AmbientLib['own'];
+const scenes = () => ({});
 
 // a motif codon from a move (chord tones up or down, or rest) and a length in pulses: genome.js MOVES and LENGTHS
 const MOVE = { 1: 0, '-1': 1, 2: 2, 0: 3, '-2': 4, 3: 5, rest: 6 };
@@ -877,8 +881,9 @@ const MOODS = {
     },
   },
   'focus-room': {
-    id: 'focus-room', label: 'Quiet room', seed: 4, home: { tonic: 10, mode: 'major' }, single: true,
-    chords: 'one', high: false, shade: true, style: 'clear', homeColour: '62', every: 26, pace: 1.3, weather: withBed('sea-slow'),
+    id: 'focus-room', label: 'Peaceful beach', was: ['Quiet room'], // its name until 1.2: songs of that name are still its own (places.js)
+    seed: 4, home: { tonic: 10, mode: 'major' }, single: true,
+    chords: 'one', high: false, shade: true, style: 'clear', homeColour: '62', every: 26, pace: 1.3, weather: Object.freeze({ ...withBed('beach-1'), apart: 600, every: 1800 }), // a gull once in half an hour
     loops: ['1:62 4:62 1:sus2 4:sus2 1:62 6:5 4:62 1:sus2', '1:sus2 1:62 4:62 1:5 4:sus2 1:62 5:sus4 4:62', '1:62 4:sus2 6:5 4:62 1:sus2 4:62 1:62 5:sus2'],
     motifs: { bells: ['long first'], keys: ['third below'] },
     beat: [1.6, 2.1], chordSec: [22, 27], fadeIn: 12,
@@ -957,10 +962,14 @@ const MOODS = {
     },
   },
 };
+{
+  const { loops, motifs, alleles } = MOODS.reentry;
+  Object.assign(MOODS, scenes({ loops, motifs, alleles }, (...l) => ({ ...withBed('fire'), level: 0.8, beds: Object.freeze(l.map(([id, level]) => Object.freeze({ id, level }))) })));
+}
 /**
  * Fuller: what is rare, oftener. Without it an average ten minutes can pass with hardly one of the rare events.
  * Only how often: strokes, loudness, reasons, and the distances of percussion.js (APART, RARE) stay, and so do the lines, the pad and the tide.
- * The steady moods (Focus, Quiet room, Lofi) and the others without rare things of their own aren't here.
+ * The steady moods (Focus, Peaceful beach, Lofi) and the others without rare things of their own aren't here.
  */
 const FULLER = Object.freeze({ rain: 2, garden: 2, night: 2, alley: 1.6, cavern: 2.2, veil: 2.8, still: 1.8, ethereal: 2.8 });
 for (const [id, x] of Object.entries(FULLER)) {
@@ -990,7 +999,7 @@ function arrange(which) {
 }
 
 /** Whether a mood has drums, bells or small metals for the Percussion control. */
-const hasDrums = (m) => !!(m && (m.hits || m.beatKit || m.arc?.cues || m.guests?.some((g) => g.perc)));
+const hasDrums = (m) => !!(m && (m.scene?.drums || m.hits || m.beatKit || m.arc?.cues || m.guests?.some((g) => g.perc)));
 const MOOD_IDS = Object.freeze(Object.keys(MOODS));
 
 /** Do something with a mood that isn't among them (one from a file). */
@@ -1331,6 +1340,7 @@ function motif(vals, first) {
 function organismKey(org) {
   const p = parseKey(org.key);
   const home = MOODS[org.mood] ? MOODS[org.mood].home : MOODS[MOOD_IDS[0]].home;
+  if (MOODS[org.mood]?.ownKey) return { ...home }; // its recordings have a pitch
   return { tonic: p ? p.tonic : home.tonic, mode: org.mode === 'major' || org.mode === 'minor' ? org.mode : home.mode };
 }
 /** Its name as Rig writes it ('Bb'). */
@@ -1658,6 +1668,12 @@ function fromText(text, mood, opts = {}) {
   return random(m.id, { ...opts, rng: undefined, seed, name: name || undefined });
 }
 
+/** The piece one step on by itself: a new one, of the same name unless the one before is kept or bears the mood's name; it knows where it started. */
+function evolvedFrom(was, org) {
+  const fresh = was.kept || was.name === MOODS[was.mood]?.label;
+  return { ...org, name: fresh ? nameFor(org.dna) : was.name, parents: [was.id], kept: false, root: was.root || was.dna };
+}
+
 /** One codon set by hand (value 0–63). */
 function setCodon(org, id, i, value, opts = {}) {
   const g = gene(id);
@@ -1678,10 +1694,10 @@ function sanitize(o) {
     key: PC_NAMES[k ? k.tonic : h.tonic], mode: o.mode === 'minor' || o.mode === 'major' ? o.mode : h.mode, dna: o.dna, ...(hasSet(o.mood, o.set) ? { set: o.set } : {}),
     locks: Array.isArray(o.locks) ? GENE_IDS.filter((g) => o.locks.includes(g)) : [],
     parents: Array.isArray(o.parents) ? o.parents.filter((p) => typeof p === 'string').slice(0, 2).map((p) => str(p, 24)) : [],
-    born: Number.isFinite(o.born) ? o.born : 0, kept: o.kept === true };
+    born: Number.isFinite(o.born) ? o.born : 0, kept: o.kept === true, ...(isDna(o.root) ? { root: o.root } : {}) }; // root: the strand it evolved from by itself (evolve.js)
 }
 
-return { LETTERS, GENES, GENE_IDS, CODONS, DNA_LENGTH, CODON_ROLES, codonLetters, codonValue, isDna, toDna, values, geneValues, withGenes, organismKey, organismKeyName, decode, planChords, planShape, describe, seedOf, newSeed, nameFor, setOf, asPiece, canSpell, spellMotif, styleStrand, random, home, mutate, breed, distance, litter, fromText, setCodon, sanitize };
+return { LETTERS, GENES, GENE_IDS, CODONS, DNA_LENGTH, CODON_ROLES, codonLetters, codonValue, isDna, toDna, values, geneValues, withGenes, organismKey, organismKeyName, decode, planChords, planShape, describe, seedOf, newSeed, nameFor, setOf, asPiece, canSpell, spellMotif, styleStrand, random, home, mutate, breed, distance, litter, fromText, evolvedFrom, setCodon, sanitize };
 })();
 
 // ──────────── lib/arc.js ────────────
@@ -1698,11 +1714,16 @@ AmbientLib['arc'] = (() => {
 //   lines: {name: [[chord, beat, step, beats], ...]}   steps of the scale from the tonic (0; 7 = an octave up); four beats to a chord, however long it is
 //   stages: [{name, chords: 'degree[b]:colour[@bass step] ...', secs: one a chord, full: [from, to] 0..1, ground: 'none' | 'root' | 'octaves', pad: [voices, low, high], strings: [voices, low, high],
 //             line?, octaves?: true (the theme with its octave), double?: true (the strings sing it too), lent?: true (the strings are the doubling's sound, not the under-pad's: only where the stages beside it have none, or the same), answer?: a line for the bells, soft?: velocity against the mood's, arrival?: true, top?: true (its fullest part, where nothing arrives),
+//             also?: {layer: [[chord, beat, note, beats, stroke?, fade in?], ...]} (any layer, notes as for the first key), wheels?: 0..1 (how near the wheels are: engine.js), shots?: [[chord, beat, id, gain], ...] (recordings),
+//             gaps?: [[chord, beat, secs, dB], ...] (there the held tones step back by so much, for a recording to be heard),
+//             score?: [{t, layer, note, vel, secs, fade?, raw?: a key of a kit, not a pitch, indoors?: only with the mood's own sounds of nature}] and shots?: [{t, id, gain}] (seconds from the stage's start),
+//             says?: what happens in it, in words (at most 56 characters): a text, or [[seconds from its start, text, true?: a draught goes through the window's curtain], ...],
+//             exact?: true (its chords last just as long as written),
 //             weather?: [[from, to], [from, to]] 0..1: how much of the mood's first and second sound of nature}]
 // }
 
 const { chordIn, rubs, scaleOf } = AmbientLib['harmony'];
-const { mod12 } = AmbientLib['theory'];
+const { mod12, PC_NAMES } = AmbientLib['theory'];
 
 const SPEC = /^([1-7])(b?):([a-z0-9]+)(?:@(-?\d{1,2}))?$/;
 function parseChord(w) {
@@ -1741,6 +1762,21 @@ function spread(chord, n, lo, hi, prev = null, others = []) {
  * @returns {{items: object[], secs: number, arrival: number, over: number}} items: chords (harmony.js chordIn) with at, end, stage, ground, pad, strings, full: [from, to];
  *   enter, until: when each of its tones ('ground 44') comes in and is let go
  */
+/** A chord written out tone by tone ({name, root, ground, pad, strings}: notes as in the arc's first key, `up` semitones from there): for harmony no key holds. */
+const PCS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, pcOf = (s) => mod12(PCS[s[0]] + (s[1] === '#' ? 1 : s[1] === 'b' ? -1 : 0));
+/** Its name in the key that sounds: the name gives the kind, the root the pitch. */
+const spelled = (pc, minor) => (minor ? { 1: 'C#', 8: 'G#' }[pc] : null) || PC_NAMES[pc];
+function called(w, up) {
+  const m = /^([A-G][#b]?)((?:6\/9|[^/])*)(?:\/([A-G][#b]?))?$/.exec(w.name);
+  if (!m) return w.name;
+  const by = w.root + up - pcOf(m[1]);
+  return `${spelled(mod12(w.root + up), /^m(?!aj)/.test(m[2]))}${m[2]}${m[3] ? `/${spelled(mod12(pcOf(m[3]) + by))}` : ''}`;
+}
+function written(w, key, up) {
+  const move = (l) => (l || []).map((x) => x + up), ground = move(w.ground).map((x) => (x < 28 ? x + 12 : x)), all = [...ground, ...move(w.pad), ...move(w.strings)], bass = all.length ? Math.min(...all) : 36 + mod12(w.root + up);
+  return { deg: 0, colour: w.name, over3: false, slot: null, key: { ...key }, root: mod12(w.root + up), pcs: [...new Set([mod12(w.root + up), ...all.map(mod12)])], bass: mod12(bass), name: called(w, up), roman: '', bassNote: bass, ground, pad: move(w.pad), strings: move(w.strings) };
+}
+
 function layArc(arc, key, rng, floor, before = null) {
   const scale = scaleOf(key), items = [];
   // the tonic nearest to the middle of the floor's register: bass steps count from it
@@ -1748,9 +1784,18 @@ function layArc(arc, key, rng, floor, before = null) {
   let t = 0, prev = before;
   const pace = rng.range(0.96, 1.05);
   for (const s of arc.stages) {
-    const words = s.chords.split(' '), total = s.secs.reduce((a, b) => a + b, 0);
+    const free = Array.isArray(s.chords), up = tonic - (arc.tonic ?? tonic), from = t, words = free ? s.chords : s.chords.split(' '), total = s.secs.reduce((a, b) => a + b, 0);
     let done = 0;
     words.forEach((w, k) => {
+      if (free) {
+        const secs = s.exact ? s.secs[k] : s.secs[k] * pace * rng.range(0.98, 1.02), x = (d) => s.full[0] + ((s.full[1] - s.full[0]) * d) / total, c = written(w, key, up);
+        const item = { ...c, stage: s, k, up, since: t - from, at: t, end: t + secs, full: w.full || [x(done), x(done + s.secs[k])] };
+        done += s.secs[k];
+        t += secs;
+        items.push(item);
+        prev = item;
+        return;
+      }
       const spec = parseChord(w), c = chordIn(key, { ...spec, slot: null }), secs = s.secs[k] * pace * rng.range(0.98, 1.02);
       const near = [-7, 0].flatMap((o) => (spec.over3 ? [spec.deg + 2 + o] : [spec.deg + o])).sort((a, b) => Math.abs(a + 1.5) - Math.abs(b + 1.5))[0]; // the bass near the tonic, rather under it
       const step = spec.bassStep ?? near, bass = stepNote(tonic, scale, step);
@@ -1822,12 +1867,12 @@ const top = (s) => ({ ...s, top: true });                                   // s
 
 // ── names ──
 /** The engine's layer ↔ the role a person reads. Their order is the order in which a file lists them if nothing else says. */
-const ROLES = Object.freeze({ bed: 'pad', sparkle: 'bells', answer: 'keys', ground: 'drone', air: 'air', voice: 'line', under: 'shade', gestures: 'gesture', 'dark voice': 'dark', depth: 'low', drums: 'strike', glint: 'steel', sweeps: 'sweep', cries: 'cry', doubling: 'double', chimes: 'chime' });
+const ROLES = Object.freeze({ bed: 'pad', sparkle: 'bells', answer: 'keys', ground: 'drone', air: 'air', voice: 'line', under: 'shade', gestures: 'gesture', 'dark voice': 'dark', depth: 'low', drums: 'strike', glint: 'steel', sweeps: 'sweep', cries: 'cry', doubling: 'double', chimes: 'chime', 'second voice': 'roll' });
 const ROLE_OF = Object.freeze(Object.fromEntries(Object.entries(ROLES).map(([r, l]) => [l, r])));
 /** What a file that says nothing about them gets: any sound of a fitting kind. ('empty' leaves one out.) */
 const USUAL = Object.freeze({ bed: 'pad', sparkle: 'bells', answer: 'piano', ground: 'drone', voice: 'piano' });
 const ROLE_JOB = Object.freeze({ bed: 'middle, endless: the piece itself', under: 'a second colour under the bed', ground: 'low, long: the floor', air: 'high, long: light above the bed', voice: 'middle, phrases: the lead', 'dark voice': 'the lead when the tide is low', gestures: 'recorded ends of a breath',
-  answer: 'another colour, phrases: replies', sparkle: 'high, short: rare points of light', depth: 'low, short: rare weight', drums: 'far drums', glint: 'a rare bright stroke', sweeps: 'rare runs', cries: 'very rare, far away', doubling: 'sings the theme along', chimes: 'rare tones of stone or iron' });
+  answer: 'another colour, phrases: replies', sparkle: 'high, short: rare points of light', depth: 'low, short: rare weight', drums: 'far drums', glint: 'a rare bright stroke', sweeps: 'rare runs', cries: 'very rare, far away', doubling: 'sings the theme along', chimes: 'rare tones of stone or iron', 'second voice': 'another who may lead' });
 /** Which roles may speak only now and then, each alone (guests.js). */
 const GUESTS = Object.freeze(['depth', 'drums', 'glint', 'sweeps', 'cries', 'chimes']);
 /** Rig's words for kinds of instruments (song topic). */
@@ -1881,6 +1926,8 @@ const HIT = { t: 'hit', fields: { name: text('', 24, 'hit'), keys: list('', { t:
 const PART = (label) => opt(list(label, { t: 'note', def: 'C2' }, 12));
 const gap = (label, def) => obj({ from: num(`${label} begins at`, 0, 1, def[0], '%'), breath: num(`${label} pauses`, 0.05, 5, def[1], 'times'), rests: yes(`${label} goes on in rests`, def[2]) });
 const CODONS = { t: 'codons', of: 64 };
+/** Moods that are places: what happens in them is written round by round. */
+const SCENES = Object.keys(MOODS).filter((id) => MOODS[id].scene);
 const genes = (label, id, n) => list(label, CODONS, n, MOODS.night.alleles[id], { exact: n });
 
 /** The whole file. */
@@ -1897,6 +1944,7 @@ const MOOD = obj({
   // a written form instead of the tide (arc.js): tunes, and the stages they are in
   arc: opt(obj({ base: int('the first step of a tune lies over the floor by', 0, 36, 12), tunes: list('tune', TUNE, 12, [], { each: true }), stages: list('stage', STAGE, 12, [], { each: true }) }, { title: 'The arc' })),
   form: obj({
+    scene: opt(one('scene', SCENES, SCENES[0])), // its rounds are made by the plugin (scenes/index.js): a file can't hold them, only which one it is
     manner: one('manner', MANNERS, 'motif'), fadeIn: num('comes in over', 0, 60, 10, 's'), looseness: num('looseness of the hands', 0, 0.2, 0.02, 's'),
     tide: obj({ pace: num('waves last', 0.2, 10, 1, 'times'), big: span('a big wave', 10, 1200, [125, 200], 's'), small: span('a small wave', 10, 1200, [74, 100], 's'), smallChance: num('a small one after a big one', 0, 1, 0.4, '%'), bigHeight: span('height of a big one', 0, 1, [0.86, 1], '%'), smallHeight: span('height of a small one', 0, 1, [0.5, 0.66], '%'),
       risen: span('it has risen after', 0.05, 0.9, [0.5, 0.56], '%'), crest: span('it stays full for', 0, 0.5, [0.07, 0.12], '%'), bend: span('bend of the rise', 0.2, 4, [0.85, 1.25]), rest: span('rests', 0, 300, [7, 16], 's') }),
@@ -1960,6 +2008,25 @@ const OWN = Object.freeze({
   // the hum below in front (with the rumble: moods.js weather), the choir wide, the crystal all round, each tone with a place of its own; the thin tone of the blackout is the pad's first: straight ahead
   reentry: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(-72, { width: 70 }), at(72, { width: 70 }), at(-118, { width: 60 }), at(118, { width: 60 }), at(180, { dist: 'far', width: 90 })]) }),
     bells: Object.freeze({ each: 'tone', at: Object.freeze([at(35, { el: 30, dist: 'far' }), at(-60, { el: 20, dist: 'far' }), at(110, { el: 15, dist: 'far' }), at(-135, { el: 30, dist: 'far' }), at(165, { el: 20, dist: 'far' }), at(-20, { el: 45, dist: 'far' }), at(75, { el: 45, dist: 'far' }), at(-95, { el: 45, dist: 'far' })]) }), keys: at(-30, { el: 5, dist: 'far' }) },
+  // the sky: above and around, the folds from side to side; its two guests stand in it, not in front of it
+  aurora: { pad: Object.freeze({ each: 'tone', at: Object.freeze([at(0, { el: 48, width: 90 }), at(-48, { el: 40 }), at(48, { el: 40 }), at(-105, { el: 45 }), at(105, { el: 45 }), at(-150, { el: 55 }), at(150, { el: 55 })]) }), shade: at(-78, { el: 34, dist: 'far', width: 50 }), air: at(0, { el: 60, dist: 'far', width: 70 }), sweep: at(78, { el: 34, dist: 'far', width: 50 }),
+    low: at(0, { el: -5, width: 60 }), double: at(-34, { el: 16, dist: 'far', width: 20 }), line: at(38, { el: 38, dist: 'far', width: 50 }) },
+  // out of the ceiling, all from one place; the bell is the elevator's own, over the doors
+  elevator: { ...Object.fromEntries(['keys', 'low', 'line', 'double', 'bells', 'shade', 'strike'].map((l) => [l, at(0, { el: 62, width: 16 })])), chime: at(16, { el: 24, width: 10 }) },
+  // the band in the room: in front, where they sit
+  'elevator band': { keys: at(-30, { width: 16 }), low: at(8, { width: 14 }), line: at(34, { width: 24 }), double: at(14, { el: 4, width: 12 }), bells: at(-52, { width: 24 }), shade: at(0, { dist: 'far', width: 100 }), strike: at(-4, { dist: 'far', width: 50 }) },
+  // far down: the light above, the drops high up; the low bell from underneath
+  sea: { shade: at(0, { el: 62, width: 90 }), bells: Object.freeze({ each: 'phrase', at: Object.freeze([at(-40, { el: 58, dist: 'far' }), at(55, { el: 52, dist: 'far' }), at(-125, { el: 45, dist: 'far' })]) }), steel: at(180, { el: -30, dist: 'far', width: 60 }) },
+  // the snow is all around; the house with the carols is far off to the left or the right, always the same hands in the same window
+  eve: { pad: at(0, { width: 120 }), double: at(180, { dist: 'far', width: 100 }), keys: at(-62, { el: 6, dist: 'horizon', width: 8 }), line: at(64, { el: 6, dist: 'horizon', width: 8 }), bells: at(-56, { el: 7, dist: 'horizon', width: 8 }), sweep: at(-60, { el: 6, dist: 'horizon', width: 8 }), shade: at(58, { el: 6, dist: 'horizon', width: 14 }), air: at(56, { el: 6, dist: 'horizon', width: 10 }) },
+  // the guqin is beside you, the xiao across the valley, the erhu on the next rock, the other flute behind the ridge
+  xianxia: { shade: at(0, { el: 30, dist: 'far', width: 120 }), air: at(180, { el: 40, dist: 'far', width: 90 }), line: at(-14, { el: 10, dist: 'far', width: 14 }), gesture: at(-14, { el: 10, dist: 'far', width: 14 }), dark: at(75, { el: 18, dist: 'horizon', width: 16 }), double: at(38, { width: 14 }), cry: at(38, { width: 14 }), low: at(-40, { width: 20 }), sweep: at(-40, { width: 20 }), bells: at(-40, { el: 6, width: 30 }), keys: at(105, { el: 8, dist: 'far', width: 24 }), strike: at(180, { dist: 'horizon', width: 60 }), chime: at(-110, { el: 15, dist: 'far' }) },
+  // on the road: near things near, the far flute always from over there
+  jianghu: { drone: at(0, { el: -10, width: 60 }), shade: at(180, { width: 60 }), air: at(0, { el: 50, dist: 'far', width: 70 }), line: at(-16, { el: 3, width: 14 }), gesture: at(-16, { el: 3, width: 14 }), dark: at(-16, { el: 3, width: 14 }), cry: at(112, { el: 8, dist: 'horizon', width: 14 }), keys: at(112, { el: 8, dist: 'horizon', width: 30 }), low: at(24, { width: 18 }), sweep: at(24, { width: 18 }), bells: at(70, { el: 6, dist: 'far', width: 14 }), steel: at(30, { width: 10 }), chime: at(-80, { dist: 'far', width: 14 }), roll: at(-80, { dist: 'far', width: 14 }), double: at(-140, { dist: 'far' }), strike: at(0, { el: -30, width: 24 }) },
+  // the bunk: the zither below, the flute in the aisle, the erhu some compartments on
+  train: { low: at(-48, { el: -8, width: 20 }), sweep: at(-48, { el: -8, width: 20 }), line: at(-14, { width: 14 }), gesture: at(-14, { width: 14 }), dark: at(-14, { width: 14 }), double: at(52, { dist: 'far', width: 12 }), cry: at(52, { dist: 'far', width: 12 }), shade: at(180, { dist: 'far', width: 80 }) },
+  // a song in good headphones: in front and wide, whoever leads in the middle
+  metro: { keys: at(-12, { width: 60 }), air: at(12, { width: 60 }), low: at(0), strike: at(0, { width: 40 }), shade: Object.freeze({ each: 'tone', at: Object.freeze([at(-95, { width: 40 }), at(95, { width: 40 })]) }), sweep: Object.freeze({ each: 'tone', at: Object.freeze([at(95, { width: 40 }), at(-95, { width: 40 })]) }), bells: at(-68, { el: 14, width: 16 }), steel: at(68, { el: 14, width: 16 }), line: at(0, { el: 4, width: 14 }), gesture: at(0, { el: 4, width: 14 }), pad: at(-10, { el: 2, width: 20 }), dark: at(12, { width: 14 }), double: at(34, { width: 16 }), cry: at(-36, { width: 16 }), chime: at(20, { el: 24, width: 40 }), roll: at(-6, { width: 30 }) },
   // Alley and Rain have a seating plan of their own (`at`)
   alley: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(180, { dist: 'far', width: 60 }), at(0, { el: 52, dist: 'far' })]) }),
     // both sides have their share (test/stage.test.mjs): the flute a little right with the sweeps, the two kotos left, drums and bamboo cries by turns
@@ -1972,7 +2039,8 @@ const OWN = Object.freeze({
   lofi: { pad: at(0, { width: 60 }), drone: at(0), air: at(180, { dist: 'far', width: 90 }), line: at(35), keys: at(-40), bells: at(60, { el: 10 }), strike: at(0, { width: 50 }) }, // a small room, in front
   horizon: { shade: ROUND, bells: at(-50, { el: 6, dist: 'far' }), line: at(0, { width: 40 }) }, // the strings open all around; the theme is ahead of you
 });
-const whereOf = (mood, layer) => OWN[mood]?.[layer] || STAGE[layer] || null;
+/** @param {string} [set] another set of sounds may sit elsewhere */
+const whereOf = (mood, layer, set) => OWN[`${mood} ${set}`]?.[layer] || OWN[mood]?.[layer] || STAGE[layer] || null;
 
 /** What the files have no word for: a note that belongs to no line, and the murmur (broken chords low on both sides, changing sides now and then). */
 const SINGLE = Object.freeze({ rain: { bells: Object.freeze({ each: 'phrase', at: Object.freeze([at(105, { el: 12 }), at(-100, { el: 14 }), at(38, { el: 16 }), at(-150, { el: 10 })]) }) } });
@@ -1992,6 +2060,28 @@ const SHOTS = Object.freeze([
   [/^(owl|loon)/, null, [at(74, { el: 15, dist: 'far' }), at(-118, { el: 15, dist: 'far' })]],
   [/^chime/, null, [at(-78, { el: 14, dist: 'far' }), at(110, { el: 14, dist: 'far' })]],
   [/^(shutter|door|steam)/, null, [at(128, { dist: 'far' }), at(-104, { dist: 'far' })]],
+  [/^gull/, null, [at(-70, { el: 28, dist: 'horizon', to: at(-35, { el: 32, dist: 'horizon' }), secs: 5 }), at(95, { el: 24, dist: 'horizon', to: at(60, { el: 28, dist: 'horizon' }), secs: 5 })]],
+  // Elevator: the doors are ahead of you and what is behind them beyond them; the ride is around
+  [/^lift-(open|close)/, null, [at(0, { width: 40 })]],
+  [/^lift-(lobby|corridor|party)/, null, [at(0, { dist: 'far', width: 90 })]],
+  [/^lift-ride/, null, [at(0, { width: 120 })]],
+  // Deep sea: the animals far off, on one side or the other; water goes from side to side
+  [/^sea-(whale-far|low-2|orcas|pod)/, null, [at(95, { dist: 'horizon', width: 40 }), at(-120, { dist: 'horizon', width: 40 })]],
+  [/^sea-(whale|low)/, null, [at(-38, { el: -8, dist: 'far', width: 40, to: at(-10, { el: -4, dist: 'far', width: 40 }), secs: 12 }), at(48, { el: -8, dist: 'far', width: 40, to: at(20, { el: -4, dist: 'far', width: 40 }), secs: 12 })]],
+  [/^sea-current/, null, [at(-110, { width: 40, to: at(110, { width: 40 }), secs: 16 }), at(110, { width: 40, to: at(-110, { width: 40 }), secs: 16 })]],
+  [/^sea-surf/, null, [at(0, { el: 75, width: 120 })]],
+  [/^sea-bubbles/, null, [at(-60, { el: -20, to: at(-50, { el: 50 }), secs: 6 }), at(70, { el: -20, to: at(60, { el: 50 }), secs: 6 })]],
+  // the sleigh goes by; the feet are one's own
+  [/^sleigh/, null, [at(-85, { dist: 'horizon', width: 14, to: at(-20, { dist: 'horizon', width: 14 }), secs: 38 }), at(80, { dist: 'horizon', width: 14, to: at(25, { dist: 'horizon', width: 14 }), secs: 40 })]],
+  [/^snow-steps/, null, [at(0, { el: -30, width: 30 })]],
+  // the mountain, and the road
+  [/^xian-rise/, null, [at(0, { el: 10, width: 120 })]], [/^xian-crane/, null, [at(-70, { el: 35, dist: 'horizon', to: at(40, { el: 40, dist: 'horizon' }), secs: 9 })]],
+  [/^jh-(bamboo|rain|river)/, null, [at(0, { width: 120 })]], [/^jh-crows/, null, [at(-110, { el: 30, dist: 'horizon' }), at(120, { el: 30, dist: 'horizon' })]],
+  // 绿皮车: the rails are under you, people and loudspeakers outside the window
+  [/^lv-(rails|joint|pull|brake|tunnel|bridge|stand)/, null, [at(0, { el: -25, width: 120 })]], [/^lv-meet/, null, [at(-85, { width: 40, to: at(85, { width: 40 }), secs: 14 }), at(85, { width: 40, to: at(-85, { width: 40 }), secs: 14 })]],
+  [/^lv-(horn|birds|owl|insects)/, null, [at(-65, { el: 6, dist: 'horizon', width: 60 }), at(75, { el: 6, dist: 'horizon', width: 60 })]], [/^lv-(pa|chime|market|crowd|gate|steam)/, null, [at(-75, { dist: 'far', width: 60 }), at(-55, { dist: 'far', width: 60 })]], [/^lv-/, null, [at(150, { width: 24 }), at(-150, { width: 24 })]],
+  // 地铁: the train is all around, the voice in the ceiling, the doors beside you, the streets wide open
+  [/^mr-(next|here|tones)/, null, [at(0, { el: 55, width: 30 })]], [/^mr-(open|close|chime)/, null, [at(85, { width: 24 }), at(-85, { width: 24 })]], [/^mr-(seen|ship)/, null, [at(-80, { dist: 'far', width: 60, to: at(30, { dist: 'far', width: 60 }), secs: 16 })]], [/^mr-/, null, [at(0, { width: 120 })]],
   [/^(whistler|saturn|voyager)/, null, [at(-60, { el: 45, dist: 'horizon' }), at(80, { el: 55, dist: 'horizon' }), at(-150, { el: 40, dist: 'horizon' }), at(150, { el: 50, dist: 'horizon' })]],
 ]);
 const shotWhere = (mood, id) => SHOTS.find(([re, m]) => re.test(id) && (!m || m === mood))?.[2] || null;
@@ -2017,7 +2107,7 @@ AmbientLib['moodfile'] = (() => {
 const { feelOf, TOUCHED, weatherOf } = AmbientLib['feel'];
 const { whereOf } = AmbientLib['where'];
 const { parseChord } = AmbientLib['arc'];
-const { withMood } = AmbientLib['moods'];
+const { MOODS, withMood } = AmbientLib['moods'];
 const G = AmbientLib['genome'];
 const { AmbientEngine } = AmbientLib['engine'];
 const { COLOUR_NAME, STYLES, TABLES } = AmbientLib['tables'];
@@ -2291,6 +2381,7 @@ function moodOf(f) {
     m.arc = { lines: Object.fromEntries(f.arc.tunes.map((x) => [x.name, x.notes.map((n) => [...n])])), base: f.arc.base,
       stages: f.arc.stages.map((x) => ({ name: x.name, chords: x.chords, secs: [...x.seconds], full: [...x.full], ground: x.ground, pad: [...x.bed], ...(x.strings ? { strings: [...x.strings] } : {}), ...(x.sings ? { line: x.sings } : {}), ...(x.answers ? { answer: x.answers } : {}), ...(x.octaves ? { octaves: true } : {}), ...(x.doubled ? { double: true } : {}), ...(x.arrival ? { arrival: true } : {}), ...(x.fullest ? { top: true } : {}), ...(x.lent ? { lent: true } : {}), ...(x.weather || x.weather2 ? { weather: [x.weather, x.weather2].map((w) => [...(w || [1, 1])]) } : {}), ...(x.strength ? { soft: x.strength } : {}) })) };
   }
+  if (f.form.scene) { const { arc, scene, places, ownKey } = MOODS[f.form.scene]; Object.assign(m, { arc, scene, places, ...(ownKey ? { ownKey } : {}) }); }
   if (h.barBeats) m.bar = h.barBeats;
   if (h.swing) m.swing = h.swing;
   if (f.quiet.figures === 'now and then') m.every = f.quiet.figureEvery;
@@ -2315,7 +2406,7 @@ function moodOf(f) {
     if (on('gestures') && plays('gestures').recordings?.length) Object.assign(m.solo, { often: plays('gestures').often ?? 0.2, gestures: plays('gestures').recordings.map(recording) });
     if (on('dark voice')) m.solo.dark = { under: plays('dark voice').under ?? 0.4, range: midi(plays('dark voice').range || ['Bb3', 'C5']) };
   }
-  for (const r of ['dark voice', 'gestures', 'under', 'doubling', ...GUESTS]) if (plays(r).velocity) m.vel[ROLES[r]] = plays(r).velocity;
+  for (const r of ['dark voice', 'gestures', 'under', 'doubling', 'second voice', ...GUESTS]) if (plays(r).velocity) m.vel[ROLES[r]] = plays(r).velocity;
   const guests = f.roles.filter((r) => GUESTS.includes(r.role) && !r.set && r.places.length).map(({ role: name, plays: p }) => ({ layer: ROLES[name], ...(name === 'drums' || p.withDrums ? { perc: true } : {}), ...(p.answersThunder ? { thunder: true } : {}), ...(p.aside ? { aside: true } : {}), ...(p.atTurns ? { at: 'turn', often: p.often ?? 0.6 } : {}),
     ...(p.every ? { every: p.every } : {}), ...(p.when ? { when: [...p.when] } : {}), ...(p.recordings?.length ? { keys: p.recordings.map(recording) } : { range: midi(p.range || ['C2', 'C4']), secs: p.seconds ?? 5 }), ...(p.anyTone ? { tones: 'any' } : {}), ...(p.busy !== undefined ? { busy: p.busy } : {}), ...(name === 'drums' && p.fadeIn ? { bloom: p.fadeIn } : {}), ...(p.room ? { room: [...p.room] } : {}) }));
   if (guests.length) m.guests = guests;
@@ -2409,7 +2500,7 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
       const { id, ...sound } = s, i = instruments(id);
       out.instrument = [{ id: i.id, name: i.name, pack: i.pack }, { kind: i.kind }];
       out.sound = less(sound, RIG);
-      const where = (m.where && m.where[l]) || whereOf(m.id, l);
+      const where = (m.where && m.where[l]) || whereOf(m.id, l, set);
       if (where) out.where = where;
     } else out.empty = empty[ROLE_OF[l]] || 'not in this mood';
     roles.push(out);
@@ -2421,8 +2512,8 @@ function fileOf(m, { about = '', busy, melody, sounds, instruments, fx, volume, 
   const file = {
     format: FORMAT, version: VERSION, rules: RULES, tables: TABLES, id: m.id, name: m.label, about, play: { busy, melody },
     harmony: { key: PC_NAMES[m.home.tonic], mode: m.home.mode, movement: m.chords, style: m.style, homeColour: m.homeColour, darkens: m.shadow, scales: m.scales, bassRange: names(m.bass), chordSeconds: m.chordSec, pulseSeconds: m.beat, barBeats: m.bar, swing: m.swing, loops: m.loops },
-    arc: m.arc && { base: m.arc.base, tunes: Object.entries(m.arc.lines).map(([name, notes]) => ({ name, notes })), stages: m.arc.stages.map((x) => ({ name: x.name, chords: x.chords, seconds: x.secs, full: x.full, ground: x.ground, bed: x.pad, strings: x.strings, sings: x.line, answers: x.answer, octaves: x.octaves, doubled: x.double, arrival: x.arrival, fullest: x.top, lent: x.lent, weather: x.weather?.[0], weather2: x.weather?.[1], strength: x.soft })) },
-    form: { manner: m.texture, fadeIn: m.fadeIn, looseness: m.humanMs / 1000, tide: { pace: m.pace ?? 1, ...f.tide }, swell: { level: f.swell, tone: f.opens } },
+    arc: m.scene ? undefined : m.arc && { base: m.arc.base, tunes: Object.entries(m.arc.lines).map(([name, notes]) => ({ name, notes })), stages: m.arc.stages.map((x) => ({ name: x.name, chords: x.chords, seconds: x.secs, full: x.full, ground: x.ground, bed: x.pad, strings: x.strings, sings: x.line, answers: x.answer, octaves: x.octaves, doubled: x.double, arrival: x.arrival, fullest: x.top, lent: x.lent, weather: x.weather?.[0], weather2: x.weather?.[1], strength: x.soft })) },
+    form: { scene: m.scene && m.arc.id, manner: m.texture, fadeIn: m.fadeIn, looseness: m.humanMs / 1000, tide: { pace: m.pace ?? 1, ...f.tide }, swell: { level: f.swell, tone: f.opens } },
     melody: { hands: m.hands, answeredBy: ROLE_OF[m.partner], gaps: m.lineRare ?? 1, from: m.talkFrom ?? 0, longest: m.short ?? 9, slower: m.lineSlow ?? 1, ...f.melody },
     quiet: { figures: m.steady ? 'a steady pulse' : m.every ? 'now and then' : 'with the chords', figureEvery: m.every, single: m.single, ...f.quiet }, percussion: { amount: m.perc || 'off', ...f.percussion, hits: m.hits?.map((h) => ({ name: h.name, keys: h.notes.map(noteName), seconds: h.secs, velocity: h.vel, when: h.when, chance: h.chance, apart: h.apart, hour: h.hour, rare: h.rare, bloom: h.bloom, second: h.second, run: h.run && { every: h.run.every, seconds: h.run.secs } })), beat: m.beatKit && Object.fromEntries(Object.entries(m.beatKit).map(([k, v]) => (k === 'vel' ? ['velocity', v] : [k, v.map(noteName)]))) },
     weather: { ...w, beds: w.beds.map((b) => ({ where: 'around', ...b })), answers: f.answers }, volume, fx, sets: sets.map(({ id, label, share }) => ({ id, label, share })), roles,

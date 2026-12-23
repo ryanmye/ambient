@@ -43,39 +43,56 @@
   }
   const { SAYS, drawPicture, Pictures } = AmbientLib.pictures, { lookOf } = AmbientLib.looks;
   const moods = data.moods.map((m) => ({ ...m, says: SAYS[m.id] || '' }));
-  const shown = moods.filter((m) => m.takes && m.takes.length);
-  for (const m of shown) m.look = clothOf(m.id);
+  const heard = moods.filter((m) => m.takes && m.takes.length), shown = heard.filter((m) => m.cloth);   // what plays, and which of it hangs at the top
+  for (const m of heard) m.look = clothOf(m.id);
+  /** A mood's name: a Chinese one with what it means beside it. */
+  function named(el, m) {
+    if (!m.en) { el.textContent = m.label; return; }
+    const zh = document.createElement('span'), en = document.createElement('span');
+    zh.lang = 'zh-Hans';
+    zh.textContent = m.label;
+    en.className = 'en';
+    en.textContent = m.en;
+    el.replaceChildren(zh, ' ', en);
+  }
+  const plainName = (m) => (m.en ? `${m.label}, ${m.en}` : m.label);
   const name = $('h1').textContent;
   const title = document.title;
 
   // ── the player and what it says ──
 
   const player = new Player({ overlap: data.overlap, changed: () => say() });
-  const intro = $('#now-line').textContent, more = $('#now-note').textContent;
+  const intro = $('#now-line').textContent, more = $('#now-note').innerHTML;
   let said = '';
   function say() {
     const m = player.mood;
     const on = player.playing || player.waiting;
     $('#go').classList.toggle('is-on', on);
     $('#go').setAttribute('aria-label', on ? 'Pause' : 'Play');
-    $('#mood-now').textContent = m ? m.label : 'Quiet';
+    if (m) named($('#mood-now'), m); else $('#mood-now').textContent = 'Quiet';
     const state = player.error || (player.waiting ? 'coming in' : player.playing ? (player.endsAt ? left() : 'playing') : m ? 'paused' : 'pick one');
     $('#mood-state').textContent = state;
     $('#now-line').textContent = m ? `${m.says}.` : intro;
-    $('#now-note').textContent = m ? NOTE[m.sounds] || '' : more;
+    if (m) $('#now-note').textContent = NOTE[m.sounds] || ''; else $('#now-note').innerHTML = more;
     const moved = say.open !== m, was = moved && say.open !== undefined ? hero.measure() : null;
     say.open = m;
     for (const x of shown) {
       x.hang.classList.toggle('on', x === m);
       x.hang.setAttribute('aria-pressed', x === m && on);
     }
+    for (const x of heard) if (x.listen) {
+      x.listen.setAttribute('aria-pressed', x === m && on);
+      $('span', x.listen).textContent = x === m && on ? 'Playing' : 'Listen';
+      x.li.classList.toggle('on', x === m && on);
+      others.live($('canvas', x.li), x === m && player.playing ? 1 : 0);
+    }
     if (moved) hero.slide(was);
     if (!player.endsAt && $('#timer').value !== '0') $('#timer').value = '0';
-    const news = player.error || (m && !player.waiting ? `${m.label}, ${player.playing ? 'playing' : 'paused'}` : '');
+    const news = player.error || (m && !player.waiting ? `${plainName(m)}, ${player.playing ? 'playing' : 'paused'}` : '');
     if (news !== said) { said = news; $('#live').textContent = news; }
-    document.title = player.playing ? `${m.label} · ${title}` : title;
+    document.title = player.playing ? `${plainName(m)} · ${title}` : title;
     if (navigator.mediaSession) {
-      navigator.mediaSession.metadata = m && window.MediaMetadata ? new MediaMetadata({ title: m.label, artist: name }) : null;
+      navigator.mediaSession.metadata = m && window.MediaMetadata ? new MediaMetadata({ title: plainName(m), artist: name }) : null;
       navigator.mediaSession.playbackState = player.playing ? 'playing' : 'paused';
     }
     colour();
@@ -150,7 +167,7 @@
         strand?.layout();
         breath.ink();
       };
-      const r = m && m.hang.getBoundingClientRect(), room = document.createElement('div');
+      const r = m && (m.hang || m.li).getBoundingClientRect(), room = document.createElement('div');
       room.innerHTML = '<i></i>';
       room.className = first || calm.matches ? 'room' : turns ? 'room new turns' : 'room new';
       for (const [k, v] of [['--g', look.ground], ['--t', look.top], ['--p', look.air], ['--q', look.lamp], ['--x', r && r.width ? `${Math.round(((r.left + r.width / 2) / innerWidth) * 100)}%` : '50%']]) room.style.setProperty(k, v);
@@ -272,6 +289,7 @@
     stir(m, at, strength) {
       if (!this.cloths || ease.still) return;
       const i = shown.indexOf(m);
+      if (i < 0) return;
       shown.forEach((x, k) => {
         const far = Math.abs(k - i);
         this.state.get(x).sheet.puff(far ? (k > i ? 0 : 1) : at.u, at.v, strength * (far ? 0.3 / far : 1), far ? 0.25 + 0.3 * far : 0.04);
@@ -363,21 +381,41 @@
     moving = others.frame(Math.min(0.05, (now - before) / 1000 || 0.016)) ? requestAnimationFrame(movePictures) : 0;
     before = now;
   }
-  const rest = moods.filter((m) => !shown.includes(m));
-  for (const m of rest) {
-    const li = document.createElement('li'), look = lookOf(m.id);
-    li.innerHTML = '<div><canvas aria-hidden="true"></canvas><h3></h3><p></p></div>';
-    $('h3', li).textContent = m.label;
-    $('p', li).textContent = m.says;
-    for (const [k, v] of [['--g', look.ground], ['--t', look.top], ['--i', look.ink], ['--s', look.soft]]) li.style.setProperty(k, v);
-    li.addEventListener('pointerenter', () => others.live($('canvas', li), 1));
-    li.addEventListener('pointerleave', () => others.live($('canvas', li), 0));
-    $('#others').append(li);
-    m.li = li;
+  // five rows, as in the plugin; their names are for those who can't see that they belong together
+  const { GROUPS, groupOf } = AmbientLib.looks;
+  for (const [group, title] of GROUPS) {
+    const here = moods.filter((m) => groupOf(m.id) === group);
+    if (!here.length) continue;
+    const row = document.createElement('div'), ul = document.createElement('ul');
+    row.className = 'wallrow';
+    ul.setAttribute('aria-label', title);
+    row.append(ul);
+    $('#wall').append(row);
+    for (const m of here) {
+      const li = document.createElement('li'), look = lookOf(m.id), box = document.createElement('div');
+      box.innerHTML = '<canvas aria-hidden="true"></canvas><h3></h3><p></p>';
+      li.append(box);
+      named($('h3', li), m);
+      $('p', li).textContent = m.says;
+      for (const [k, v] of [['--g', look.ground], ['--t', look.top], ['--i', look.ink], ['--s', look.soft]]) li.style.setProperty(k, v);
+      if (heard.includes(m)) {
+        m.listen = document.createElement('button');
+        m.listen.type = 'button';
+        m.listen.className = 'hear';
+        m.listen.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path class="p1" d="M2.5 1v10l8-5z"/><path class="p2" d="M3.5 1.5v9M8.5 1.5v9"/></svg><span>Listen</span>';
+        m.listen.setAttribute('aria-label', `Listen to ${plainName(m)}`);
+        m.listen.addEventListener('click', () => choose(m));
+        box.append(m.listen);
+      }
+      li.addEventListener('pointerenter', () => others.live($('canvas', li), 1));
+      li.addEventListener('pointerleave', () => { if (player.mood !== m || !player.playing) others.live($('canvas', li), 0); });
+      ul.append(li);
+      m.li = li;
+    }
   }
   function drawOthers() {
     others.still = ease.still;
-    for (const m of rest) { const c = $('canvas', m.li), w = c.clientWidth; if (w) others.put(c, { id: m.id, look: lookOf(m.id), w, h: w * 0.6, values: [] }); }
+    for (const m of moods) { const c = $('canvas', m.li), w = c.clientWidth; if (w) others.put(c, { id: m.id, look: lookOf(m.id), w, h: w * 0.6, values: [] }); }
   }
   // each one stirs for a moment when it comes into view
   const greet = new IntersectionObserver((es) => es.forEach((e) => {
@@ -385,10 +423,10 @@
     greet.unobserve(e.target);
     const c = $('canvas', e.target);
     setTimeout(() => others.live(c, 1), 200 + 400 * Math.random());
-    setTimeout(() => { if (!e.target.matches(':hover')) others.live(c, 0); }, 2600);
+    setTimeout(() => { if (!e.target.matches(':hover') && !e.target.classList.contains('on')) others.live(c, 0); }, 2600);
   }), { threshold: 0.6 });
-  for (const m of rest) greet.observe(m.li);
-  $('#others-n').textContent = `${['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][rest.length] || rest.length} more in the plugin`;
+  for (const m of moods) greet.observe(m.li);
+$('#wall-n').textContent = `${['Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty'][moods.length - 20] || moods.length} moods`;
 
   // ── the film of the window: only when it can be seen, and never by itself for someone who wants no motion ──
 

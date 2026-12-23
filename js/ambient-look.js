@@ -320,26 +320,34 @@ AmbientLib['looks'] = (() => {
 const { MOODS } = AmbientLib['moods'];
 
 /** top and ground: the stage from above to below (the panels stand on ground); air: the light in the folds; lamp: what glows; dye: wedge, crescent, round, toggle.
- *  move: weight (how fast it swings), wind (how much), pace (how fast the wind turns). */
+ *  move: weight (how fast it swings), wind (how much), pace (how fast the wind turns). group: its row on the wall of moods. */
 const WORLDS = {
-  rain: { top: '#2a3b3a', ground: '#1b2a2a', ink: '#e6f0ec', air: '#6fa3a8', lamp: '#bfe0dc', dye: ['#a9c9b8', '#62a9c4', '#cdbb86', '#6f9f6c'], move: { wind: 0.8, pace: 1.1 } },
-  morning: { top: '#fbdcae', ground: '#f8ecd8', ink: '#3b2414', air: '#f2a65e', lamp: '#ffc55c', dye: ['#cc5a30', '#7f93ad', '#df9a26', '#8d8d4c'], move: { wind: 1 } },
-  night: { top: '#122048', ground: '#0a1228', ink: '#e8edf8', air: '#3b62b8', lamp: '#c9d8f8', dye: ['#8c9fd6', '#5580dc', '#dde4f0', '#6a7ea8'], move: { wind: 0.6, pace: 0.8 } },
-  focus: { top: '#f6f3ea', ground: '#efebe0', ink: '#22272e', air: '#c4c8c4', lamp: '#fffdf4', dye: ['#c04a30', '#3c4d62', '#918973', '#64766f'], move: { wind: 0.55, weight: 1.15 } },
-  'focus-room': { top: '#38220f', ground: '#22150c', ink: '#f8e9d0', air: '#96591f', lamp: '#ffb652', dye: ['#c0653c', '#94806c', '#f2b04e', '#867c46'], move: { wind: 0.45, pace: 0.8 } },
-  still: { top: '#edf0ee', ground: '#dfe4e2', ink: '#24302f', air: '#a3c3c9', lamp: '#ffffff', dye: ['#94857a', '#5a8b9b', '#b3a486', '#7b9489'], move: { wind: 0.35, pace: 0.6 } },
-  lofi: { top: '#4b2f45', ground: '#33212f', ink: '#f8e8dc', air: '#a4536a', lamp: '#f59c52', dye: ['#ec7f3e', '#b088ab', '#e8b86c', '#92a08a'], move: { wind: 0.75 } },
-  garden: { top: '#eefadb', ground: '#d9f0bd', ink: '#1c3414', air: '#86cf4e', lamp: '#ffffe8', dye: ['#de5b84', '#2f917c', '#dcab12', '#3c9c36'], move: { wind: 1.35, pace: 1.25 } },
-  horizon: { top: '#33285c', ground: '#472843', ink: '#fdeedd', air: '#c25f86', lamp: '#ffb347', dye: ['#ef7f50', '#9284d6', '#f8b94a', '#bb7391'], move: { wind: 0.9 } },
-  'first-light': { top: '#1c3450', ground: '#0d1b2c', ink: '#eaf1f4', air: '#3a6b98', lamp: '#ffcb6b', dye: ['#dd8f5c', '#5590bb', '#f6ca66', '#6da09d'], move: { wind: 0.6, pace: 0.7 } },
-  ethereal: { top: '#fbf9fc', ground: '#edf0f8', ink: '#2d3248', air: '#c3d2f0', lamp: '#ffffff', dye: ['#d696a5', '#7a9cd2', '#ccb682', '#8fb4b0'], move: { wind: 1.25, weight: 0.7 } },
-  veil: { top: '#f4fafa', ground: '#e0f0f0', ink: '#1f383b', air: '#a6dcdc', lamp: '#ffffff', dye: ['#bd9086', '#4fa2ae', '#b6ae74', '#7bb097'], move: { wind: 1.6, weight: 0.75, pace: 1.2 } },
-  alley: { top: '#150b12', ground: '#08070c', ink: '#fbebed', air: '#d01f3a', lamp: '#ff2f48', dye: ['#ff3a52', '#2fd6dc', '#d46a84', '#81749a'], move: { wind: 0.5, weight: 1.6, pace: 1.6 } },
-  cavern: { top: '#222d36', ground: '#10171d', ink: '#e0e9ee', air: '#547386', lamp: '#c4e8ef', dye: ['#8496a2', '#5598b6', '#d8ebe9', '#61797f'], move: { wind: 0.4, pace: 0.6 } },
-  space: { top: '#0d0820', ground: '#05040b', ink: '#eeeaf9', air: '#5b3fc0', lamp: '#9a74ff', dye: ['#cf7fe0', '#7d6df2', '#ecc668', '#6474a8'], move: { wind: 0.8, weight: 0.32, pace: 0.45 } },
-  fairytale: { top: '#4a3486', ground: '#2d2154', ink: '#fdf0fd', air: '#a862dc', lamp: '#ffbfe6', dye: ['#ff8db3', '#8dbaff', '#ffd566', '#8be3b9'], move: { wind: 1, weight: 0.9 } },
-  reentry: { top: '#0a0913', ground: '#0d2148', ink: '#f6f7ff', air: '#f0705a', lamp: '#ffd9a0', dye: ['#ff7d63', '#4f9bea', '#ffe9c6', '#9c7bdc'], move: { wind: 0.7, weight: 0.6 } },
-  court: { top: '#480f16', ground: '#1c0709', ink: '#faead1', air: '#a3222a', lamp: '#e2ab45', dye: ['#d2363f', '#9a8698', '#e0b250', '#a28340'], move: { wind: 0.5, weight: 1.15, pace: 0.8 } },
+  rain: { group: 'sky', top: '#2a3b3a', ground: '#1b2a2a', ink: '#e6f0ec', air: '#6fa3a8', lamp: '#bfe0dc', dye: ['#a9c9b8', '#62a9c4', '#cdbb86', '#6f9f6c'], move: { wind: 0.8, pace: 1.1 } },
+  morning: { group: 'sky', top: '#fbdcae', ground: '#f8ecd8', ink: '#3b2414', air: '#f2a65e', lamp: '#ffc55c', dye: ['#cc5a30', '#7f93ad', '#df9a26', '#8d8d4c'], move: { wind: 1 } },
+  night: { group: 'quiet', top: '#122048', ground: '#0a1228', ink: '#e8edf8', air: '#3b62b8', lamp: '#c9d8f8', dye: ['#8c9fd6', '#5580dc', '#dde4f0', '#6a7ea8'], move: { wind: 0.6, pace: 0.8 } },
+  focus: { group: 'quiet', top: '#f6f3ea', ground: '#efebe0', ink: '#22272e', air: '#c4c8c4', lamp: '#fffdf4', dye: ['#c04a30', '#3c4d62', '#918973', '#64766f'], move: { wind: 0.55, weight: 1.15 } },
+  'focus-room': { group: 'sky', top: '#d6edf4', ground: '#f2e7d2', ink: '#17363c', air: '#86d0cd', lamp: '#fffdf0', dye: ['#d6806a', '#2f98a1', '#c39a48', '#74a996'], move: { wind: 0.9, weight: 0.8, pace: 0.55 } },
+  still: { group: 'quiet', top: '#edf0ee', ground: '#dfe4e2', ink: '#24302f', air: '#a3c3c9', lamp: '#ffffff', dye: ['#94857a', '#5a8b9b', '#b3a486', '#7b9489'], move: { wind: 0.35, pace: 0.6 } },
+  lofi: { group: 'place', top: '#4b2f45', ground: '#33212f', ink: '#f8e8dc', air: '#a4536a', lamp: '#f59c52', dye: ['#ec7f3e', '#b088ab', '#e8b86c', '#92a08a'], move: { wind: 0.75 } },
+  garden: { group: 'sky', top: '#eefadb', ground: '#d9f0bd', ink: '#1c3414', air: '#86cf4e', lamp: '#ffffe8', dye: ['#de5b84', '#2f917c', '#dcab12', '#3c9c36'], move: { wind: 1.35, pace: 1.25 } },
+  horizon: { group: 'sky', top: '#33285c', ground: '#472843', ink: '#fdeedd', air: '#c25f86', lamp: '#ffb347', dye: ['#ef7f50', '#9284d6', '#f8b94a', '#bb7391'], move: { wind: 0.9 } },
+  'first-light': { group: 'sky', top: '#1c3450', ground: '#0d1b2c', ink: '#eaf1f4', air: '#3a6b98', lamp: '#ffcb6b', dye: ['#dd8f5c', '#5590bb', '#f6ca66', '#6da09d'], move: { wind: 0.6, pace: 0.7 } },
+  ethereal: { group: 'quiet', top: '#fbf9fc', ground: '#edf0f8', ink: '#2d3248', air: '#c3d2f0', lamp: '#ffffff', dye: ['#d696a5', '#7a9cd2', '#ccb682', '#8fb4b0'], move: { wind: 1.25, weight: 0.7 } },
+  veil: { group: 'quiet', top: '#f4fafa', ground: '#e0f0f0', ink: '#1f383b', air: '#a6dcdc', lamp: '#ffffff', dye: ['#bd9086', '#4fa2ae', '#b6ae74', '#7bb097'], move: { wind: 1.6, weight: 0.75, pace: 1.2 } },
+  alley: { group: 'place', top: '#150b12', ground: '#08070c', ink: '#fbebed', air: '#d01f3a', lamp: '#ff2f48', dye: ['#ff3a52', '#2fd6dc', '#d46a84', '#81749a'], move: { wind: 0.5, weight: 1.6, pace: 1.6 } },
+  cavern: { group: 'place', top: '#222d36', ground: '#10171d', ink: '#e0e9ee', air: '#547386', lamp: '#c4e8ef', dye: ['#8496a2', '#5598b6', '#d8ebe9', '#61797f'], move: { wind: 0.4, pace: 0.6 } },
+  space: { group: 'far', top: '#0d0820', ground: '#05040b', ink: '#eeeaf9', air: '#5b3fc0', lamp: '#9a74ff', dye: ['#cf7fe0', '#7d6df2', '#ecc668', '#6474a8'], move: { wind: 0.8, weight: 0.32, pace: 0.45 } },
+  fairytale: { group: 'tale', top: '#4a3486', ground: '#2d2154', ink: '#fdf0fd', air: '#a862dc', lamp: '#ffbfe6', dye: ['#ff8db3', '#8dbaff', '#ffd566', '#8be3b9'], move: { wind: 1, weight: 0.9 } },
+  reentry: { group: 'far', top: '#0a0913', ground: '#0d2148', ink: '#f6f7ff', air: '#f0705a', lamp: '#ffd9a0', dye: ['#ff7d63', '#4f9bea', '#ffe9c6', '#9c7bdc'], move: { wind: 0.7, weight: 0.6 } },
+  court: { group: 'tale', top: '#480f16', ground: '#1c0709', ink: '#faead1', air: '#a3222a', lamp: '#e2ab45', dye: ['#d2363f', '#9a8698', '#e0b250', '#a28340'], move: { wind: 0.5, weight: 1.15, pace: 0.8 } },
+  aurora: { group: 'far', top: '#050914', ground: '#07151a', ink: '#e9f8f1', air: '#2bd08c', lamp: '#8a63f2', dye: ['#b57df2', '#3fc4b4', '#adf2b4', '#5c7fe0'], move: { wind: 1.2, weight: 0.5, pace: 0.6 } },
+  elevator: { group: 'place', top: '#4a2d1a', ground: '#291810', ink: '#fcefd8', air: '#9a6430', lamp: '#ffd07a', dye: ['#dd7238', '#93a05c', '#e6b750', '#bd8860'], move: { wind: 0.35, weight: 1.25, pace: 0.9 } },
+  sea: { group: 'far', top: '#0e3350', ground: '#020a14', ink: '#deeef6', air: '#1f6a94', lamp: '#a8e0f4', dye: ['#6b93b4', '#2ea2c8', '#d2eef4', '#437a8c'], move: { wind: 0.7, weight: 0.38, pace: 0.4 } },
+  eve: { group: 'tale', top: '#0f1a35', ground: '#26364f', ink: '#f6f7fb', air: '#7a9aca', lamp: '#ffce78', dye: ['#e0604e', '#94b6de', '#ffd37c', '#62a47c'], move: { wind: 0.4, pace: 0.6 } },
+  xianxia: { group: 'tale', top: '#f5f0e0', ground: '#d8dbd1', ink: '#1f2829', air: '#a9b8b2', lamp: '#ffe8a8', dye: ['#b4553a', '#4b6873', '#b8923a', '#6d8577'], move: { wind: 1.1, weight: 0.55, pace: 0.5 } },
+  train: { group: 'place', top: '#34406a', ground: '#12301f', ink: '#f7f2de', air: '#cf8650', lamp: '#ffd684', dye: ['#de7444', '#86a8c2', '#f2ca3e', '#549f69'], move: { wind: 0.6, weight: 1.3, pace: 1.5 } },
+  metro: { group: 'place', top: '#13242f', ground: '#081720', ink: '#e8f3f8', air: '#3a90b6', lamp: '#ffe1aa', dye: ['#ff668f', '#52b8e0', '#ffd68c', '#8199ac'], move: { wind: 0.7, weight: 1.35, pace: 1.6 } },
+  jianghu: { group: 'tale', top: '#e4e9de', ground: '#c3cebe', ink: '#18231c', air: '#8faa93', lamp: '#fdfbe8', dye: ['#b04f35', '#3f676c', '#9d7d32', '#46744a'], move: { wind: 0.95, weight: 0.9, pace: 1.3 } },
 };
 
 /** A mood with an arc: the light behind the cords goes along with its parts (the state says which one is on). The controls keep the mood's own colours. */
@@ -347,6 +355,15 @@ const LIGHTS = {
   reentry: {
     weightless: { ground: '#120d2c', air: '#3a2b78', lamp: '#6a58b8' }, 'the glow': { ground: '#30122f', air: '#b0405a', lamp: '#ff8a5c' }, 'it opens': { ground: '#4c1b3b', air: '#e8644f', lamp: '#ffb27a' }, 'white gold': { ground: '#692b42', air: '#ff8f62', lamp: '#ffe8c0' },
     blackout: { ground: '#06060b', air: '#15151f', lamp: '#262636' }, blue: { ground: '#12498f', air: '#74b6f2', lamp: '#ffffff' }, 'drifting back': { ground: '#0e2c5e', air: '#3f70b0', lamp: '#bcd6f6' },
+  },
+  // down where the light ends, and up again
+  sea: {
+    'light from above': { ground: '#0b2f48', air: '#46a6d0', lamp: '#dcf7ff' }, down: { ground: '#061c2e', air: '#256f98', lamp: '#8fc8e0' }, 'the deep': { ground: '#010509', air: '#0f3247', lamp: '#2f6a86' }, 'slowly up': { ground: '#082438', air: '#2f82ac', lamp: '#b4e6f6' },
+  },
+  // every floor has its own lamps
+  elevator: {
+    'the lobby': { ground: '#33200f', air: '#b07a36', lamp: '#ffd98c' }, 'a quiet floor': { ground: '#291810', air: '#8a5a30', lamp: '#f6c070' }, 'a long corridor': { ground: '#1f140f', air: '#6a4a34', lamp: '#d8a868' }, 'a party behind a door': { ground: '#3a1812', air: '#c0562f', lamp: '#ff9a52' },
+    strings: { ground: '#30151c', air: '#a04a58', lamp: '#ffc09a' }, 'the breakfast room': { ground: '#33290f', air: '#c0a04a', lamp: '#fff0b4' }, 'nobody about': { ground: '#18130f', air: '#4a4038', lamp: '#a88e6c' }, 'the roof': { ground: '#141a30', air: '#5a6aa8', lamp: '#ffe2a8' },
   },
 };
 
@@ -409,12 +426,15 @@ function known(id) {
   }
   return best;
 }
+/** The rows of the wall, from above to below. One's own moods, and any without a group, stand in the last. */
+const GROUPS = Object.freeze([['sky', 'Under the sky'], ['quiet', 'Quiet'], ['place', 'Somewhere'], ['far', 'Far out'], ['tale', 'Once upon a time'], ['own', 'Your own']]);
+const groupOf = (id) => { const g = Object.hasOwn(WORLDS, id) && WORLDS[id].group; return GROUPS.some(([x]) => x === g) ? g : 'own'; };
 const nearest = known;
 const partsOf = (id) => Object.keys(LIGHTS[id] || {});
 /** Moods whose text names say their notes keep a pulse, and so on, are in moods.js; this only colours. */
 const NAMES = Object.freeze(Object.keys(WORLDS));
 
-return { WORLDS, rgbOf, mix, contrast, lookOf, nearest, partsOf, NAMES };
+return { WORLDS, rgbOf, mix, contrast, lookOf, GROUPS, groupOf, nearest, partsOf, NAMES };
 })();
 
 // ──────────── window/js/pictures.js ────────────
@@ -438,7 +458,7 @@ const SAYS = Object.freeze({
   morning: 'The first sun, before anyone speaks',
   night: 'Low chimes under a thin moon',
   focus: 'One steady pulse, for working',
-  'focus-room': 'A pool of lamplight, for reading',
+  'focus-room': 'Slow waves, and nothing to do',
   still: 'A stone in calm water',
   lofi: 'An old tape and a slow beat',
   garden: 'Green after rain, a slow breeze',
@@ -452,13 +472,21 @@ const SAYS = Object.freeze({
   fairytale: 'A small castle under the moon',
   reentry: 'Fire, silence, then the blue',
   court: 'Old gold, drums down the hall',
+  aurora: 'Light that crosses a winter sky',
+  elevator: 'An old hotel, one floor at a time',
+  sea: 'Light far above, something vast below',
+  eve: 'Snow, and one lit window on the hill',
+  xianxia: 'Peaks over the clouds, a hundred years',
+  train: 'The middle bunk, rails in the dusk',
+  metro: 'Shanghai, the last train home',
+  jianghu: 'Mist and bamboo, somebody passing',
 });
 
 /** The brush: all the pictures are drawn with these few marks. */
 class Brush {
   constructor(ctx, look, small) { Object.assign(this, { ctx, look, small, A: 0, C: 1, G: 2, T: 3 }); }
-  dye(k) { return k === 'wool' ? this.look.wool : k === 'cord' ? this.look.cord : this.look.dye[k]; }
-  deep(k) { return k === 'wool' || k === 'cord' ? this.look.woolDeep : this.look.deep[k]; }
+  dye(k) { return String(k)[0] === '#' ? k : k === 'white' ? this.look.shine : k === 'wool' ? this.look.wool : k === 'cord' ? this.look.cord : this.look.dye[k]; }
+  deep(k) { return String(k)[0] === '#' ? this.look.woolDeep : k === 'white' ? (this.look.dark ? this.look.wool : '#d3dedb') : k === 'wool' || k === 'cord' ? this.look.woolDeep : this.look.deep[k]; }
 
   /** Two-ply cord along a path. */
   cord(path, w = 2.4, k = 'cord') {
@@ -503,6 +531,14 @@ class Brush {
       ctx.beginPath(); path(ctx); ctx.stroke();
     }
     ctx.restore();
+  }
+
+  /** What runs on past the board ends softly there. */
+  ends(wide = 12) {
+    const { ctx, small } = this, g = ctx.createLinearGradient(0, 0, 100, 0);
+    if (small) return;
+    g.addColorStop(0, '#0000'); g.addColorStop(wide / 100, '#000'); g.addColorStop(1 - wide / 100, '#000'); g.addColorStop(1, '#0000');
+    ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(-60, -10, 220, 80); ctx.restore();
   }
 
   /** A round knot: wound thread, light from the upper left. */
@@ -584,12 +620,15 @@ const PICTURES = {
     }
   },
   'focus-room'(b, t, live) {
-    const { ctx } = b, a = 0.8 + live * 0.12 * sin(t * 1.7) * sin(t * 0.63), g = ctx.createLinearGradient(0, 18, 0, 55);
-    g.addColorStop(0, `${b.look.lamp}cc`); g.addColorStop(1, `${b.look.lamp}08`);
-    ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(40, 20); ctx.lineTo(60, 20); ctx.lineTo(80, 55); ctx.lineTo(20, 55); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-    b.cord(line(50, -2, 50, 10), 1.8);
-    b.cloth((c) => { c.moveTo(45, 8); c.lineTo(55, 8); c.lineTo(63, 21); c.lineTo(37, 21); c.closePath(); }, b.G, { gap: 3 });
-    b.cord(line(14, 55, 86, 55), 2.4);
+    // a wide sky, the water, and the edge of a wave that comes up the sand and goes back
+    const { ctx } = b, w = live * sin(t * 0.55), y = (x, k) => 40 + k * 5.4 + w * (3.4 - k) + 3.2 * sin(x * 0.055 + 0.6 + k * 0.5) - x * 0.05, edge = (k, off = 0) => (c) => { for (let x = -4; x <= 104; x += 4) c.lineTo(x, y(x, k) + off); };
+    b.cloth((c) => { c.moveTo(-4, 25); edge(1)(c); c.lineTo(104, 25); c.closePath(); }, b.C, { gap: 3.4, alpha: 0.3, edge: false });
+    b.cloth((c) => { c.moveTo(-4, 25); edge(0)(c); c.lineTo(104, 25); c.closePath(); }, b.C, { gap: 3.4, alpha: 0.4, edge: false });
+    ctx.globalAlpha = 0.7 + 0.3 * w; b.cord(edge(0, -4.5), 1.5, 'white'); ctx.globalAlpha = 1;
+    b.cord(edge(1), 3.6, 'white');
+    b.cord(line(-4, 25, 104, 25), 1.3, b.C);
+    b.ends(14);
+    b.bead(66, 55, b.small ? 3.4 : 2.6, b.A);
   },
   still(b, t, live) {
     for (const i of [1, 0]) {
@@ -698,6 +737,103 @@ const PICTURES = {
     b.cloth((c) => { c.moveTo(26, 48); c.lineTo(20, 18); c.lineTo(36, 34); c.lineTo(50, 12); c.lineTo(64, 34); c.lineTo(80, 18); c.lineTo(74, 48); c.closePath(); }, b.G, { gap: 3.4 });
     b.cord(line(26, 46, 74, 46), 4.4, b.A);
     for (const [x, y] of [[20, 17], [50, 11], [80, 17]]) b.bead(x, y, 4.4, b.A);
+  },
+  aurora(b, t, live) {
+    // two curtains of light: threads that hang upwards, brighter where the folds meet
+    const { ctx, look, small } = b, step = small ? 4.6 : 3.4;
+    for (const [k, base, up, w, hue] of [[1, 34, 22, 0.8, look.dye[1]], [0, 45, 34, 1, look.dye[2]]]) {
+      for (let x = 6; x <= 94; x += step) {
+        const f = x * 0.085 + k * 2.2 + t * 0.5, y = base + 5 * sin(f) + 2 * sin(f * 2.3 + 1), fold = 0.5 + 0.5 * Math.cos(f * 1.7 + 0.6), high = up * (0.6 + 0.4 * sin(x * 0.13 + k + t * 0.33)), g = ctx.createLinearGradient(0, y, 0, y - high), edge = Math.min(1, (x - 2) / 14, (98 - x) / 14);
+        g.addColorStop(0, `${hue}00`); g.addColorStop(0.1, `${hue}ff`); g.addColorStop(0.55, `${look.air}cc`); g.addColorStop(1, `${look.dye[0]}00`);
+        ctx.globalAlpha = w * edge * (0.55 + 0.45 * fold) * (0.86 + 0.14 * live * sin(t * 0.8 + x * 0.05)); ctx.strokeStyle = g; ctx.lineWidth = step * 0.72; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 1.5, y - high); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    b.cord((c) => { c.moveTo(-3, 55); c.quadraticCurveTo(34, 48, 60, 54); c.quadraticCurveTo(82, 58, 103, 52); }, 2.2);
+  },
+  elevator(b, t, live) {
+    // two doors with light between them, and the hand of the floor dial over them
+    const { ctx } = b, open = 2.6 + live * 1.6 * (0.5 + 0.5 * sin(t * 0.9)), at = -0.62 + live * 0.9 * (0.5 + 0.5 * sin(t * 0.55 - 1.2));
+    b.glow(50, 41, 21, b.G, 0.75);
+    ctx.fillStyle = b.look.lamp; ctx.fillRect(50 - open, 26, open * 2, 31);
+    b.cloth((c) => c.rect(33 - open * 0.6, 26, 17 - open * 0.4, 31), b.T, { angle: Math.PI / 2, gap: 3.2 });
+    b.cloth((c) => c.rect(50 + open, 26, 17 - open * 0.4, 31), b.T, { angle: Math.PI / 2, gap: 3.2 });
+    b.cord((c) => c.arc(50, 20, 14, Math.PI, TAU), 2.6, b.G); b.cord(line(33, 21.4, 67, 21.4), 2.6, b.G);
+    for (const a of [-1.15, -0.4, 0.4, 1.15]) b.bead(50 + 9.4 * sin(a), 20 - 9.4 * Math.cos(a), b.small ? 0 : 1.2, 'wool');
+    b.cord(line(50, 19.5, 50 + 11 * sin(at), 19.5 - 11 * Math.cos(at)), 1.9, b.A); b.bead(50, 19.5, 2.6, b.A);
+    b.cord(line(20, 57, 80, 57), 2.6, b.G);
+  },
+  sea(b, t, live) {
+    // one thread of light from above, and somebody very large going by under it
+    const { ctx, look } = b, x = live * 3 * sin(t * 0.35), y = live * 1.6 * sin(t * 0.5 + 1), tail = live * 2.6 * sin(t * 0.8), g = ctx.createLinearGradient(0, 0, 0, 40);
+    g.addColorStop(0, `${look.lamp}88`); g.addColorStop(1, `${look.lamp}00`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(63, -2); ctx.lineTo(70, -2); ctx.lineTo(80, 40); ctx.lineTo(56, 40); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 0.95; b.cord((c) => { c.moveTo(66.5, -2); c.quadraticCurveTo(66 + live * 0.8 * sin(t), 12, 67, 25); }, 1.4, b.G); ctx.globalAlpha = 1;
+    ctx.save(); ctx.translate(x, y);
+    b.cloth((c) => { c.moveTo(-8, 47); c.bezierCurveTo(-6, 28, 22, 24, 44, 33); c.bezierCurveTo(58, 38, 66, 40, 76, 37 + tail * 0.5); c.bezierCurveTo(80, 32 + tail, 86, 28 + tail, 93, 29 + tail); c.bezierCurveTo(90, 33 + tail, 88, 36 + tail, 86, 38 + tail); c.bezierCurveTo(90, 40 + tail, 93, 43 + tail, 94, 47 + tail); c.bezierCurveTo(87, 46 + tail, 81, 45 + tail, 77, 42 + tail * 0.5); c.bezierCurveTo(62, 52, 40, 58, 18, 58); c.bezierCurveTo(4, 58, -8, 56, -8, 47); }, b.A, { gap: 3.4, angle: 0.08 });
+    b.cloth((c) => { c.moveTo(30, 49); c.bezierCurveTo(36, 52, 41, 58, 42, 64); c.bezierCurveTo(33, 62, 26, 57, 23, 51); c.closePath(); }, b.T, { gap: 3, angle: 0.8 });
+    ctx.restore(); b.ends(10);
+  },
+  eve(b, t, live) {
+    // a white hill, and far up on it one window
+    const { ctx } = b, warm = 0.9 + live * 0.1 * sin(t * 1.9) * sin(t * 0.7);
+    b.glow(66, 25.5, 15, b.G, 0.85 * warm);
+    const h = b.small ? 1.25 : 0.8;
+    ctx.save(); ctx.translate(66, 32); ctx.scale(h, h);
+    b.cloth((c) => { c.rect(-5.5, -9.5, 11, 12); }, b.A, { gap: 2.8 });
+    b.cloth((c) => { c.moveTo(0, -17.5); c.lineTo(8.5, -9); c.lineTo(-8.5, -9); c.closePath(); }, 'white', { gap: 2.8 });
+    ctx.fillStyle = b.look.dye[2]; ctx.fillRect(-2.4, -7, 4.8, 5); ctx.restore();
+    b.cloth((c) => { c.moveTo(-4, 55); c.bezierCurveTo(20, 52, 40, 33, 66, 32); c.bezierCurveTo(82, 31.5, 94, 37, 104, 43); c.lineTo(104, 64); c.lineTo(-4, 64); c.closePath(); }, 'wool', { angle: -0.2, gap: 3.8 });
+    b.ends();
+    const n = b.small ? 4 : 8;
+    for (let i = 0; i < n; i++) { const f = ((i * 0.618) % 1 + t * 0.07) % 1, x = ((i * 37) % 88) + 6 + 2.4 * sin(f * 7 + i); if (x > 54 && x < 78 && f > 0.1 && f < 0.5) continue; ctx.globalAlpha = Math.min(1, f * 8, (1 - f) * 8); b.bead(x, -2 + 64 * f, b.small ? 2 : 1.5, 'white'); } ctx.globalAlpha = 1;
+  },
+  xianxia(b, t, live) {
+    // three peaks, a pale sun, and the clouds they stand in
+    const d = (k) => live * 3 * sin(t * 0.32 + k * 1.7), peak = (x, w, h, k, a) => b.cloth((c) => { c.moveTo(x - w, 62); c.bezierCurveTo(x - w * 0.7, 62 - h * 0.45, x - w * 0.55, 62 - h * 0.92, x - w * 0.1, 62 - h); c.bezierCurveTo(x + w * 0.35, 62 - h * 1.02, x + w * 0.45, 62 - h * 0.6, x + w, 62); c.closePath(); }, k, { gap: 3.4, angle: 1.35, alpha: a });
+    b.cloth(ellipse(71, 17, 9, 9), b.G, { gap: 3.4, alpha: 0.8 });
+    peak(76, 15, 38, b.T, 0.55); peak(24, 14, 35, b.T, 0.7); peak(49, 17, 55, b.C, 1);
+    for (const [k, x0, x1, y] of [[0, 4, 62, 41], [1, 34, 98, 47.5], [2, -4, 74, 54.5]]) { const s = d(k); b.cloth((c) => { c.moveTo(x0 + s, y + 4); c.bezierCurveTo(x0 + 6 + s, y - 2, x0 + 15 + s, y - 2.5, x0 + 21 + s, y + 0.5); c.bezierCurveTo(x0 + 28 + s, y - 5, x1 - 24 + s, y - 4, x1 - 18 + s, y + 0.8); c.bezierCurveTo(x1 - 12 + s, y - 1.5, x1 - 4 + s, y - 0.5, x1 + s, y + 4); c.closePath(); }, 'white', { gap: 9, edge: false, alpha: 0.94 }); }
+    b.ends();
+  },
+  train(b, t, live) {
+    // one carriage going by: dark green, a yellow line, lit windows, and their light on the rails
+    const { ctx } = b, s = (t * 7) % 34, jolt = live * 0.5 * Math.max(0, sin(t * 7)) ** 8;
+    ctx.save(); ctx.translate(0, -jolt);
+    b.cloth((c) => c.rect(-4, 10, 108, 33), '#2b6644', { gap: 3.6 });
+    b.cord(line(-4, 12, 104, 12), 2.2);
+    for (let x = -34 + s; x < 104; x += 34) { b.cloth((c) => c.roundRect(x + 4, 16.5, 22, 13, 2.4), b.G, { gap: 3.2 }); b.cord(line(x + 15, 16.5, x + 15, 29.5), 1.6, '#2b6644'); }
+    b.cord(line(-4, 35.5, 104, 35.5), 3.6, b.G);
+    ctx.restore();
+    b.cord(line(-4, 49, 104, 49), 1.8); b.cord(line(-4, 56, 104, 56), 2.4);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 40, 100, 24); ctx.clip();
+    for (let x = -34 + s; x < 104; x += 34) for (const [y, o] of [[49, 0.95], [56, 0.7]]) { ctx.globalAlpha = o; b.cord(line(x + 6, y, x + 24, y), 2.2, b.G); } ctx.restore(); ctx.globalAlpha = 1; b.ends();
+  },
+  metro(b, t, live) {
+    // the mouth of a tunnel, and a lit train in it
+    const { ctx } = b, k = 1 + live * 0.06 * sin(t * 0.7), arch = (r, h) => (c) => { c.moveTo(50 - r, 58); c.lineTo(50 - r, h + r); c.arc(50, h + r, r, Math.PI, TAU); c.lineTo(50 + r, 58); };
+    b.cord(arch(33, 4), 2.2, b.T); ctx.globalAlpha = 0.85; b.cord(arch(27.5, 9), 2, b.C); ctx.globalAlpha = 1;
+    b.cord((c) => c.arc(50, 37, 30.2, Math.PI * 1.22, Math.PI * 1.44), 2, b.A);
+    b.glow(50, 41, 25, b.G, 0.55 + live * 0.12 * sin(t * 1.4));
+    ctx.save(); ctx.translate(50, 56); ctx.scale(k, k); ctx.translate(-50, -56);
+    b.cloth((c) => c.roundRect(34, 20, 32, 36, [11, 11, 3, 3]), b.C, { gap: 3.4 });
+    b.cloth((c) => c.roundRect(38.5, 25, 23, 14, [6, 6, 2, 2]), b.G, { gap: 3 });
+    for (const x of [40, 60]) b.bead(x, 47.5, 3, 'white');
+    ctx.restore(); b.cord(line(8, 58, 92, 58), 2.4);
+  },
+  jianghu(b, t, live) {
+    // bamboo, mist, and the hat of somebody who doesn't look up
+    const { ctx } = b, sway = (k) => live * 2.2 * sin(t * 0.9 + k), dip = live * 0.035 * sin(t * 0.7);
+    for (const [x, w, k] of b.small ? [[24, 5, 0]] : [[14, 3.6, 1], [25, 5, 0]]) { const s = sway(k);
+      b.cloth((c) => { c.moveTo(x - w / 2, 62); c.quadraticCurveTo(x - w / 2, 30, x - w / 2 + s, -3); c.lineTo(x + w / 2 + s, -3); c.quadraticCurveTo(x + w / 2, 30, x + w / 2, 62); c.closePath(); }, b.T, { gap: 60 });
+      for (const y of [9, 26, 43]) b.cord(line(x - w * 0.72 + s * (1 - y / 60), y, x + w * 0.72 + s * (1 - y / 60), y), 1.6, b.T);
+      if (k === 0) for (const [y, a, l] of [[10, 0.5, 17], [26, 0.95, 14]]) { ctx.save(); ctx.translate(x + s * (1 - y / 60), y); ctx.rotate(a + s * 0.03); b.cloth((c) => { c.moveTo(1, 0); c.quadraticCurveTo(l * 0.45, -3.6, l, 0); c.quadraticCurveTo(l * 0.45, 3.2, 1, 0); }, b.T, { gap: 60 }); ctx.restore(); } }
+    b.cloth((c) => { c.moveTo(48, 31); c.quadraticCurveTo(41, 46, 38, 64); c.lineTo(84, 64); c.quadraticCurveTo(80, 46, 73, 31); c.closePath(); }, b.C, { gap: 3.6, angle: 1.45 });
+    ctx.save(); ctx.translate(60.5, 29); ctx.rotate(-0.07 + dip);
+    b.cloth((c) => { c.moveTo(-28, 5); c.quadraticCurveTo(-9, -6, 0, -19); c.quadraticCurveTo(9, -6, 28, 5); c.quadraticCurveTo(0, 14, -28, 5); }, b.G, { gap: 3.2, angle: 0.02 });
+    if (!b.small) for (const [r, y] of [[9, -8], [18, 0.5]]) { ctx.globalAlpha = 0.75; b.cord((c) => { c.moveTo(-r, y); c.quadraticCurveTo(0, y + 5.4, r, y); }, 1.1, b.G); ctx.globalAlpha = 1; }
+    b.bead(0, -19.4, 2.4, b.A); ctx.restore();
+    for (const [x0, x1, y, o] of [[2, 52, 51, 0.85], [44, 97, 56.5, 0.8]]) { const s = live * 3 * sin(t * 0.4 + y); ctx.globalAlpha = o; b.cord((c) => { c.moveTo(x0 + s, y); c.bezierCurveTo(x0 + 16 + s, y - 3, x1 - 18 + s, y + 3, x1 + s, y); }, 2.8, 'white'); } ctx.globalAlpha = 1;
   },
 };
 
