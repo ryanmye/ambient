@@ -69,7 +69,7 @@ test('shows only the moods that can be heard, asks nobody else for anything, and
   assert.equal((await page.context().cookies()).length, 0);
   assert.equal(await page.$('audio'), null, 'no audio element on the page, so nothing with a download button');
   const cards = await page.$$eval('.wallrow li', (l) => l.map((e) => ({ name: e.querySelector('h3').textContent, words: [...e.querySelectorAll('h3, .hear')].map((x) => [...x.childNodes].filter((n) => !n.classList?.contains('sr')).map((n) => n.textContent).join('')), all: e.innerText, art: e.querySelector('canvas').getAttribute('aria-label'), hear: e.querySelector('.hear')?.getAttribute('aria-label') || '' })));
-  assert.equal(cards.length, 26);
+  assert.equal(cards.length, 27);
   assert.deepEqual(cards.map((c) => c.name), ALL.map((m) => (m.en ? `${m.label}, ${m.en}` : m.label)), 'the order of the plugin is the order of moods.json');
   assert.deepEqual(cards.map((c) => c.words), ALL.map((m) => (heard.includes(m) ? [m.label, 'Listen'] : [m.label])), 'a card shows a picture, a name and Listen, no more');
   assert.ok(cards.every((c) => c.art.length > 8), 'what the picture shows is said to who can\'t see it');

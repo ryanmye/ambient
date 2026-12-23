@@ -328,7 +328,7 @@ const WORLDS = {
   focus: { group: 'quiet', top: '#f6f3ea', ground: '#efebe0', ink: '#22272e', air: '#c4c8c4', lamp: '#fffdf4', dye: ['#c04a30', '#3c4d62', '#918973', '#64766f'], move: { wind: 0.55, weight: 1.15 } },
   'focus-room': { group: 'sky', top: '#d6edf4', ground: '#f2e7d2', ink: '#17363c', air: '#86d0cd', lamp: '#fffdf0', dye: ['#d6806a', '#2f98a1', '#c39a48', '#74a996'], move: { wind: 0.9, weight: 0.8, pace: 0.55 } },
   still: { group: 'quiet', top: '#edf0ee', ground: '#dfe4e2', ink: '#24302f', air: '#a3c3c9', lamp: '#ffffff', dye: ['#94857a', '#5a8b9b', '#b3a486', '#7b9489'], move: { wind: 0.35, pace: 0.6 } },
-  lofi: { group: 'place', top: '#4b2f45', ground: '#33212f', ink: '#f8e8dc', air: '#a4536a', lamp: '#f59c52', dye: ['#ec7f3e', '#b088ab', '#e8b86c', '#92a08a'], move: { wind: 0.75 } },
+  lofi: { group: 'quiet', top: '#4b2f45', ground: '#33212f', ink: '#f8e8dc', air: '#a4536a', lamp: '#f59c52', dye: ['#ec7f3e', '#b088ab', '#e8b86c', '#92a08a'], move: { wind: 0.75 } },
   garden: { group: 'sky', top: '#eefadb', ground: '#d9f0bd', ink: '#1c3414', air: '#86cf4e', lamp: '#ffffe8', dye: ['#de5b84', '#2f917c', '#dcab12', '#3c9c36'], move: { wind: 1.35, pace: 1.25 } },
   horizon: { group: 'sky', top: '#33285c', ground: '#472843', ink: '#fdeedd', air: '#c25f86', lamp: '#ffb347', dye: ['#ef7f50', '#9284d6', '#f8b94a', '#bb7391'], move: { wind: 0.9 } },
   'first-light': { group: 'sky', top: '#1c3450', ground: '#0d1b2c', ink: '#eaf1f4', air: '#3a6b98', lamp: '#ffcb6b', dye: ['#dd8f5c', '#5590bb', '#f6ca66', '#6da09d'], move: { wind: 0.6, pace: 0.7 } },
@@ -347,6 +347,7 @@ const WORLDS = {
   xianxia: { group: 'tale', top: '#f5f0e0', ground: '#d8dbd1', ink: '#1f2829', air: '#a9b8b2', lamp: '#ffe8a8', dye: ['#b4553a', '#4b6873', '#b8923a', '#6d8577'], move: { wind: 1.1, weight: 0.55, pace: 0.5 } },
   train: { group: 'place', top: '#34406a', ground: '#12301f', ink: '#f7f2de', air: '#cf8650', lamp: '#ffd684', dye: ['#de7444', '#86a8c2', '#f2ca3e', '#549f69'], move: { wind: 0.6, weight: 1.3, pace: 1.5 } },
   metro: { group: 'place', top: '#13242f', ground: '#081720', ink: '#e8f3f8', air: '#3a90b6', lamp: '#ffe1aa', dye: ['#ff668f', '#52b8e0', '#ffd68c', '#8199ac'], move: { wind: 0.7, weight: 1.35, pace: 1.6 } },
+  walk: { group: 'place', top: '#14202f', ground: '#070d13', ink: '#f4f3e4', air: '#4c8a50', lamp: '#ffca55', dye: ['#c4a074', '#4d88a6', '#ffcd58', '#6cab58'], move: { wind: 1, weight: 1.1, pace: 0.9 } },
   jianghu: { group: 'tale', top: '#e4e9de', ground: '#c3cebe', ink: '#18231c', air: '#8faa93', lamp: '#fdfbe8', dye: ['#b04f35', '#3f676c', '#9d7d32', '#46744a'], move: { wind: 0.95, weight: 0.9, pace: 1.3 } },
 };
 
@@ -479,6 +480,7 @@ const SAYS = Object.freeze({
   xianxia: 'Peaks over the clouds, a hundred years',
   train: 'The middle bunk, rails in the dusk',
   metro: 'Shanghai, the last train home',
+  walk: 'One street lamp, late, on foot',
   jianghu: 'Mist and bamboo, somebody passing',
 });
 
@@ -820,6 +822,16 @@ const PICTURES = {
     b.cloth((c) => c.roundRect(38.5, 25, 23, 14, [6, 6, 2, 2]), b.G, { gap: 3 });
     for (const x of [40, 60]) b.bead(x, 47.5, 3, 'white');
     ctx.restore(); b.cord(line(8, 58, 92, 58), 2.4);
+  },
+  walk(b, t, live) {
+    // one street lamp, and the light it leaves on the ground
+    const { ctx } = b, on = 1 - live * 0.12 * (0.5 + 0.5 * sin(t * 1.1)), lit = b.look.lit[b.G], g = ctx.createLinearGradient(0, 11, 0, 53);
+    g.addColorStop(0, `${lit}80`); g.addColorStop(1, `${lit}0a`);
+    ctx.globalAlpha = on; ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(56, 11); ctx.lineTo(65, 11); ctx.lineTo(82, 53); ctx.lineTo(39, 53); ctx.closePath(); ctx.fill();
+    b.cloth(ellipse(60.5, 53, 21.5, 4.6), b.G, { gap: 2.6 });
+    b.glow(60.5, 11, 11, b.G, 1); ctx.globalAlpha = 1;
+    b.cord((c) => { c.moveTo(33, 57); c.lineTo(33, 22); c.bezierCurveTo(33, 9, 42, 5.4, 55, 7.6); }, 3.2);
+    ctx.save(); ctx.translate(60.5, 9.4); ctx.rotate(0.1); b.cloth((c) => c.ellipse(0, 0, 8, 3.1, 0, 0, TAU), b.G, { gap: 60 }); ctx.restore();
   },
   jianghu(b, t, live) {
     // bamboo, mist, and the hat of somebody who doesn't look up

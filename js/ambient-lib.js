@@ -1849,7 +1849,7 @@ const { COLOUR_TONES, LINE_SCALES, MOTIFS, STYLES } = AmbientLib['tables'];
 const FORMAT = 'ambient-mood';
 const VERSION = 1;
 /** The rules by which the engine plays (engine.js, melody.js, legato.js, guests.js): a saved performance repeats note for note under the same number. */
-const RULES = 2; // 2: Horizon's theme passes to the strings every second round
+const RULES = 3; // 2: Horizon's theme passes to the strings every second round; 3: 地铁 is the place and a pad, with more stations
 
 // ── kinds of value ──
 // num: {t, min, max, unit, dp (decimals kept), def}; label: its name in the readable view; opt: may be left out
@@ -2025,8 +2025,9 @@ const OWN = Object.freeze({
   jianghu: { drone: at(0, { el: -10, width: 60 }), shade: at(180, { width: 60 }), air: at(0, { el: 50, dist: 'far', width: 70 }), line: at(-16, { el: 3, width: 14 }), gesture: at(-16, { el: 3, width: 14 }), dark: at(-16, { el: 3, width: 14 }), cry: at(112, { el: 8, dist: 'horizon', width: 14 }), keys: at(112, { el: 8, dist: 'horizon', width: 30 }), low: at(24, { width: 18 }), sweep: at(24, { width: 18 }), bells: at(70, { el: 6, dist: 'far', width: 14 }), steel: at(30, { width: 10 }), chime: at(-80, { dist: 'far', width: 14 }), roll: at(-80, { dist: 'far', width: 14 }), double: at(-140, { dist: 'far' }), strike: at(0, { el: -30, width: 24 }) },
   // the bunk: the zither below, the flute in the aisle, the erhu some compartments on
   train: { low: at(-48, { el: -8, width: 20 }), sweep: at(-48, { el: -8, width: 20 }), line: at(-14, { width: 14 }), gesture: at(-14, { width: 14 }), dark: at(-14, { width: 14 }), double: at(52, { dist: 'far', width: 12 }), cry: at(52, { dist: 'far', width: 12 }), shade: at(180, { dist: 'far', width: 80 }) },
-  // a song in good headphones: in front and wide, whoever leads in the middle
-  metro: { keys: at(-12, { width: 60 }), air: at(12, { width: 60 }), low: at(0), strike: at(0, { width: 40 }), shade: Object.freeze({ each: 'tone', at: Object.freeze([at(-95, { width: 40 }), at(95, { width: 40 })]) }), sweep: Object.freeze({ each: 'tone', at: Object.freeze([at(95, { width: 40 }), at(-95, { width: 40 })]) }), bells: at(-68, { el: 14, width: 16 }), steel: at(68, { el: 14, width: 16 }), line: at(0, { el: 4, width: 14 }), gesture: at(0, { el: 4, width: 14 }), pad: at(-10, { el: 2, width: 20 }), dark: at(12, { width: 14 }), double: at(34, { width: 16 }), cry: at(-36, { width: 16 }), chime: at(20, { el: 24, width: 40 }), roll: at(-6, { width: 30 }) },
+  // all around, and nobody to be seen
+  metro: { pad: at(0, { el: 16, width: 120 }), shade: at(180, { width: 120 }), low: at(0), dark: at(0), air: Object.freeze({ each: 'tone', at: Object.freeze([at(-70, { el: 24, width: 60 }), at(70, { el: 24, width: 60 })]) }), sweep: Object.freeze({ each: 'tone', at: Object.freeze([at(70, { el: 24, width: 60 }), at(-70, { el: 24, width: 60 })]) }) },
+  walk: { pad: at(0, { el: 30, width: 120 }), shade: at(180, { el: 20, width: 120 }), low: at(0), dark: at(0), air: Object.freeze({ each: 'tone', at: Object.freeze([at(-70, { el: 24, width: 60 }), at(70, { el: 24, width: 60 })]) }), sweep: Object.freeze({ each: 'tone', at: Object.freeze([at(70, { el: 24, width: 60 }), at(-70, { el: 24, width: 60 })]) }), keys: at(18, { el: 10, dist: 'far', width: 24 }) },
   // Alley and Rain have a seating plan of their own (`at`)
   alley: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(180, { dist: 'far', width: 60 }), at(0, { el: 52, dist: 'far' })]) }),
     // both sides have their share (test/stage.test.mjs): the flute a little right with the sweeps, the two kotos left, drums and bamboo cries by turns
@@ -2081,6 +2082,7 @@ const SHOTS = Object.freeze([
   [/^lv-(rails|joint|pull|brake|tunnel|bridge|stand)/, null, [at(0, { el: -25, width: 120 })]], [/^lv-meet/, null, [at(-85, { width: 40, to: at(85, { width: 40 }), secs: 14 }), at(85, { width: 40, to: at(-85, { width: 40 }), secs: 14 })]],
   [/^lv-(horn|birds|owl|insects)/, null, [at(-65, { el: 6, dist: 'horizon', width: 60 }), at(75, { el: 6, dist: 'horizon', width: 60 })]], [/^lv-(pa|chime|market|crowd|gate|steam)/, null, [at(-75, { dist: 'far', width: 60 }), at(-55, { dist: 'far', width: 60 })]], [/^lv-/, null, [at(150, { width: 24 }), at(-150, { width: 24 })]],
   // 地铁: the train is all around, the voice in the ceiling, the doors beside you, the streets wide open
+  [/^sw-/, null, [at(0, { width: 120 })]],
   [/^mr-(next|here|tones)/, null, [at(0, { el: 55, width: 30 })]], [/^mr-(open|close|chime)/, null, [at(85, { width: 24 }), at(-85, { width: 24 })]], [/^mr-(seen|ship)/, null, [at(-80, { dist: 'far', width: 60, to: at(30, { dist: 'far', width: 60 }), secs: 16 })]], [/^mr-/, null, [at(0, { width: 120 })]],
   [/^(whistler|saturn|voyager)/, null, [at(-60, { el: 45, dist: 'horizon' }), at(80, { el: 55, dist: 'horizon' }), at(-150, { el: 40, dist: 'horizon' }), at(150, { el: 50, dist: 'horizon' })]],
 ]);
@@ -2964,10 +2966,10 @@ const LETTERS = 'ACGT';
 const GENES = Object.freeze([
   { id: 'harmony', name: 'Chords', codons: 8, row: 0, about: 'one chord a cord, played in this order' },
   { id: 'time', name: 'Timing', codons: 3, row: 0, about: 'how long a chord lasts, the pace, how loosely it is played' },
-  { id: 'pad', name: 'Pad', codons: 4, row: 0, about: 'the long soft notes: how high, how full, how they swell' },
-  { id: 'bells', name: 'Bells', codons: 6, row: 1, about: 'the small bright tune, note by note, and how often it comes' },
-  { id: 'keys', name: 'Keys', codons: 5, row: 1, about: 'a softer second tune, and how often it comes' },
-  { id: 'drone', name: 'Bass', codons: 2, row: 1, about: 'the low note under everything' },
+  { id: 'pad', name: 'Pad', codons: 4, row: 0, about: 'the long notes: how high, how many, how they swell' },
+  { id: 'bells', name: 'Bells', codons: 6, row: 1, about: 'the first tune, note by note, and how often it comes' },
+  { id: 'keys', name: 'Keys', codons: 5, row: 1, about: 'the second tune, and how often it comes' },
+  { id: 'drone', name: 'Bass', codons: 2, row: 1, about: 'the low notes' },
   { id: 'space', name: 'Room', codons: 4, row: 1, about: 'silences, echoes, and how much things change' },
 ]);
 
