@@ -1,5 +1,5 @@
 {
-  "about": "All the moods of the plugin, in the order of its own list. One with takes can be heard; cloth: true hangs it on the line at the top as well. en: what a name means, for people who can't read it. sounds: extra = recorded with sounds that are not in the download, free = with the ones that are; the page says so while it plays. overlap: for how many seconds the end of a take and the next round cross; a mood with a beat has a short one of its own. examples: the mood files (moods/) one can start from. A mood's row, colours, picture and line are the plugin's own (js/ambient-look.js), its cloth is in js/looks.js. After a change: node tools/sync.mjs",
+  "about": "All the moods of the plugin, in the order of its own list. One with takes can be heard; cloth: true hangs it on the line at the top as well. en: what a name means, for people who can't read it. sounds: extra = recorded with sounds that are not in the download, free = with the ones that are; the page says so while it plays. overlap: for how many seconds the end of a take and the next round cross; one with a beat, or whose end is an arrival, has a short one of its own. examples: the mood files (moods/) one can start from. A mood's row, colours, picture and line are the plugin's own (js/ambient-look.js), its cloth is in js/looks.js. After a change: node tools/sync.mjs",
   "overlap": 12,
   "moods": [
     { "id": "rain", "label": "Rain", "cloth": true, "sounds": "extra", "takes": ["audio/rain.m4a"] },
@@ -18,7 +18,7 @@
     { "id": "cavern", "label": "Cavern", "cloth": true, "sounds": "free", "takes": ["audio/cavern.m4a"] },
     { "id": "elevator", "label": "Elevator", "sounds": "free", "takes": ["audio/elevator.m4a"], "overlap": 3 },
     { "id": "train", "label": "绿皮车", "en": "The green train", "sounds": "free", "takes": ["audio/train.m4a"] },
-    { "id": "metro", "label": "地铁", "en": "The metro", "sounds": "free", "takes": ["audio/metro.m4a"] },
+    { "id": "metro", "label": "地铁", "en": "The metro", "sounds": "free", "takes": ["audio/metro.m4a"], "overlap": 4 },
     { "id": "walk", "label": "夜路", "en": "Night road", "sounds": "free", "takes": ["audio/walk.m4a"] },
     { "id": "space", "label": "Space", "cloth": true, "sounds": "free", "takes": ["audio/space.m4a"] },
     { "id": "reentry", "label": "Reentry", "cloth": true, "sounds": "free", "takes": ["audio/reentry.m4a"] },
