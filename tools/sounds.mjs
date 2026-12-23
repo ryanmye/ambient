@@ -25,7 +25,7 @@ for (const s of doc.sounds) {
 const ids = Object.keys(doc.moods), moodList = [...order.map((m) => m.id).filter((id) => ids.includes(id)), ...ids.filter((id) => !order.some((m) => m.id === id))];
 const name = (m) => { const x = order.find((y) => y.id === m); return x?.en ? `<span lang="zh-Hans">${esc(x.label)}</span><span class="sr">, ${esc(x.en)}</span>` : esc(doc.moods[m]); };
 const licence = (s) => `${s.licenceLink ? a(s.licenceLink, esc(s.licence)) : esc(s.licence)}`;
-const moods = (x) => (x.moods.length ? x.moods.map((m) => `<a href="#mood-${m}">${name(m)}</a>`).join(', ') : x.kind === 'nature' || x.kind === 'space' ? 'for any mood you like' : 'songs of version 1.0');
+const moods = (x) => (x.moods.length ? x.moods.map((m) => `<a href="#mood-${m}">${name(m)}</a>`).join(', ') : x.kind === 'nature' || x.kind === 'space' ? 'for any mood you like' : `songs of version ${/version (\d+\.\d+)/.exec(x.note || '')?.[1] || '1.0'}`);
 const placed = new Set(), anchor = (x) => { if (placed.has(x.id)) return ''; placed.add(x.id); return ` id="${esc(x.id)}"`; };
 
 // ── instruments: under each place they were taken from ──

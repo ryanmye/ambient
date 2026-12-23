@@ -2081,9 +2081,9 @@ const SHOTS = Object.freeze([
   // 绿皮车: the rails are under you, people and loudspeakers outside the window
   [/^lv-(rails|joint|pull|brake|tunnel|bridge|stand)/, null, [at(0, { el: -25, width: 120 })]], [/^lv-meet/, null, [at(-85, { width: 40, to: at(85, { width: 40 }), secs: 14 }), at(85, { width: 40, to: at(-85, { width: 40 }), secs: 14 })]],
   [/^lv-(horn|birds|owl|insects)/, null, [at(-65, { el: 6, dist: 'horizon', width: 60 }), at(75, { el: 6, dist: 'horizon', width: 60 })]], [/^lv-(pa|chime|market|crowd|gate|steam)/, null, [at(-75, { dist: 'far', width: 60 }), at(-55, { dist: 'far', width: 60 })]], [/^lv-/, null, [at(150, { width: 24 }), at(-150, { width: 24 })]],
-  // 地铁: the train is all around, the voice in the ceiling, the doors beside you, the streets wide open
+  // 地铁: the train is all around, as it was recorded, with two microphones at the ears
   [/^sw-/, null, [at(0, { width: 120 })]],
-  [/^mr-(next|here|tones)/, null, [at(0, { el: 55, width: 30 })]], [/^mr-(open|close|chime)/, null, [at(85, { width: 24 }), at(-85, { width: 24 })]], [/^mr-(seen|ship)/, null, [at(-80, { dist: 'far', width: 60, to: at(30, { dist: 'far', width: 60 }), secs: 16 })]], [/^mr-/, null, [at(0, { width: 120 })]],
+  [/^mr-ship/, null, [at(-80, { dist: 'far', width: 60, to: at(30, { dist: 'far', width: 60 }), secs: 16 })]], [/^mr-/, null, [at(0, { width: 120 })]],
   [/^(whistler|saturn|voyager)/, null, [at(-60, { el: 45, dist: 'horizon' }), at(80, { el: 55, dist: 'horizon' }), at(-150, { el: 40, dist: 'horizon' }), at(150, { el: 50, dist: 'horizon' })]],
 ]);
 const shotWhere = (mood, id) => SHOTS.find(([re, m]) => re.test(id) && (!m || m === mood))?.[2] || null;
