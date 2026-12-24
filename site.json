@@ -2,8 +2,8 @@
   "name": "Ambient",
   "title": "Ambient, for Worship Rig",
   "address": "https://ryanmye.github.io/ambient/",
-  "needs": "2.8",
+  "needs": "2.9",
   "catalogue": true,
-  "download": "https://github.com/ryanmye/ambient/releases/download/v1.5.0/Ambient-1.5.0.zip",
+  "download": "https://github.com/ryanmye/ambient/releases/download/v1.6.0/Ambient-1.6.0.zip",
   "older": "https://github.com/ryanmye/ambient/releases/download/v1.2.0/Ambient-1.2.0.zip"
 }

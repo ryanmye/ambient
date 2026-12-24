@@ -1849,7 +1849,7 @@ const { COLOUR_TONES, LINE_SCALES, MOTIFS, STYLES } = AmbientLib['tables'];
 const FORMAT = 'ambient-mood';
 const VERSION = 1;
 /** The rules by which the engine plays (engine.js, melody.js, legato.js, guests.js): a saved performance repeats note for note under the same number. */
-const RULES = 3; // 2: Horizon's theme passes to the strings every second round; 3: 地铁 is the place and a pad, with more stations
+const RULES = 4; // 2: Horizon's theme passes to the strings every second round; 3: 地铁 is the place and a pad, with more stations; 4: three of its rides begin elsewhere, and the pad steps back further while somebody speaks
 
 // ── kinds of value ──
 // num: {t, min, max, unit, dp (decimals kept), def}; label: its name in the readable view; opt: may be left out
@@ -2026,7 +2026,7 @@ const OWN = Object.freeze({
   // the bunk: the zither below, the flute in the aisle, the erhu some compartments on
   train: { low: at(-48, { el: -8, width: 20 }), sweep: at(-48, { el: -8, width: 20 }), line: at(-14, { width: 14 }), gesture: at(-14, { width: 14 }), dark: at(-14, { width: 14 }), double: at(52, { dist: 'far', width: 12 }), cry: at(52, { dist: 'far', width: 12 }), shade: at(180, { dist: 'far', width: 80 }) },
   // all around, and nobody to be seen
-  metro: { pad: at(0, { el: 16, width: 120 }), shade: at(180, { width: 120 }), low: at(0), dark: at(0), air: Object.freeze({ each: 'tone', at: Object.freeze([at(-70, { el: 24, width: 60 }), at(70, { el: 24, width: 60 })]) }), sweep: Object.freeze({ each: 'tone', at: Object.freeze([at(70, { el: 24, width: 60 }), at(-70, { el: 24, width: 60 })]) }) },
+  metro: { next: at(0, { el: 55, width: 30 }), here: at(0, { el: 55, width: 30 }), pad: at(0, { el: 16, width: 120 }), shade: at(180, { width: 120 }), low: at(0), dark: at(0), air: Object.freeze({ each: 'tone', at: Object.freeze([at(-70, { el: 24, width: 60 }), at(70, { el: 24, width: 60 })]) }), sweep: Object.freeze({ each: 'tone', at: Object.freeze([at(70, { el: 24, width: 60 }), at(-70, { el: 24, width: 60 })]) }) },
   walk: { pad: at(0, { el: 30, width: 120 }), shade: at(180, { el: 20, width: 120 }), low: at(0), dark: at(0), air: Object.freeze({ each: 'tone', at: Object.freeze([at(-70, { el: 24, width: 60 }), at(70, { el: 24, width: 60 })]) }), sweep: Object.freeze({ each: 'tone', at: Object.freeze([at(70, { el: 24, width: 60 }), at(-70, { el: 24, width: 60 })]) }), keys: at(18, { el: 10, dist: 'far', width: 24 }) },
   // Alley and Rain have a seating plan of their own (`at`)
   alley: { shade: Object.freeze({ each: 'tone', at: Object.freeze([at(180, { dist: 'far', width: 60 }), at(0, { el: 52, dist: 'far' })]) }),
