@@ -69,7 +69,7 @@ test('shows only the moods that can be heard, asks nobody else for anything, and
   assert.equal((await page.context().cookies()).length, 0);
   assert.equal(await page.$('audio'), null, 'no audio element on the page, so nothing with a download button');
   const cards = await page.$$eval('.wallrow li', (l) => l.map((e) => ({ name: e.querySelector('h3').textContent, words: [...e.querySelectorAll('h3, .hear')].map((x) => [...x.childNodes].filter((n) => !n.classList?.contains('sr')).map((n) => n.textContent).join('')), all: e.innerText, art: e.querySelector('canvas').getAttribute('aria-label'), hear: e.querySelector('.hear')?.getAttribute('aria-label') || '' })));
-  assert.equal(cards.length, 27);
+  assert.equal(cards.length, 31);
   assert.deepEqual(cards.map((c) => c.name), ALL.map((m) => (m.en ? `${m.label}, ${m.en}` : m.label)), 'the order of the plugin is the order of moods.json');
   assert.deepEqual(cards.map((c) => c.words), ALL.map((m) => (heard.includes(m) ? [m.label, 'Listen'] : [m.label])), 'a card shows a picture, a name and Listen, no more');
   assert.ok(cards.every((c) => c.art.length > 8), 'what the picture shows is said to who can\'t see it');
@@ -79,6 +79,9 @@ test('shows only the moods that can be heard, asks nobody else for anything, and
   for (const m of ALL) if (m.en) assert.ok(!seen.includes(m.en), m.en);
   assert.deepEqual(cards.filter((c) => c.hear).map((c) => c.hear), heard.map((m) => `Listen to ${m.en ? `${m.label}, ${m.en}` : m.label}`));
   assert.equal(await page.$$eval('.wallrow', (l) => l.length), 5);
+  for (const gone of ['Elevator', 'Christmas Eve', 'Royal court', 'Fairy tale']) assert.ok(!cards.some((c) => c.name === gone), gone);
+  assert.deepEqual(['xianxia', 'immortals'].map((id) => ALL.find((m) => m.id === id).label), ['Wuxia', 'Xianxia']);
+  for (const m of heard) for (const f of m.takes) assert.ok(statSync(join(ROOT, f)).size > 3e5, f);
   assert.ok(!(await page.textContent('#wall')).match(/Under the sky|Somewhere|Once upon/), 'the rows stand without names');
   for (const m of ALL) assert.ok(!/[\u4e00-\u9fff]/.test(m.label) || (m.en && /^[ -~]+$/.test(m.en)), `${m.label} says in English what it means, for screen readers`);
   await page.context().close();
@@ -95,9 +98,9 @@ test('a mood on the wall can be heard, and the page goes to its world', async ()
   assert.equal(await page.getAttribute('#mood-now span', 'lang'), 'zh-Hans');
   assert.match(await page.title(), /^地铁 · /);
   await page.locator('.wallrow li', { hasText: 'Peaceful beach' }).scrollIntoViewIfNeeded();
-  await page.locator('.wallrow li', { hasText: 'Xianxia' }).locator('.hear').focus();
+  await page.locator('.wallrow li', { hasText: '江湖' }).locator('.hear').focus();
   await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light' && ambient.player.mood.id === 'xianxia');
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light' && ambient.player.mood.id === 'jianghu');
   assert.equal(await card.locator('.hear').textContent(), 'Listen');
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => !ambient.player.playing);
@@ -115,7 +118,7 @@ test('a visitor who only listens gets little to load', async () => {
   const got = page.asked.filter((u) => u.startsWith(site.url)).map((u) => u.slice(site.url.length) || 'index.html');
   assert.ok(!got.some((f) => /film[\w-]*\.mp4|ambient-lib|audio\//.test(f)), `too early: ${got}`);
   const kb = got.filter((f) => f !== 'film.webp').reduce((n, f) => n + statSync(join(ROOT, f)).size, 0) / 1024;
-  assert.ok(kb < 300, `${kb.toFixed(0)} KB`);
+  assert.ok(kb < 330, `${kb.toFixed(0)} KB`);
   for (const [f, most] of [['film.mp4', 13e6], ['film-hevc.mp4', 9e6], ['film-small.mp4', 3.5e6], ['film.webp', 15e4]]) assert.ok(statSync(join(ROOT, f)).size < most, f);
   await page.context().close();
 });

@@ -367,9 +367,7 @@ const OWN = Object.freeze({
   lofi: at({ pad: 0.05, air: 0.7, drone: 0.1 }, { layered: ['line', 'bells'] }),
   focus: at({ pad: 1.4, air: 1.25, drone: 1.2 }),
   'focus-room': at({ pad: 1.4, air: 1.25, drone: 1.2 }, { layered: ['bells'] }),
-  fairytale: at({ pad: 1.4, air: 1.5, drone: 1.2 }),
   reentry: at({ pad: 1.7, air: 0.6, drone: 1.2, shade: 1.8, double: 0.7 }),
-  court: at({ pad: 1.8, air: 1.3, drone: 0.4 }, { layered: ['low'] }),
   garden: at({ pad: 0.9, air: 1.3, drone: 1.2 }),
   horizon: at({ pad: 1.6, air: 1.3, drone: 0.4, shade: 0.7 }),
   'first-light': at({ pad: 1.9, air: 1.3, drone: 0.4 }),
@@ -391,6 +389,14 @@ const OWN = Object.freeze({
   ] }),
   sea: at({ pad: 2.3, shade: 1.3, drone: 1.2 }),
   train: at({ pad: 1.4, shade: 0.8, drone: 1.2 }),
+  immortals: at({ pad: 1.6, shade: 0.4, drone: 1.2 }),
+  yunhai: at({ pad: 1.9, shade: 0.4, drone: 0.5 }),
+  zhulin: at({ pad: 1.8 }),
+  qianshi: at({ pad: 1.9 }),
+  zongmen: at({ pad: 1.6, drone: 1.2 }),
+  dujie: at({ pad: 1.2, drone: 1.2, shade: 1.4 }),
+  mijing: at({ drone: 2.3 }),
+  dock: at({ drone: 1.4, shade: 0.2 }),
   xianxia: at({ pad: 1.4, shade: 0.7, drone: 1.2, air: 0.3 }),
 });
 /** Moods that this build doesn't have. */
@@ -898,45 +904,6 @@ const MOODS = {
       drone: [[14, 22, 34, 38], [26, 33, 35]], space: [near(40, 54), near(18, 34), [53, 60, 61], near(12, 24)],
     },
   },
-  fairytale: {
-    id: 'fairytale', label: 'Fairy tale', seed: 1, home: { tonic: 7, mode: 'major' },
-    chords: 'moving', high: false, shade: true, style: 'song', every: 17, pace: 0.9,
-    loops: ['1:add9 3:m7 4:maj9 1:add9 6:m9 3:m7 4:add9 5:sus4', '1:maj9 4:maj9 1b:add9 4:69 6:m7 4:add9 1:add9 5:7sus4', '1:add9 2:m9 1b:maj9 4:maj9 1:add9 5:sus4 6:m9 4:add9'],
-    motifs: { bells: ['open call', 'arch', 'two-note answer'], keys: ['rocking three', 'third below'] },
-    beat: [0.85, 1.1], chordSec: [15, 20], fadeIn: 8,
-    bass: [43, 54], pad: [57, 74], air: [76, 88], bells: [79, 95], keys: [62, 79], drone: [38, 49],
-    lead: { pad: 1.7, air: 1, drone: 0.5 },
-    line: [60, 81], hands: 'mallet', partner: 'keys', talkFrom: 0.22, short: 6, lineRare: 1.3, lineSlow: 1.15,
-    layered: ['line'],
-    vel: { pad: 54, air: 36, bells: 36, keys: 48, drone: 48, line: 56 },
-    texture: 'motif', humanMs: 20, soft: 0.04, opens: [1700, 7000],
-    alleles: {
-      time: [near(24, 40), near(26, 42), [26, 34, 43]], pad: pads.high,
-      bells: [[FIRST_NOTE(1), FIRST_NOTE(2)], [n(2, 1), n(1, 1), n(-1, 1)], [n(1, 2), n(-1, 2)], [n('rest', 2), n(-1, 3)], [24, 25, 33], [18, 26, 29]],
-      keys: [[22, 26, 34, 42], [FIRST_NOTE(1.5), FIRST_NOTE(2)], [n(1, 1.5), n(2, 2)], [n(-1, 3), n(1, 3)], [17, 25, 26]],
-      drone: [[14, 22, 34], [26, 34]], space: [near(20, 32), near(30, 46), [27, 36, 43], near(26, 38)],
-    },
-  },
-  court: {
-    id: 'court', label: 'Royal court', seed: 1, home: { tonic: 7, mode: 'minor' },
-    chords: 'moving', high: false, shade: true, style: 'song', every: 24, pace: 1.1,
-    loops: ['1:m9 6:maj7 4:m7 1:min 3:maj7 7:sus2 4:m9 5:sus4', '1:min 7:add9 6:maj9 4:m9 1:m7 3:add9 6:maj7 5:7sus4', '1:m9 4:m7 6:maj7 7:add9 1:m7 1b:m7 6:maj9 5:sus4'],
-    motifs: { bells: ['two-note answer', 'long first'], keys: ['third below', 'one tone held, one moves'] },
-    beat: [1.05, 1.4], chordSec: [18, 23], fadeIn: 10,
-    bass: [36, 47], pad: [52, 69], air: [72, 84], bells: [74, 90], keys: [55, 74], drone: [33, 45],
-    lead: { pad: 0.6, air: 1, drone: 0.4 },
-    line: [48, 67], hands: 'mallet', partner: 'keys', talkFrom: 0.16, short: 7, lineRare: 1.1, lineSlow: 1.4,
-    layered: ['keys'],
-    vel: { low: 46, pad: 50, air: 34, bells: 32, keys: 40, drone: 58, line: 52 },
-    guests: [{ layer: 'low', role: 'depth', perc: true, every: 95, when: ['rest', 'rise', 'crest'], range: [42, 54], secs: 5, busy: 5, room: [2.5, 3.5] }],
-    perc: 'little', texture: 'dark', humanMs: 22, soft: 0.05, opens: [1200, 4600],
-    alleles: {
-      time: [near(26, 42), near(26, 42), [26, 34, 43]], pad: pads.low,
-      bells: [[FIRST_NOTE(3), FIRST_NOTE(2)], [n(-1, 3), n(1, 2)], [n('rest', 2)], [n('rest', 3)], [24, 25, 33], [2, 8, 10]],
-      keys: [[22, 26, 34], [FIRST_NOTE(1.5), FIRST_NOTE(2)], [n(-1, 2), n(1, 1.5)], [n(-1, 3), n('rest', 2)], [17, 25]],
-      drone: [[14, 22, 34, 40], [26, 33, 35]], space: [near(30, 44), near(18, 34), [27, 36, 45], near(20, 32)],
-    },
-  },
   reentry: {
     id: 'reentry', label: 'Reentry', seed: 1, home: { tonic: 2, mode: 'major' },
     chords: 'moving', high: false, style: 'song', arc: REENTRY, toneFade: 3, opens: [620, 13000], swell: [0.78, 1.12], soft: 0.12, pace: 1.2,
@@ -998,9 +965,18 @@ function arrange(which) {
   return true;
 }
 
+/** A place without a tune has nothing for Melody to do. */
+const hasTune = (m) => !m?.scene || m.scene.tunes.length > 0;
 /** Whether a mood has drums, bells or small metals for the Percussion control. */
 const hasDrums = (m) => !!(m && (m.scene?.drums || m.hits || m.beatKit || m.arc?.cues || m.guests?.some((g) => g.perc)));
 const MOOD_IDS = Object.freeze(Object.keys(MOODS));
+
+/** Moods that Ambient had until 1.7: what each was called, its song's key, and the mood that plays where it is still asked for. */
+const GONE = Object.freeze({
+  elevator: Object.freeze({ label: 'Elevator', key: 'F', to: 'lofi' }), eve: Object.freeze({ label: 'Christmas Eve', key: 'F', to: 'still' }), court: Object.freeze({ label: 'Royal court', key: 'Gm', to: 'horizon' }), fairytale: Object.freeze({ label: 'Fairy tale', key: 'G', to: 'ethereal' }),
+});
+/** The mood for an id, also for one that is gone; null for any other word. */
+const moodNow = (id) => (typeof id !== 'string' ? null : Object.hasOwn(MOODS, id) ? id : Object.hasOwn(GONE, id) ? GONE[id].to : null);
 
 /** Do something with a mood that isn't among them (one from a file). */
 function withMood(mood, fn) {
@@ -1009,7 +985,7 @@ function withMood(mood, fn) {
   try { return fn(id); } finally { delete MOODS[id]; }
 }
 
-return { MOODS, FULLER, arrangement, hasSet, moodIn, arrange, hasDrums, MOOD_IDS, withMood };
+return { MOODS, FULLER, arrangement, hasSet, moodIn, arrange, hasTune, hasDrums, MOOD_IDS, GONE, moodNow, withMood };
 })();
 
 // ──────────── lib/harmony.js ────────────
@@ -1269,7 +1245,7 @@ AmbientLib['genome'] = (() => {
 const { Rng } = AmbientLib['rng'];
 const { parseKey, PC_NAMES } = AmbientLib['theory'];
 const { chordIn, decodeLoop } = AmbientLib['harmony'];
-const { hasSet, MOODS, MOOD_IDS } = AmbientLib['moods'];
+const { GONE, hasSet, moodNow, MOODS, MOOD_IDS } = AmbientLib['moods'];
 const { TABLES, ANSWERS, FIRST, LENGTHS, MOTIFS, MOVES, STARTS, STYLES } = AmbientLib['tables'];
 
 const LETTERS = 'ACGT';
@@ -1686,11 +1662,12 @@ function setCodon(org, id, i, value, opts = {}) {
 
 /** An organism from storage or a message, made safe; null if it isn't one. */
 function sanitize(o) {
-  if (!o || typeof o !== 'object' || !isDna(o.dna) || !MOODS[o.mood]) return null;
+  if (!o || typeof o !== 'object' || !isDna(o.dna) || !moodNow(o.mood)) return null;
+  if (!MOODS[o.mood]) { const { label, to } = GONE[o.mood]; o = { ...o, mood: to, name: o.name === label ? MOODS[to].label : o.name, set: undefined }; } // a piece of a mood that is gone goes on in the one closest to it
   const str = (x, n) => (typeof x === 'string' ? x.replace(/[\p{C}<>]/gu, '').slice(0, n) : '');
   const k = parseKey(o.key);
   const h = MOODS[o.mood].home;
-  return { v: 1, tables: Number.isInteger(o.tables) && o.tables >= 1 && o.tables <= TABLES ? o.tables : 1, id: /^[a-z0-9]{1,24}$/i.test(o.id) ? o.id : `o${hash(o.dna).toString(36)}`, name: str(o.name, 24) || nameFor(o.dna), mood: o.mood,
+  return { v: 1, tables: Number.isInteger(o.tables) && o.tables >= 1 && o.tables <= TABLES ? o.tables : 1, id: /^[a-z0-9]{1,24}$/i.test(o.id) ? o.id : `o${hash(o.dna).toString(36)}`, name: (MOODS[o.mood].was?.includes(o.name) ? MOODS[o.mood].label : str(o.name, 24)) || nameFor(o.dna), mood: o.mood,
     key: PC_NAMES[k ? k.tonic : h.tonic], mode: o.mode === 'minor' || o.mode === 'major' ? o.mode : h.mode, dna: o.dna, ...(hasSet(o.mood, o.set) ? { set: o.set } : {}),
     locks: Array.isArray(o.locks) ? GENE_IDS.filter((g) => o.locks.includes(g)) : [],
     parents: Array.isArray(o.parents) ? o.parents.filter((p) => typeof p === 'string').slice(0, 2).map((p) => str(p, 24)) : [],
@@ -1849,7 +1826,7 @@ const { COLOUR_TONES, LINE_SCALES, MOTIFS, STYLES } = AmbientLib['tables'];
 const FORMAT = 'ambient-mood';
 const VERSION = 1;
 /** The rules by which the engine plays (engine.js, melody.js, legato.js, guests.js): a saved performance repeats note for note under the same number. */
-const RULES = 5; // 2: Horizon's theme passes to the strings every second round; 3: 地铁 is the place and a pad, with more stations; 4: three of its rides begin elsewhere, and the pad steps back further while somebody speaks; 5: its legs are longer, about three minutes from doors to doors, with another chord far into the tunnel
+const RULES = 6; // 2: Horizon's theme passes to the strings every second round; 3: 地铁 is the place and a pad, with more stations; 4: three of its rides begin elsewhere, and the pad steps back further while somebody speaks; 5: its legs are longer, about three minutes from doors to doors, with another chord far into the tunnel; 6: a tone of the pad that leaves and comes back a chord later is silent in between
 
 // ── kinds of value ──
 // num: {t, min, max, unit, dp (decimals kept), def}; label: its name in the readable view; opt: may be left out
@@ -2011,15 +1988,23 @@ const OWN = Object.freeze({
   // the sky: above and around, the folds from side to side; its two guests stand in it, not in front of it
   aurora: { pad: Object.freeze({ each: 'tone', at: Object.freeze([at(0, { el: 48, width: 90 }), at(-48, { el: 40 }), at(48, { el: 40 }), at(-105, { el: 45 }), at(105, { el: 45 }), at(-150, { el: 55 }), at(150, { el: 55 })]) }), shade: at(-78, { el: 34, dist: 'far', width: 50 }), air: at(0, { el: 60, dist: 'far', width: 70 }), sweep: at(78, { el: 34, dist: 'far', width: 50 }),
     low: at(0, { el: -5, width: 60 }), double: at(-34, { el: 16, dist: 'far', width: 20 }), line: at(8, { el: 38, dist: 'far', width: 50 }) },
-  // out of the ceiling, all from one place; the bell is the elevator's own, over the doors
-  elevator: { ...Object.fromEntries(['keys', 'low', 'line', 'double', 'bells', 'shade', 'strike'].map((l) => [l, at(0, { el: 62, width: 16 })])), chime: at(16, { el: 24, width: 10 }) },
-  // the band in the room: in front, where they sit
-  'elevator band': { keys: at(-30, { width: 16 }), low: at(8, { width: 14 }), line: at(34, { width: 24 }), double: at(14, { el: 4, width: 12 }), bells: at(-52, { width: 24 }), shade: at(0, { dist: 'far', width: 100 }), strike: at(-4, { dist: 'far', width: 50 }) },
   // far down: the light above, the drops high up; the low bell from underneath
   sea: { shade: at(0, { el: 62, width: 90 }), bells: Object.freeze({ each: 'phrase', at: Object.freeze([at(-40, { el: 58, dist: 'far' }), at(55, { el: 52, dist: 'far' }), at(-125, { el: 45, dist: 'far' })]) }), steel: at(180, { el: -30, dist: 'far', width: 60 }) },
-  // the snow is all around; the house with the carols is far off to the left or the right, always the same hands in the same window
-  eve: { pad: at(0, { width: 120 }), double: at(180, { dist: 'far', width: 100 }), keys: at(-62, { el: 6, dist: 'horizon', width: 8 }), line: at(64, { el: 6, dist: 'horizon', width: 8 }), bells: at(-56, { el: 7, dist: 'horizon', width: 8 }), sweep: at(-60, { el: 6, dist: 'horizon', width: 8 }), shade: at(58, { el: 6, dist: 'horizon', width: 14 }), air: at(56, { el: 6, dist: 'horizon', width: 10 }) },
   // the guqin is beside you, the xiao across the valley, the erhu on the next rock, the other flute behind the ridge
+  yunhai: { shade: at(180, { el: 35, dist: 'far', width: 110 }), line: at(-16, { el: 6, width: 14 }), low: at(30, { width: 18 }), bells: at(30, { el: 8, width: 24 }), gesture: at(0, { el: 10, width: 100 }), double: at(-10, { el: 20, dist: 'far', width: 60 }), dark: at(14, { el: 26, dist: 'far', width: 16 }), cry: at(48, { width: 14 }), keys: at(-70, { dist: 'far', width: 20 }), air: at(20, { el: 40, dist: 'far', width: 90 }) },
+  zhulin: { low: at(-24, { width: 22 }), keys: at(-24, { width: 22 }), bells: at(-24, { el: 6, width: 24 }), line: at(14, { el: 4, dist: 'far', width: 30 }), pad: at(180, { el: 30, dist: 'far', width: 100 }) },
+  qianshi: { keys: at(-14, { width: 30 }), line: at(18, { width: 14 }), gesture: at(18, { width: 14 }), double: at(0, { el: 6, width: 70 }) },
+  // over the clouds: women and reeds above, the harp and the zither to both sides, the swords wide around, the drum far below
+  immortals: { shade: at(180, { el: 35, dist: 'far', width: 110 }), air: at(0, { el: 50, dist: 'far', width: 100 }), line: at(-18, { el: 30, dist: 'far', width: 14 }), dark: at(120, { el: 6, dist: 'far', width: 18 }), double: at(30, { el: 25, width: 16 }), keys: at(-55, { el: 4, width: 26 }), sweep: at(60, { el: 10, width: 30 }), bells: at(100, { el: 35, dist: 'far', width: 16 }), chime: at(-100, { el: 12, dist: 'far' }), roll: at(-30, { el: 40, dist: 'far', width: 90 }), strike: at(180, { dist: 'horizon', width: 60 }),
+    steel: Object.freeze({ each: 'tone', at: Object.freeze([at(-75, { el: 20, dist: 'far', width: 12 }), at(75, { el: 20, dist: 'far', width: 12 }), at(-130, { el: 40, dist: 'far', width: 12 }), at(130, { el: 40, dist: 'far', width: 12 }), at(0, { el: 60, dist: 'far', width: 12 })]) }) },
+  // the sect: voices from the hall in front, stone to the left and bronze to the right, high up on their frames; somebody walks close by; the drum behind the hall
+  zongmen: { line: at(0, { dist: 'far', width: 80 }), dark: at(-24, { width: 16 }), keys: at(48, { width: 18 }), low: at(8, { dist: 'near', width: 20 }), bells: at(38, { el: 22, dist: 'far', width: 30 }), chime: at(-52, { el: 18, dist: 'far', width: 24 }), steel: at(100, { dist: 'far', width: 20 }), strike: at(180, { dist: 'far', width: 60 }) },
+  // the storm: strings all around, the climber overhead, the drum and the low strokes under one's feet; then everything is above
+  dujie: { low: at(0, { el: -15, width: 70 }), dark: at(22, { el: -5, width: 16 }), cry: at(-30, { el: 50, width: 80 }), shade: at(0, { el: 65, width: 120 }), line: at(0, { el: 48, dist: 'far', width: 20 }), double: at(180, { el: 45, dist: 'far', width: 100 }), bells: at(70, { el: 60, dist: 'far', width: 16 }), strike: at(180, { dist: 'horizon', width: 70 }) },
+  // the realm: one sky to the left and one to the right; what answers is behind
+  mijing: { drone: at(0, { width: 60 }), air: at(-75, { el: 35, width: 30 }), shade: at(75, { el: 35, width: 30 }), low: at(24, { width: 18 }), keys: at(24, { width: 18 }), bells: at(-34, { el: 12, width: 24 }), line: at(-10, { el: 6, width: 14 }), dark: at(48, { el: 16, dist: 'far', width: 18 }), double: at(8, { el: 18, width: 40 }), gesture: at(-20, { el: 40, dist: 'far', width: 90 }), steel: at(-140, { el: 25, dist: 'horizon', width: 16 }) },
+  // the hall: the hum in a corner, the signal overhead, what backs up far to the right, the scanners at the gates to the left, the presses behind
+  dock: { drone: at(0, { el: -10, width: 80 }), shade: at(0, { el: 12, width: 110 }), air: Object.freeze({ each: 'phrase', at: Object.freeze([at(-95, { el: 35, dist: 'far', width: 60 }), at(110, { el: 30, dist: 'far', width: 60 }), at(170, { el: 45, dist: 'far', width: 60 })]) }), roll: at(-28, { dist: 'near', width: 60 }), bells: at(-12, { el: 58, dist: 'far', width: 24 }), chime: at(105, { dist: 'horizon', width: 14 }), steel: Object.freeze({ each: 'phrase', at: Object.freeze([at(-70, { dist: 'far', width: 10 }), at(-125, { dist: 'far', width: 10 }), at(48, { dist: 'far', width: 10 })]) }), strike: at(172, { dist: 'far', width: 60 }) },
   xianxia: { shade: at(0, { el: 30, dist: 'far', width: 120 }), air: at(180, { el: 40, dist: 'far', width: 90 }), line: at(-14, { el: 10, dist: 'far', width: 14 }), gesture: at(-14, { el: 10, dist: 'far', width: 14 }), dark: at(75, { el: 18, dist: 'horizon', width: 16 }), double: at(38, { width: 14 }), cry: at(38, { width: 14 }), low: at(-40, { width: 20 }), sweep: at(-40, { width: 20 }), bells: at(-40, { el: 6, width: 30 }), keys: at(105, { el: 8, dist: 'far', width: 24 }), strike: at(180, { dist: 'horizon', width: 60 }), chime: at(-110, { el: 15, dist: 'far' }) },
   // on the road: near things near, the far flute always from over there
   jianghu: { drone: at(0, { el: -10, width: 60 }), shade: at(180, { width: 60 }), air: at(0, { el: 50, dist: 'far', width: 70 }), line: at(-16, { el: 3, width: 14 }), gesture: at(-16, { el: 3, width: 14 }), dark: at(-16, { el: 3, width: 14 }), cry: at(112, { el: 8, dist: 'horizon', width: 14 }), keys: at(112, { el: 8, dist: 'horizon', width: 30 }), low: at(24, { width: 18 }), sweep: at(24, { width: 18 }), bells: at(70, { el: 6, dist: 'far', width: 14 }), steel: at(30, { width: 10 }), chime: at(-80, { dist: 'far', width: 14 }), roll: at(-80, { dist: 'far', width: 14 }), double: at(-140, { dist: 'far' }), strike: at(0, { el: -30, width: 24 }) },
@@ -2062,19 +2047,12 @@ const SHOTS = Object.freeze([
   [/^chime/, null, [at(-78, { el: 14, dist: 'far' }), at(110, { el: 14, dist: 'far' })]],
   [/^(shutter|door|steam)/, null, [at(128, { dist: 'far' }), at(-104, { dist: 'far' })]],
   [/^gull/, null, [at(-70, { el: 28, dist: 'horizon', to: at(-35, { el: 32, dist: 'horizon' }), secs: 5 }), at(95, { el: 24, dist: 'horizon', to: at(60, { el: 28, dist: 'horizon' }), secs: 5 })]],
-  // Elevator: the doors are ahead of you and what is behind them beyond them; the ride is around
-  [/^lift-(open|close)/, null, [at(0, { width: 40 })]],
-  [/^lift-(lobby|corridor|party)/, null, [at(0, { dist: 'far', width: 90 })]],
-  [/^lift-ride/, null, [at(0, { width: 120 })]],
   // Deep sea: the animals far off, on one side or the other; water goes from side to side
   [/^sea-(whale-far|low-2|orcas|pod)/, null, [at(95, { dist: 'horizon', width: 40 }), at(-120, { dist: 'horizon', width: 40 })]],
   [/^sea-(whale|low)/, null, [at(-38, { el: -8, dist: 'far', width: 40, to: at(-10, { el: -4, dist: 'far', width: 40 }), secs: 12 }), at(48, { el: -8, dist: 'far', width: 40, to: at(20, { el: -4, dist: 'far', width: 40 }), secs: 12 })]],
   [/^sea-current/, null, [at(-110, { width: 40, to: at(110, { width: 40 }), secs: 16 }), at(110, { width: 40, to: at(-110, { width: 40 }), secs: 16 })]],
   [/^sea-surf/, null, [at(0, { el: 75, width: 120 })]],
   [/^sea-bubbles/, null, [at(-60, { el: -20, to: at(-50, { el: 50 }), secs: 6 }), at(70, { el: -20, to: at(60, { el: 50 }), secs: 6 })]],
-  // the sleigh goes by; the feet are one's own
-  [/^sleigh/, null, [at(-85, { dist: 'horizon', width: 14, to: at(-20, { dist: 'horizon', width: 14 }), secs: 38 }), at(80, { dist: 'horizon', width: 14, to: at(25, { dist: 'horizon', width: 14 }), secs: 40 })]],
-  [/^snow-steps/, null, [at(0, { el: -30, width: 30 })]],
   // the mountain, and the road
   [/^xian-rise/, null, [at(0, { el: 10, width: 120 })]], [/^xian-crane/, null, [at(-70, { el: 35, dist: 'horizon', to: at(40, { el: 40, dist: 'horizon' }), secs: 9 })]],
   [/^jh-(bamboo|rain|river)/, null, [at(0, { width: 120 })]], [/^jh-crows/, null, [at(-110, { el: 30, dist: 'horizon' }), at(120, { el: 30, dist: 'horizon' })]],
@@ -2120,6 +2098,8 @@ const { pcName } = AmbientLib['harmony'];
 const MAX_CHARS = 200_000;
 const MAX_NOTES = 40;
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+/** What a mood's song is called: the mood's name, unless its own mood says another one (places.js), so that it isn't taken for an older mood's song. */
+const songNameOf = (f) => `Ambient · ${(own(MOODS, f.id) && MOODS[f.id].label === f.name && MOODS[f.id].songName) || f.name}`;
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const round = (x, dp) => Number(x.toFixed(dp));
 /** Text from outside as one plain line. */
@@ -2450,7 +2430,7 @@ function songOf(f) {
     places.push(r ? { instrument: r.instrument.map(({ pack, ...w }) => (/^user:/.test(w.id || '') ? { ...w, id: `sampler:${w.id}` } : w)), ...r.sound, eq: uncut(r.sound.eq) } : { instrument: [{ kind: 'other' }], empty: true });
   }
   const say = f.roles.flatMap((r) => r.places.map((p, k) => [p, `${p} ${r.role}${r.set ? ` (${f.sets.find((s) => s.id === r.set)?.label || r.set})` : ''}${k ? ', second copy' : ''}`])).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-  return { name: `Ambient · ${f.name}`, song: { key: `${f.harmony.key}${f.harmony.mode === 'minor' ? 'm' : ''}`, volume: f.volume, notes: `For the Ambient plugin. Places: ${say.join('; ')}. The copies take turns, so that long tones never stop. Change sounds and levels freely, copies alike; keep the order.`.slice(0, 2000), places, fx: f.fx } };
+  return { name: songNameOf(f), song: { key: `${f.harmony.key}${f.harmony.mode === 'minor' ? 'm' : ''}`, volume: f.volume, notes: `For the Ambient plugin. Places: ${say.join('; ')}. The copies take turns, so that long tones never stop. Change sounds and levels freely, copies alike; keep the order.`.slice(0, 2000), places, fx: f.fx } };
 }
 
 /** What a person likes to see and a program works out: the home chord and the piece's eight. Never read back. */
@@ -2555,7 +2535,7 @@ function fitToSong(f, places) {
   return { on, notes };
 }
 
-return { MAX_CHARS, plain, meant, didYouMean, anyKind, clean, readJson, moodOf, pieceOf, songOf, shownOf, fileOf, writeJson, sameName, fitToSong };
+return { MAX_CHARS, songNameOf, plain, meant, didYouMean, anyKind, clean, readJson, moodOf, pieceOf, songOf, shownOf, fileOf, writeJson, sameName, fitToSong };
 })();
 
 // ──────────── lib/moodtext.js ────────────
@@ -2571,7 +2551,7 @@ AmbientLib['moodtext'] = (() => {
 // Reading is forgiving: the order of lines, capitals and headings don't matter, what is missing takes a sensible default, and a
 // line that isn't understood is named and left out. Nothing in the text is run, looked up or followed.
 
-const { anyKind, clean, didYouMean, MAX_CHARS, plain, readJson, shownOf } = AmbientLib['moodfile'];
+const { anyKind, clean, didYouMean, MAX_CHARS, plain, readJson, shownOf, songNameOf } = AmbientLib['moodfile'];
 const { FAR, FORMAT, MOOD, noteName, noteNumber, PLAYS, ROLE_JOB, ROLES, SOUND, VERSION } = AmbientLib['moodshape'];
 const { parseKey } = AmbientLib['theory'];
 
@@ -2828,7 +2808,7 @@ function writeMd(f) {
   if (f.about) out.push(f.about, '');
   out.push(`- key: ${f.harmony.key} ${f.harmony.mode}`);
   for (const k of TOP) out.push(...line(LINES.get(k), f).map((l) => `- ${l}`));
-  out.push(`- home chord: ${homeChord.name} (${homeChord.notes.join(' ')})`, `- song: Ambient · ${f.name}`, `- format: ${FORMAT} ${f.version}`, `- id: ${f.id}`, '', '## Details', '', '### Sounds', '');
+  out.push(`- home chord: ${homeChord.name} (${homeChord.notes.join(' ')})`, `- song: ${songNameOf(f)}`, `- format: ${FORMAT} ${f.version}`, `- id: ${f.id}`, '', '## Details', '', '### Sounds', '');
   const jobs = f.roles.map((r) => r.role).filter((r, i, a) => a.indexOf(r) === i);
   for (const r of f.roles) out.push(...role(r));
   out.push('', `*${jobs.map((r) => `${r}: ${ROLE_JOB[r]}`).join('; ')}.*`);

@@ -144,6 +144,31 @@ float motif(vec2 p, vec2 size, out float warm) {
     f += (vec2(hash(i), hash(i + 8.0)) - 0.5) * 9.0;
     return soft(length(f) - 0.4 - 1.5 * pow(r, 9.0), 0.8) * step(0.55, r);
   }
+  if (pattern > 14.5 && pattern < 15.5) {   // a port at night: the city's small windows, and thin rain
+    float m = 0.0;
+    for (int k = 0; k < 6; k++) {
+      float f = float(k), r = hash(vec2(f, 2.3)), x0 = (f - 2.5) * size.x * 0.19 + (r - 0.5) * 12.0, top = size.y * (0.1 + 0.3 * hash(vec2(f, 6.1)));
+      vec2 e = vec2(p.x - x0, p.y - top);
+      if (abs(e.x) > size.x * 0.085 || e.y < 0.0) continue;
+      vec2 i = floor(e / vec2(4.6, 6.6)), c = fract(e / vec2(4.6, 6.6)); float n = hash(i + f * 9.0);
+      float w = step(0.66, n) * soft(abs(c.x - 0.5) - 0.22, 0.1) * soft(abs(c.y - 0.5) - 0.24, 0.1) * (0.45 + 0.55 * hash(i + 4.0));
+      m = max(m, w * smoothstep(0.86, 0.6, v) + 0.045); if (w > 0.2 && n > 0.86) warm = 1.0;
+    }
+    float drizzle = step(0.9, hash(vec2(floor(p.x / 3.0), floor((p.y - t * 46.0) / 30.0)))) * soft(abs(fract(p.x / 3.0) - 0.5) * 3.0 - 0.3, 0.5) * 0.13;
+    return m * 0.85 + drizzle;
+  }
+  if (pattern > 15.5) {                     // above the clouds: they lie in rows, softer the farther up
+    float m = 0.0;
+    for (int k = 0; k < 5; k++) {
+      float f = float(k), y = size.y * (0.66 + 0.075 * f), s = 26.0 + 9.0 * f, x = p.x + f * 17.0 + sin(t * 0.05 + f) * 6.0;
+      float c = floor(x / s), best = 0.0;
+      for (int j = -1; j < 2; j++) { float n = c + float(j), r = hash(vec2(n, f + 3.0)); float d = length(vec2(x - (n + 0.5) * s, p.y - y)) - s * (0.52 + 0.24 * r); best = max(best, smoothstep(1.2, -1.2, d) * (0.32 + 0.5 * smoothstep(-s * 0.7, 0.0, d))); }
+      float under = smoothstep(y, y + s * 1.3, p.y);
+      m = mix(m, best * (0.5 + 0.1 * f), max(step(0.001, best), 0.0) * (1.0 - under * 0.5));
+    }
+    float stars = soft(length((fract(q / 19.0) - 0.5) * 19.0 + (vec2(hash(floor(q / 19.0)), hash(floor(q / 19.0) + 8.0)) - 0.5) * 11.0) - 0.7, 0.8) * step(0.7, hash(floor(q / 19.0) + 3.0)) * smoothstep(0.3, 0.1, v);
+    return max(m, stars * 0.7);
+  }
   return 0.16 * fbm(q * 0.02);
 }
 

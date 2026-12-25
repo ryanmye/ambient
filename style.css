@@ -86,7 +86,7 @@ button { cursor: pointer; }
   background: none; border: 0; text-align: center;
 }
 .hang i { display: block; margin: 0 clamp(1px, 0.25vw, 4px); flex: 1; }
-.hang b { padding: 10px 0 14px; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 420; line-height: 1.2; white-space: nowrap; }
+.hang b { padding: 10px 0 14px; font-size: clamp(1.05rem, 1.5vw, 1.4rem); font-weight: 420; line-height: 1.2; white-space: nowrap; }
 .row { display: contents; }
 .hang.on { --w: 2.1; }
 .hang.on b { font-weight: 560; }
@@ -116,10 +116,15 @@ body::after { /* a little grain, so that large soft light doesn't show steps */
 .wallrow { position: relative; }
 .wallrow + .wallrow { margin-top: 2.8rem; }
 .wallrow::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 3px; background: repeating-linear-gradient(90deg, transparent 0 5px, var(--ground) 5px 7px), var(--soft); }
-.wallrow ul { display: grid; grid-template-columns: repeat(6, 1fr); padding: 0 max(calc(var(--gutter) - 0.5vw), calc(50vw - 46rem + var(--gutter) - 0.5vw)); }
+.wallrow ul { display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 0 max(calc(var(--gutter) - 0.5vw), calc(50vw - 46rem + var(--gutter) - 0.5vw)); }
 .wallrow li { padding: 0 0.5vw; }
 .wallrow li > div { position: relative; display: flex; flex-direction: column; height: 100%; padding-bottom: 1rem; background: linear-gradient(var(--t), var(--g)); color: var(--i); border-radius: 0 0 3px 3px; box-shadow: inset 0 -9px 0 rgb(0 0 0 / 0.13), 0 14px 30px -18px rgb(0 0 0 / 0.6); }
 .wallrow canvas { display: block; width: 100%; aspect-ratio: 5 / 3; }
+.wallrow .whole > div { display: grid; grid-template: 1fr / 1fr auto; align-items: end; min-height: 13.4rem; padding: 0 0 0.45rem; }
+.wallrow .whole canvas { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0 0 3px 3px; }
+.wallrow .whole h3 { position: relative; margin: 0; padding: 0 0 0.6rem 1rem; line-height: 1.2; }
+.wallrow .whole .hear { justify-content: flex-end; min-width: 44px; padding: 0 1rem 0 0.4rem; } .wallrow .whole .hear svg { position: relative; width: 14px; }
+.wallrow .whole .hear span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wallrow h3 { padding: 0 1rem; font-weight: 560; font-size: 1.35rem; margin: 0.4rem 0 auto; }
 :lang(zh-Hans) { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; font-weight: 600; }
 .hear { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; background: none; border: 0; color: inherit; font-weight: 560; text-align: left; }
@@ -259,7 +264,7 @@ html:not(.js) .player { display: none; }
   .row { display: flex; flex: 1; min-height: 200px; }
   .hang { padding-bottom: calc((1 - var(--len)) * 9rem); }
   .hang.on { --w: 1.8; }
-  .hang b { font-size: 1.12rem; padding: 10px 0 6px; }
+  .hang b { font-size: 1.06rem; line-height: 1.05; padding: 10px 0 6px; white-space: normal; }
   .say { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
   h1 { font-size: 4rem; }
   .now { min-height: 6.6rem; justify-content: flex-start; }

@@ -12,7 +12,7 @@ if (!from) { console.error('usage: node tools/vendor.mjs <plugin folder>'); proc
 const lib = (...n) => n.map((x) => `lib/${x}.js`), win = (...n) => n.map((x) => `window/js/${x}.js`);
 // what every visitor needs for the cloths and pictures, and what only the strand and the mood files need (js/page.js loads it then)
 const BUNDLES = {
-  'ambient-look.js': { files: [...lib('rng', 'guests', 'feel', 'tide'), ...win('knots', 'looks', 'pictures')], more: { looks: ['WORLDS'] },
+  'ambient-look.js': { files: [...lib('rng', 'guests', 'feel', 'tide'), ...win('knots', 'looks', 'cloth', 'ship', 'pictures')], more: { looks: ['WORLDS'] },
     head: "const AmbientLib = {};\n// Only a mood that isn't one of its own would make looks.js ask for its numbers.\nAmbientLib.moods = { MOODS: {} };\n", given: ['moods'] },
   'ambient-lib.js': { files: [...lib('theory', 'tables', 'own', 'moods', 'harmony', 'genome', 'arc', 'moodshape', 'where', 'moodfile', 'moodtext'), ...win('dna')], more: {},
     head: "// Needs ambient-look.js before it. The engine that plays is left out: this page only reads and draws, so shownOf() and writeMd() don't work here.\nAmbientLib.engine = {};\n", given: ['engine', 'rng', 'guests', 'feel', 'knots'] },
@@ -29,6 +29,8 @@ for (const f of files) {
     .replace(/label: '[A-Z][a-z]+ glass'/, "label: 'Glass voice'")   // as the public build says it
     // moods that are places are written round by round by code that the page doesn't need: here they have only a name and a look
     .replace("import { scenes } from './scenes/index.js';\n", 'const scenes = () => ({});\n')
+    // what stands behind the cords of the plugin's window isn't on the page
+    .replace(/^export const PIECES = Object\.freeze\(\{\n[\s\S]*?^\}\);$/m, 'export const PIECES = {};')
     .replace(/fromText\('\w+', 'morning'\)/, "fromText('Anna', 'morning')")
     .replace(/^import \{([^}]*)\} from '(?:\.\.?\/)+(?:lib\/)?([\w-]+)\.js';$/gm, (_, list, m) => `const {${list}} = AmbientLib['${m}'];`)
     .replace(/^import \* as (\w+) from '\.\/([\w-]+)\.js';$/gm, (_, as, m) => `const ${as} = AmbientLib['${m}'];`)

@@ -32,7 +32,7 @@ function drawCord(ctx, x, y, drop, s, value, look, level, sway) {
     ctx.save();
     ctx.translate(x + sway * u * u, ky);
     ctx.scale(s * (1 + 0.12 * level), s * (1 + 0.12 * level));
-    AmbientLib.knots.drawKnot(ctx, letter, look, level);
+    AmbientLib.knots.drawKnot(ctx, letter, look.pieces, level);
     ctx.restore();
   });
 }

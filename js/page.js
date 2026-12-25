@@ -204,6 +204,14 @@
 
   const SLIDE = 2.4;                                           // seconds in which a cloth opens and the others make room
   const soft = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2) * 0.55 + (1 - (1 - x) ** 3) * 0.45;
+  /** A picture on a cloth stands on the dye: without the sky it has on its card, unless the cloth is all of a scene. */
+  const onCloth = (m) => { const look = lookOf(m.id); return m.look.scene ? look : { ...look, whole: false, sky: [[0, '#00000000'], [1, '#00000000']] }; };
+  /** The sky of a scene goes over into the dye above it, and below it where it doesn't end at the hem. */
+  function melt(canvas, hem) {
+    const ctx = canvas.getContext('2d'), { width, height } = canvas, g = ctx.createLinearGradient(0, 0, 0, height);
+    for (const [at, a] of [[0, 0], [0.12, 0.25], [0.34, 1], ...(hem ? [] : [[0.72, 1], [0.92, 0.2], [1, 0]])]) g.addColorStop(at, `rgb(0 0 0 / ${a})`);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, 0, width, height); ctx.restore();
+  }
   const hero = {
     box: $('#listen'), state: new Map(), tide: 0, seen: true, sliding: 1, day: 0,
     start() {
@@ -305,7 +313,8 @@
           if (pic.live > 0) slow = true;
           if (!me.cloths.textures.has(pic.canvas) || (pic.live > 0 && pic.since > 0.09)) {
             const px = 1 / Math.min(3, devicePixelRatio || 1);
-            drawPicture(pic.canvas, m.id, lookOf(m.id), { w: 500 * px, h: 300 * px, t: pic.t, live: pic.live });
+            drawPicture(pic.canvas, m.id, onCloth(m), { w: 500 * px, h: 300 * px, t: pic.t, live: pic.live });
+            if (m.look.scene) melt(pic.canvas, m.look.picture === 'hem');
             me.cloths.paint(pic.canvas);
             pic.since = 0;
           }
@@ -353,17 +362,19 @@
   }
   // five rows, as in the plugin; their names are for those who can't see that they belong together
   const { GROUPS, groupOf } = AmbientLib.looks;
-  for (const [group, title] of GROUPS) {
-    const here = moods.filter((m) => groupOf(m.id) === group);
+  for (const [group, title, side] of GROUPS) {
+    const here = moods.filter((m) => groupOf(m.id) === group), n = Math.min(side, here.length);
     if (!here.length) continue;
     const row = document.createElement('div'), ul = document.createElement('ul');
-    row.className = 'wallrow';
+    row.className = n > 6 ? 'wallrow many' : 'wallrow';
+    row.style.setProperty('--n', n);          // as many as there are fill the line
     ul.setAttribute('aria-label', title);
     row.append(ul);
     $('#wall').append(row);
     for (const m of here) {
       const li = document.createElement('li'), look = lookOf(m.id), box = document.createElement('div');
       box.innerHTML = '<canvas role="img"></canvas><h3></h3>';
+      if (look.whole) li.className = 'whole';   // its picture is all of it, its name stands on that
       li.append(box);
       named($('h3', li), m);
       $('canvas', li).setAttribute('aria-label', m.says);   // the picture in words, for who can't see it; nobody else is told
@@ -385,7 +396,7 @@
   }
   function drawOthers() {
     others.still = ease.still;
-    for (const m of moods) { const c = $('canvas', m.li), w = c.clientWidth; if (w) others.put(c, { id: m.id, look: lookOf(m.id), w, h: w * 0.6, values: [] }); }
+    for (const m of moods) { const c = $('canvas', m.li), w = c.clientWidth; if (w) others.put(c, { id: m.id, look: lookOf(m.id), w, h: lookOf(m.id).whole ? c.clientHeight : w * 0.6, whole: !!lookOf(m.id).whole, values: [] }); }
   }
   // each one stirs for a moment when it comes into view
   const greet = new IntersectionObserver((es) => es.forEach((e) => {
@@ -396,7 +407,7 @@
     setTimeout(() => { if (!e.target.matches(':hover') && !e.target.classList.contains('on')) others.live(c, 0); }, 2600);
   }), { threshold: 0.6 });
   for (const m of moods) greet.observe(m.li);
-$('#wall-n').textContent = `${['Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty'][moods.length - 20] || moods.length} moods`;
+$('#wall-n').textContent = `${['Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty', 'Thirty-one', 'Thirty-two'][moods.length - 20] || moods.length} moods`;
 
   // ── the film of the window: only when it can be seen, and never by itself for someone who wants no motion ──
 

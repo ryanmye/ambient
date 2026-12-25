@@ -5,7 +5,7 @@
 
 /** How each mood's cloth looks. a and c: what the dye lets through at the top and at the hem; b (and w): the pattern, kept clear of
  *  it; pattern: its place in cloth.js; wind: how much the pattern itself drifts; picture: where the plugin's picture sits on it, 'top',
- *  'hem' or 0–1 from top to hem; span: how much of its width a closed cloth shows. air is how the cloth takes the air (air.js): give (how easily it is moved), damp (how soon it is still
+ *  'hem' or 0–1 from top to hem; span: how much of its width a closed cloth shows; scene: with the sky of its card, which melts into the dye. air is how the cloth takes the air (air.js): give (how easily it is moved), damp (how soon it is still
  *  again), breeze (its own slow air while it plays), lift (how much a swell of the music raises it), drops (small knocks), gusts. */
 const CLOTHS = {
   rain: { a: '#5a99a3', c: '#2c5e66', b: '#a6dcf0', pattern: 0, wind: 0.45, air: { give: 0.75, damp: 2.9, breeze: 0.1, lift: 0.6, drops: 1 } },
@@ -16,6 +16,8 @@ const CLOTHS = {
   veil: { a: '#a9d8dc', c: '#8cc8cf', b: '#fbffff', pattern: 7, wind: 1.0, picture: 'top', air: { give: 1.3, damp: 1.7, breeze: 0.9, lift: 1.5 } },
   alley: { a: '#1d0a14', c: '#0d0812', b: '#ff3148', w: '#2fd6dc', pattern: 8, wind: 0.25, picture: 'top', air: { give: 1, damp: 2, breeze: 0.15, lift: 0.7, gusts: 1 } },
   cavern: { a: '#22333e', c: '#4b6c7e', b: '#c4e8ef', pattern: 9, wind: 0.1, picture: 'top', air: { give: 0.7, damp: 2.6, breeze: 0.05, lift: 0.4 } },
+  dock: { a: '#0c1236', c: '#101a4c', b: '#ffc98a', w: '#5fd8ff', pattern: 15, wind: 0.3, picture: 'hem', span: 86, scene: true, air: { give: 0.75, damp: 2.4, breeze: 0.08, lift: 0.8, gusts: 1 } },
+  immortals: { a: '#06264e', c: '#1f8f86', b: '#d8f0b0', pattern: 16, wind: 0.5, picture: 0.42, span: 76, scene: true, air: { give: 1.2, damp: 1.8, breeze: 0.6, lift: 1.3 } },
   space: { a: '#1c1250', c: '#0d0828', b: '#f3e6bd', pattern: 12, wind: 0.08, picture: 0.4, span: 74, air: { give: 0.8, damp: 2.3, breeze: 0.08, lift: 0.5 } },
   reentry: { a: '#0d0b1c', c: '#4f9bea', b: '#ffe9c6', w: '#ff7d63', pattern: 13, wind: 0.3, air: { give: 0.95, damp: 2.1, breeze: 0.25, lift: 1.2 } },
 };
@@ -37,7 +39,7 @@ function worldOf(id, how) {
   if (!id) return lookOf(`none/${how === 'light' ? 'light' : 'dark'}`);
   const own = lookOf(id);
   if (how === 'mood' || own.dark === (how === 'dark')) return own;
-  const key = `${id}/${how}`, w = WORLDS[id], far = how === 'dark' ? '#000000' : '#ffffff', air = how === 'dark' ? w.air : mix(w.air, '#a09c94', 0.6);
+  const key = `${id}/${how}`, w = WORLDS[id], far = how === 'dark' ? '#000000' : '#ffffff', hue = AmbientLib.looks.contrast(w.air, '#ffffff') < 1.3 ? mix(w.top, '#000000', 0.25) : w.air, air = how === 'dark' ? hue : mix(w.air, '#a09c94', 0.6);
   WORLDS[key] ||= { ...w, air, top: mix(air, far, how === 'dark' ? 0.76 : 0.82), ground: mix(air, far, how === 'dark' ? 0.86 : 0.7), ink: how === 'dark' ? '#f4f0e6' : mix(w.air, '#000000', 0.86) };
   return lookOf(key);
 }
