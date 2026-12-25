@@ -336,6 +336,7 @@ AmbientLib['looks'] = (() => {
 const { MOODS } = AmbientLib['moods'];
 
 /** top and ground: the stage from above to below (the panels stand on ground), by way of mid where there is one; air: the light in the folds; lamp: what glows; dye: wedge, crescent, round, toggle.
+ *  cords: false where nothing hangs before the picture (stage.js draws them up).
  *  move: weight (how fast it swings), wind (how much), pace (how fast the wind turns). group: its row on the wall of moods. */
 const WORLDS = {
   rain: { group: 'sky', top: '#2a3b3a', ground: '#1b2a2a', ink: '#e6f0ec', air: '#6fa3a8', lamp: '#bfe0dc', dye: ['#a9c9b8', '#62a9c4', '#cdbb86', '#6f9f6c'], move: { wind: 0.8, pace: 1.1 } },
@@ -366,7 +367,7 @@ const WORLDS = {
   mijing: { group: 'east', top: '#33206c', mid: '#5a2c70', ground: '#141f52', ink: '#f3f3fb', air: '#6fd8c4', lamp: '#d8ffe8', dye: ['#f07fae', '#55cfc0', '#f8ecac', '#a58cf0'], move: { wind: 0.35, weight: 0.45, pace: 0.4 } },
   dock: { group: 'place', top: '#0d1534', mid: '#1b1a48', ground: '#080b1c', ink: '#eef2ff', air: '#3a5fc8', lamp: '#ffb860', dye: ['#ff62b0', '#36c6ea', '#ffc070', '#8d9cc6'], move: { wind: 0.3, weight: 1.6, pace: 0.8 } },
   train: { group: 'place', top: '#34406a', ground: '#12301f', ink: '#f7f2de', air: '#cf8650', lamp: '#ffd684', dye: ['#de7444', '#86a8c2', '#f2ca3e', '#549f69'], move: { wind: 0.6, weight: 1.3, pace: 1.5 } },
-  metro: { group: 'place', top: '#13242f', ground: '#081720', ink: '#e8f3f8', air: '#3a90b6', lamp: '#ffe1aa', dye: ['#ff668f', '#52b8e0', '#ffd68c', '#8199ac'], move: { wind: 0.7, weight: 1.35, pace: 1.6 } },
+  metro: { group: 'place', top: '#13242f', ground: '#081720', ink: '#e8f3f8', air: '#3a90b6', lamp: '#ffe1aa', dye: ['#ff668f', '#52b8e0', '#ffd68c', '#b6c9d6'], move: { wind: 0.7, weight: 1.35, pace: 1.6 }, cords: false },
   walk: { group: 'place', top: '#14202f', ground: '#070d13', ink: '#f4f3e4', air: '#4c8a50', lamp: '#ffca55', dye: ['#c4a074', '#4d88a6', '#ffcd58', '#6cab58'], move: { wind: 1, weight: 1.1, pace: 0.9 } },
   jianghu: { group: 'east', top: '#a5dcd6', mid: '#e2ecc8', ground: '#ffe3c4', ink: '#12302f', air: '#ffffff', lamp: '#fff4d0', dye: ['#c8412c', '#2f7a8a', '#94601a', '#3a8066'], move: { wind: 0.65, weight: 0.9, pace: 0.7 } },
 };
@@ -465,7 +466,7 @@ function lookOf(id, part = null) {
   const wool = dark ? mix(w.ink, w.ground, 0.2) : mix(w.ground, w.ink, 0.3);
   const tones = (dye) => ({ dye, lit: dye.map((c) => (dark ? mix(c, mix(w.lamp, '#ffffff', 0.55), 0.62) : vivid(c))), deep: dye.map((c) => mix(c, dark ? '#000000' : '#1c1410', dark ? 0.5 : 0.48)) });
   const look = {
-    id: key, key, dark, top: w.top, head: w.top, mid: w.mid || null, ground: w.ground, floor, raised, press, ink, air: w.air, lamp: w.lamp, sky: SKIES[key] || [[0, w.top], [1, w.ground]], whole: !!SKIES[key], move: { weight: 1, wind: 1, pace: 1, ...w.move },
+    id: key, key, dark, top: w.top, head: w.top, mid: w.mid || null, ground: w.ground, floor, raised, press, ink, air: w.air, lamp: w.lamp, sky: SKIES[key] || [[0, w.top], [1, w.ground]], whole: !!SKIES[key], move: { weight: 1, wind: 1, pace: 1, ...w.move }, cords: w.cords !== false,
     soft: readable(mix(ink, w.ground, 0.32), [...grounds, press], 4.6, far),
     line: mix(w.ground, ink, dark ? 0.24 : 0.22), rim: readable(mix(w.ground, ink, 0.4), [w.ground, floor], 3, far),
     accent: readable(w.dye[['alley', 'garden', 'focus', 'lofi'].includes(key) ? 0 : 2], [w.ground, floor], 3.1, far),
