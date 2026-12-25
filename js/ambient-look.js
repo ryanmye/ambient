@@ -1931,7 +1931,7 @@ const stationBench = (b) => { for (const x of [5, 25]) { b.cord(line(x, 8, x - 0
 const stationLamp = (b) => { b.cord((c) => { c.moveTo(5, 74); c.lineTo(5, 9); c.quadraticCurveTo(5, 3.4, 12, 3.4); c.lineTo(15, 3.6); }, 1.9, '#39433f'); b.cord(line(5, 74, 5, 64), 3.2, '#2c3532'); b.silk((c) => { c.moveTo(12.6, 2.6); c.lineTo(17.4, 2.6); c.lineTo(23, 7.6); c.lineTo(7.4, 7.6); c.closePath(); }, ['#4a5651', '#2a3330'], [0, 2, 0, 8], { gap: 60 }); b.silk((c) => c.ellipse(15.2, 7.8, 6, 2.2, 0, 0, Math.PI), ['#fffbe6', '#ffe09a'], [0, 7, 0, 10], { gap: 60, rimmed: 0 }); };
 const stationCanopy = (b) => { for (const x of [14, 68, 122, 176]) { b.cord(line(x, 10, x, 58), 2, '#39433f'); b.cord((c) => { c.moveTo(x - 9, 9); c.lineTo(x, 18); c.lineTo(x + 9, 9); }, 1.2, '#39433f'); } b.silk((c) => { c.moveTo(0, 9); c.lineTo(8, 1); c.lineTo(182, 1); c.lineTo(190, 9); c.closePath(); }, ['#5f8a78', '#35594b'], [0, 1, 0, 9], { gap: 2.4, angle: 1.57, weave: 0.3 }); b.cord(line(0, 9.6, 190, 9.6), 1.6, '#24382f'); };
 /** Something of a picture that stands still and is much to draw: once for each size, then as it is, `dy` lower. */
-const kept = new Map(), once = (b, id, draw, dy = 0) => { const { ctx } = b, { width, height } = ctx.canvas, m = ctx.getTransform(), key = [id, width, height, m.a, m.d, m.e, m.f, b.small].join(' '); let s = kept.get(key); if (!s) { if (kept.size > 7) kept.clear(); s = Object.assign(document.createElement('canvas'), { width, height }); const q = s.getContext('2d'); q.setTransform(m); b.ctx = q; draw(q); b.ctx = ctx; kept.set(key, s); } ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(s, 0, dy * m.d); ctx.restore(); };
+const kept = new Map(), once = (b, id, draw, dy = 0) => { const { ctx } = b, { width, height } = ctx.canvas, m = ctx.getTransform(), key = [b.id, id, width, height, m.a, m.d, m.e, m.f, b.small].join(' '); let s = kept.get(key); if (!s) { if (kept.size > 7) kept.clear(); s = Object.assign(document.createElement('canvas'), { width, height }); const q = s.getContext('2d'); q.setTransform(m); b.ctx = q; draw(q); b.ctx = ctx; kept.set(key, s); } ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(s, 0, dy * m.d); ctx.restore(); };
 /** A row of joined clouds, painted once: `y` its crests, `z` its size (of the window's), [light, body, depth]; `dy` how far it has risen. */
 const row = (b, id, y, z, seed, [light, body, deep], dy = 0) => once(b, id, (c) => { c.save(); c.translate(-94, y - 100 * z); clouds(c, { W: 290, H: 130 + 100 * z, y: 100 * z, z, seed, light, body, deep }); c.restore(); }, dy);
 /** A moon with a clean edge, in its light. */
@@ -1943,8 +1943,8 @@ function drawPiece(ctx, look, draw) { draw(new Brush(ctx, look, false)); }
 /** Who stands on the sword in a picture: each picture has its own, that goes on by the picture's time and stays as it lies when that stands. */
 const figures = new WeakMap();
 const somebody = (b, t) => {
-  const { canvas } = b.ctx; let f = figures.get(canvas);
-  if (!f) figures.set(canvas, (f = { at: 0, it: new Figure(3.4) })); else if (t < f.at) { f.at = 0; f.it.again(); }
+  const { canvas } = b.ctx; let f = figures.get(canvas); // the same canvas may have shown another mood before
+  if (!f?.it) figures.set(canvas, (f = { at: 0, it: new Figure(3.4) })); else if (t < f.at) { f.at = 0; f.it.again(); }
   if (t > f.at) { f.it.pose(0.03 * drift(t * 0.5, 8), 0.03 * drift(t * 0.6, 6), 0.5 + 0.5 * drift(t * 0.36, 7)); f.it.go(Math.min(0.1, t - f.at), -0.8, 0.03); f.at = t; }
   return f.it;
 };
@@ -2272,13 +2272,15 @@ function drawPicture(canvas, id, look, { w, h, t = 0, live = 0, values = [], who
   const dpr = Math.min(3, globalThis.devicePixelRatio || 1), W = Math.round(w * dpr), H = Math.round(h * dpr);
   if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
   const ctx = canvas.getContext('2d'), s = whole ? H / 79.3 : Math.min(H / BOARD.h, W / 60);
+  ctx.save(); try { // the next one drawn here finds nothing of this one: neither its lines' ends nor its turn
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
   ctx.setTransform(s, 0, 0, s, W / 2 - 50 * s, whole ? 0 : H / 2 - 30 * s);
   ctx.globalAlpha = 1;
-  const b = new Brush(ctx, look, h < 34); b.whole = whole;
+  const b = new Brush(ctx, look, h < 34); b.whole = whole; b.id = id;
   if (hasPicture(id)) PICTURES[id](b, t, live); else own(b, t, live, values);
   if (whole) { const c = look.sky.at(-1)[1], g = ctx.createLinearGradient(0, 54, 0, 80); for (const [o, a] of [[0, '00'], [0.35, 'a8'], [1, 'cc']]) g.addColorStop(o, c + a); ctx.fillStyle = g; ctx.fillRect(-90, 54, 280, 60); } // calm behind the name
+  } finally { ctx.restore(); }
 }
 
 /** The pictures on the page. One that is touched moves, and comes to rest again; t runs only as much as it lives. */
