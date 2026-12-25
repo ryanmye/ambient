@@ -1826,7 +1826,7 @@ const { COLOUR_TONES, LINE_SCALES, MOTIFS, STYLES } = AmbientLib['tables'];
 const FORMAT = 'ambient-mood';
 const VERSION = 1;
 /** The rules by which the engine plays (engine.js, melody.js, legato.js, guests.js): a saved performance repeats note for note under the same number. */
-const RULES = 6; // 2: Horizon's theme passes to the strings every second round; 3: 地铁 is the place and a pad, with more stations; 4: three of its rides begin elsewhere, and the pad steps back further while somebody speaks; 5: its legs are longer, about three minutes from doors to doors, with another chord far into the tunnel; 6: a tone of the pad that leaves and comes back a chord later is silent in between
+const RULES = 7; // 2: Horizon's theme passes to the strings every second round; 3: 地铁 is the place and a pad, with more stations; 4: three of its rides begin elsewhere, and the pad steps back further while somebody speaks; 5: its legs are longer, about three minutes from doors to doors, with another chord far into the tunnel; 6: a tone of the pad that leaves and comes back a chord later is silent in between; 7: 绿皮车's sounds go round with its day, and nobody walks in 江湖
 
 // ── kinds of value ──
 // num: {t, min, max, unit, dp (decimals kept), def}; label: its name in the readable view; opt: may be left out

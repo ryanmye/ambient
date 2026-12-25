@@ -355,8 +355,8 @@ const WORLDS = {
   cavern: { group: 'place', top: '#222d36', ground: '#10171d', ink: '#e0e9ee', air: '#547386', lamp: '#c4e8ef', dye: ['#8496a2', '#5598b6', '#d8ebe9', '#61797f'], move: { wind: 0.4, pace: 0.6 } },
   space: { group: 'far', top: '#0d0820', ground: '#05040b', ink: '#eeeaf9', air: '#5b3fc0', lamp: '#9a74ff', dye: ['#cf7fe0', '#7d6df2', '#ecc668', '#6474a8'], move: { wind: 0.8, weight: 0.32, pace: 0.45 } },
   reentry: { group: 'far', top: '#0a0913', ground: '#0d2148', ink: '#f6f7ff', air: '#f0705a', lamp: '#ffd9a0', dye: ['#ff7d63', '#4f9bea', '#ffe9c6', '#9c7bdc'], move: { wind: 0.7, weight: 0.6 } },
-  aurora: { group: 'far', top: '#050914', ground: '#07151a', ink: '#e9f8f1', air: '#2bd08c', lamp: '#8a63f2', dye: ['#b57df2', '#3fc4b4', '#adf2b4', '#5c7fe0'], move: { wind: 1.2, weight: 0.5, pace: 0.6 } },
-  sea: { group: 'far', top: '#0e3350', ground: '#020a14', ink: '#deeef6', air: '#1f6a94', lamp: '#a8e0f4', dye: ['#6b93b4', '#2ea2c8', '#d2eef4', '#437a8c'], move: { wind: 0.7, weight: 0.38, pace: 0.4 } },
+  aurora: { group: 'far', top: '#050914', ground: '#07151a', ink: '#e9f8f1', air: '#2bd08c', lamp: '#8a63f2', dye: ['#b57df2', '#3fc4b4', '#adf2b4', '#5c7fe0'], move: { wind: 1.2, weight: 0.5, pace: 0.6 }, cords: false },
+  sea: { group: 'far', top: '#092231', ground: '#020a14', ink: '#deeef6', air: '#1f6a94', lamp: '#a8e0f4', dye: ['#6b93b4', '#2ea2c8', '#d2eef4', '#437a8c'], move: { wind: 0.7, weight: 0.38, pace: 0.4 }, cords: false },
   xianxia: { group: 'east', top: '#241a4c', mid: '#4c2050', ground: '#2a1238', ink: '#fbeee6', air: '#d8607a', lamp: '#ffc48a', dye: ['#ee5a44', '#8f9fe0', '#ffc878', '#c080b8'], move: { wind: 0.7, weight: 0.6, pace: 0.4 } },
   immortals: { group: 'east', top: '#0b3560', mid: '#12605f', ground: '#0a2f42', ink: '#f3faf0', air: '#63d3b4', lamp: '#ffe9b0', dye: ['#a5cbef', '#5fcdb2', '#f6d98c', '#a98be0'], move: { wind: 0.7, weight: 0.55, pace: 0.4 } },
   yunhai: { group: 'east', top: '#14235e', mid: '#33448c', ground: '#30295f', ink: '#f2f3ff', air: '#b4b8ff', lamp: '#e6ecff', dye: ['#f08fae', '#8fb0ff', '#f4d9a0', '#b49cf0'], move: { wind: 0.55, weight: 0.6, pace: 0.4 } },
@@ -365,10 +365,10 @@ const WORLDS = {
   zongmen: { group: 'east', top: '#172a6a', mid: '#443a80', ground: '#2c1f4c', ink: '#fbf2ea', air: '#e08a96', lamp: '#ffd596', dye: ['#f0644e', '#8f9ff0', '#ffd080', '#b08ac8'], move: { wind: 0.4, weight: 1.2, pace: 0.8 } },
   dujie: { group: 'east', top: '#1c1948', mid: '#2e1f52', ground: '#0c0b1c', ink: '#f4f1fb', air: '#6a4fb0', lamp: '#ffe4b0', dye: ['#b48cf0', '#7088e0', '#ffdc8a', '#d0709c'], move: { wind: 0.8, weight: 1.2, pace: 0.8 } },
   mijing: { group: 'east', top: '#33206c', mid: '#5a2c70', ground: '#141f52', ink: '#f3f3fb', air: '#6fd8c4', lamp: '#d8ffe8', dye: ['#f07fae', '#55cfc0', '#f8ecac', '#a58cf0'], move: { wind: 0.35, weight: 0.45, pace: 0.4 } },
-  dock: { group: 'place', top: '#0d1534', mid: '#1b1a48', ground: '#080b1c', ink: '#eef2ff', air: '#3a5fc8', lamp: '#ffb860', dye: ['#ff62b0', '#36c6ea', '#ffc070', '#8d9cc6'], move: { wind: 0.3, weight: 1.6, pace: 0.8 } },
-  train: { group: 'place', top: '#34406a', ground: '#12301f', ink: '#f7f2de', air: '#cf8650', lamp: '#ffd684', dye: ['#de7444', '#86a8c2', '#f2ca3e', '#549f69'], move: { wind: 0.6, weight: 1.3, pace: 1.5 } },
+  dock: { group: 'place', top: '#0d1534', mid: '#1b1a48', ground: '#080b1c', ink: '#eef2ff', air: '#3a5fc8', lamp: '#ffb860', dye: ['#ff62b0', '#36c6ea', '#ffc070', '#8d9cc6'], move: { wind: 0.3, weight: 1.6, pace: 0.8 }, cords: false },
+  train: { group: 'place', top: '#34406a', ground: '#12301f', ink: '#f7f2de', air: '#cf8650', lamp: '#ffd684', dye: ['#de7444', '#86a8c2', '#f2ca3e', '#549f69'], move: { wind: 0.6, weight: 1.3, pace: 1.5 }, cords: false },
   metro: { group: 'place', top: '#13242f', ground: '#081720', ink: '#e8f3f8', air: '#3a90b6', lamp: '#ffe1aa', dye: ['#ff668f', '#52b8e0', '#ffd68c', '#b6c9d6'], move: { wind: 0.7, weight: 1.35, pace: 1.6 }, cords: false },
-  walk: { group: 'place', top: '#14202f', ground: '#070d13', ink: '#f4f3e4', air: '#4c8a50', lamp: '#ffca55', dye: ['#c4a074', '#4d88a6', '#ffcd58', '#6cab58'], move: { wind: 1, weight: 1.1, pace: 0.9 } },
+  walk: { group: 'place', top: '#14202f', ground: '#070d13', ink: '#f4f3e4', air: '#4c8a50', lamp: '#ffca55', dye: ['#c4a074', '#4d88a6', '#ffcd58', '#6cab58'], move: { wind: 1, weight: 1.1, pace: 0.9 }, cords: false },
   jianghu: { group: 'east', top: '#a5dcd6', mid: '#e2ecc8', ground: '#ffe3c4', ink: '#12302f', air: '#ffffff', lamp: '#fff4d0', dye: ['#c8412c', '#2f7a8a', '#94601a', '#3a8066'], move: { wind: 0.65, weight: 0.9, pace: 0.7 } },
 };
 
@@ -385,7 +385,7 @@ const SKIES = {
   cavern: [[0, '#121e27'], [0.45, '#355c70'], [0.74, '#1d3542'], [1, '#0d151b']],
   space: [[0, '#0a0626'], [0.5, '#2c1a68'], [1, '#080412']],
   aurora: [[0, '#040818'], [0.5, '#0a3440'], [1, '#05110f']],
-  sea: [[0, '#17638a'], [0.4, '#0e3e60'], [1, '#020a14']],
+  sea: [[0, '#0b2f44'], [0.4, '#061c2b'], [1, '#01060c']],
   train: [[0, '#2a3470'], [0.2, '#d08a68'], [0.4, '#3c5a60'], [0.62, '#1f4030'], [1, '#0f2418']],
   metro: [[0, '#0a1a26'], [0.5, '#17455c'], [1, '#07131b']],
   dock: [[0, '#0a1034'], [0.34, '#2b2468'], [0.56, '#8a2f86'], [0.7, '#141a44'], [1, '#070a1a']],
@@ -466,7 +466,7 @@ function lookOf(id, part = null) {
   const wool = dark ? mix(w.ink, w.ground, 0.2) : mix(w.ground, w.ink, 0.3);
   const tones = (dye) => ({ dye, lit: dye.map((c) => (dark ? mix(c, mix(w.lamp, '#ffffff', 0.55), 0.62) : vivid(c))), deep: dye.map((c) => mix(c, dark ? '#000000' : '#1c1410', dark ? 0.5 : 0.48)) });
   const look = {
-    id: key, key, dark, top: w.top, head: w.top, mid: w.mid || null, ground: w.ground, floor, raised, press, ink, air: w.air, lamp: w.lamp, sky: SKIES[key] || [[0, w.top], [1, w.ground]], whole: !!SKIES[key], move: { weight: 1, wind: 1, pace: 1, ...w.move }, cords: w.cords !== false,
+    id: key, key, dark, top: w.top, head: w.top, mid: w.mid || null, ground: w.ground, floor, raised, press, ink, air: w.air, lamp: w.lamp, sky: SKIES[key] || [[0, w.top], [1, w.ground]], whole: !!SKIES[key], move: { weight: 1, wind: 1, pace: 1, ...w.move }, cords: w.cords !== false && w.group !== 'east',
     soft: readable(mix(ink, w.ground, 0.32), [...grounds, press], 4.6, far),
     line: mix(w.ground, ink, dark ? 0.24 : 0.22), rim: readable(mix(w.ground, ink, 0.4), [w.ground, floor], 3, far),
     accent: readable(w.dye[['alley', 'garden', 'focus', 'lofi'].includes(key) ? 0 : 2], [w.ground, floor], 3.1, far),
@@ -566,15 +566,16 @@ class Figure {
     const L = (long, o) => new Length({ long, ...o });
     // everything that moves, each with its own length, weight and hand
     this.scarf = [L(50, { n: 15, heavy: 0.1, flutter: 0.85, waves: 1.5, quick: 0.8, firm: 9, k: 1 }), L(41, { n: 13, heavy: 0.16, flutter: 0.9, waves: 1.3, quick: 0.92, firm: 9, k: 2.3 })];
-    this.veil = [L(44, { n: 13, heavy: 0.3, flutter: 0.72, waves: 1.3, quick: 0.72, firm: 11, k: 3.1 }), L(35, { n: 11, heavy: 0.46, flutter: 0.66, waves: 1.15, quick: 0.78, firm: 11, k: 4.4 })];
-    this.front = L(23.4, { n: 7, heavy: 2.6, flutter: 0.1, waves: 0.8, quick: 0.8, firm: 24, k: 5.2 });
-    this.back = L(29, { n: 10, heavy: 0.95, flutter: 0.4, waves: 1.1, quick: 0.74, firm: 16, k: 5.9 });
+    this.veil = [L(40, { n: 13, heavy: 0.3, flutter: 0.72, waves: 1.3, quick: 0.72, firm: 11, k: 3.1 }), L(27, { n: 11, heavy: 0.42, flutter: 0.66, waves: 1.15, quick: 0.78, firm: 11, k: 4.4 })];
+    this.front = L(21.9, { n: 7, heavy: 2.6, flutter: 0.1, waves: 0.8, quick: 0.8, firm: 24, k: 5.2 });
+    this.back = L(25.5, { n: 10, heavy: 0.95, flutter: 0.4, waves: 1.1, quick: 0.74, firm: 16, k: 5.9 });
     this.sleeve = L(28, { n: 11, heavy: 0.36, flutter: 0.62, waves: 1.15, quick: 0.86, firm: 12, k: 6.7 });
     this.cuff = L(14, { n: 7, heavy: 2.1, flutter: 0.34, waves: 0.8, quick: 0.95, firm: 8, k: 7.7 });
     this.hair = [L(29, { n: 12, heavy: 0.24, flutter: 0.56, waves: 1.2, quick: 0.95, firm: 17, k: 8.8 }), L(21, { n: 9, heavy: 0.34, flutter: 0.52, waves: 1.15, quick: 1.05, firm: 14, k: 9.6 }), L(16, { n: 8, heavy: 0.2, flutter: 0.7, waves: 1.2, quick: 1.2, firm: 11, k: 10.9 })];
     this.ribbon = [L(22, { n: 10, heavy: 0.08, flutter: 0.8, waves: 1.4, quick: 1.25, firm: 9, k: 11.5 }), L(17, { n: 9, heavy: 0.12, flutter: 0.85, waves: 1.3, quick: 1.35, firm: 9, k: 12.8 })];
     this.sash = [L(17, { n: 8, heavy: 0.55, flutter: 0.55, waves: 1.1, quick: 1.05, firm: 9, k: 13.3 }), L(13, { n: 7, heavy: 0.6, flutter: 0.6, waves: 1, quick: 1.15, firm: 9, k: 14.6 })];
-    this.all = [...this.scarf, ...this.veil, this.front, this.back, this.sleeve, this.cuff, ...this.hair, ...this.ribbon, ...this.sash];
+    this.train = L(20, { n: 11, heavy: 0.17, flutter: 0.5, waves: 1.1, quick: 0.72, firm: 13, k: 16.1 });
+    this.all = [...this.scarf, ...this.veil, this.front, this.back, this.sleeve, this.cuff, ...this.hair, ...this.ribbon, ...this.sash, this.train];
     this.pose(0, 0, 0);
     this.settle(); this.home = this.all.map((l) => [l.a, l.v, l.fx, l.fy].map((x) => x.slice())); this.homeT = this.t;
   }
@@ -591,7 +592,7 @@ class Figure {
   tick(dt, ax, ay) {
     this.t += dt;
     const { t, k, lean } = this, gust = 1 + 0.12 * drift(t * 0.3, k + 3), x = ax * gust, y = ay + 0.05 * drift(t * 0.36, k + 9) * Math.hypot(ax, ay);
-    for (const l of this.all) l.step(dt, t + k, x, y, l === this.front ? PI / 2 - 0.13 + lean : l === this.back ? PI / 2 + 0.3 + lean : l === this.sleeve ? PI - 0.62 + lean : l === this.cuff ? PI / 2 + 0.05 : l === this.hair[0] || l === this.hair[1] ? PI / 2 + 0.5 : null);
+    for (const l of this.all) l.step(dt, t + k, x, y, l === this.front ? PI / 2 - 0.13 + lean : l === this.back ? PI / 2 + 0.3 + lean : l === this.sleeve ? PI - 0.62 + lean : l === this.cuff ? PI / 2 + 0.05 : l === this.hair[0] || l === this.hair[1] ? PI / 2 + 0.5 : l === this.train ? PI - 0.75 : null);
     const least = PI / 2 - 0.2 + lean, most = PI / 2 + 0.1 + lean, f = this.front.a; // there are legs under it
     for (let j = 0; j < f.length; j++) f[j] = Math.min(most, Math.max(least, f[j]));
     for (let j = 0; j < this.back.n; j++) this.back.a[j] = Math.min(PI / 2 + 0.42 + (0.62 * j) / this.back.n + lean, Math.max(PI / 2 + 0.1 + lean, this.back.a[j]));
@@ -605,34 +606,45 @@ class Figure {
 
   lay() {
     const on = (l, x, y) => l.lay(...this.at(x, y));
-    on(this.scarf[0], -1.6, -29.4); on(this.scarf[1], -1.9, -25.6); on(this.veil[0], -1.5, -26.4); on(this.veil[1], -1.7, -24.6); on(this.front, 2.5, -24.2); on(this.back, -1.9, -24.2);
+    on(this.scarf[0], -0.9, -32.1); on(this.scarf[1], -1.7, -23.9); on(this.veil[0], -1.5, -26.4); on(this.veil[1], -1.7, -24.6); on(this.front, 2.5, -24.2); on(this.back, -1.9, -24.2);
     on(this.sleeve, -0.8, -30.2); this.cuff.lay(...this.hand()); on(this.hair[0], -0.9, -37.6); on(this.hair[1], -0.6, -36.6); on(this.hair[2], -1.4, -38.4); on(this.ribbon[0], -1.6, -40.8); on(this.ribbon[1], -1.4, -40.4); on(this.sash[0], -0.6, -23.8); on(this.sash[1], 0.6, -23.7);
+    // the robe falls to the blade: its front to where she stands, its back a little behind; what the air does to it is felt between, and along the blade
+    const c = cos(this.tilt), s = sin(this.tilt), to = (l, x, y) => { const X = x * c - y * s - l.x[l.n], Y = x * s + y * c - l.y[l.n]; for (let j = 1; j <= l.n; j++) { const e = (j / l.n) ** 1.4; l.x[j] += X * e; l.y[j] += Y * e; } };
+    to(this.front, 4.4 + 0.5 * drift(this.t * 0.5, this.k + 2), 0.1); to(this.back, -8.4 + 1.3 * drift(this.t * 0.42, this.k + 6), 0.3); const { back } = this, m = Math.round(back.n * 0.6); this.train.lay(back.x[m] + 2.2, back.y[m] + 1);
   }
 
   /** @param {CanvasRenderingContext2D} c with the feet at (0, 0) @param {boolean} small only what can be seen when it is small */
   draw(c, small = false) {
     const { front, back } = this, was = c.globalAlpha, fill = (style, path, a = 1) => { c.globalAlpha = was * a; c.fillStyle = style; c.beginPath(); path(); c.closePath(); c.fill(); }, length = (l, style, wide, up = 0.5, a = 1, curl = 0, round = 0) => fill(style, () => { const [p, q] = sides(l, wide, up, curl, this.t), n = l.n, e = round / (l.long / n), dx = (l.x[n] - l.x[n - 1]) * e, dy = (l.y[n] - l.y[n - 1]) * e; through(c, p, true); if (round) c.bezierCurveTo(p.at(-2) + dx * 0.7, p.at(-1) + dy * 0.7, q[0] + dx * 1.6, q[1] + dy * 1.6, q[0], q[1]); through(c, q); }, a), body = (f) => { c.save(); c.rotate(this.lean); f(); c.restore(); };
     c.lineCap = c.lineJoin = 'round';
-    // the scarf, far out behind
-    this.scarf.forEach((l, i) => length(l, along(c, l, ['#f0826a', '#ffc79a', '#ffe3a600']), (s) => (small ? 2.4 : 1.8) * (0.55 + 0.6 * sin(PI * Math.min(1, s * 1.1)) + 0.16 * sin(s * 7 + this.t * 0.4 + i)), 0.5, 0.95));
+    const scarf = (i) => { const l = this.scarf[i]; length(l, along(c, l, ['#e2604a', '#f0826a', '#ffc79a', '#ffe3a600']), (s) => (small ? 2.4 : 1.8) * (0.6 + 0.55 * sin(PI * Math.min(1, s * 1.1)) + 0.16 * sin(s * 7 + this.t * 0.4 + i)), 0.5, 0.95); };
+    // the sword
+    c.save(); c.rotate(this.tilt); c.globalAlpha = was;
+    c.fillStyle = shade(c, -17, 0, 36, 0, ['#9fd8e6', '#ffffff', '#fff3c4']); c.beginPath(); c.moveTo(-17, -1.1); c.lineTo(27, -0.8); c.lineTo(36, 0.3); c.lineTo(27, 1.2); c.lineTo(-17, 1.2); c.closePath(); c.fill();
+    if (!small) { c.strokeStyle = '#5a9db8'; c.lineWidth = 0.3; c.globalAlpha = was * 0.7; c.beginPath(); c.moveTo(-16, 0.1); c.lineTo(33, 0.3); c.stroke(); c.globalAlpha = was; }
+    for (const [w, k, x0, y0, x1, y1] of [[1.9, '#ffd98a', -17, -2.6, -17, 2.8], [1.9, '#2f7f86', -18.6, 0, -24.6, 0.2]]) { c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
+    c.restore(); c.globalAlpha = was;
     // the thin outer robe
-    length(this.veil[0], along(c, this.veil[0], ['#8fe0cd', '#7f9fe6', '#b48fe650']), (s) => 5 + 13 * s * (1 - s ** 2.2) * 1.5 - 4.6 * s ** 4, 0.4, 0.8, 0.35);
-    length(this.veil[1], along(c, this.veil[1], ['#a5ead8', '#86b4ea', '#9d8fe6a0']), (s) => 5.5 + 12 * s * (1 - s ** 2.4) * 1.5 - 5 * s ** 4, 0.45, 0.8, 0.35);
-    // the robe: from the waist down between its front and its back; its hem hangs in folds
-    const between = (f, s) => { const a = s * front.n, b = s * back.n, i = Math.min(front.n - 1, Math.floor(a)), j = Math.min(back.n - 1, Math.floor(b)), p = a - i, q = b - j, X = front.x[i] + (front.x[i + 1] - front.x[i]) * p, Y = front.y[i] + (front.y[i + 1] - front.y[i]) * p, U = back.x[j] + (back.x[j + 1] - back.x[j]) * q, V = back.y[j] + (back.y[j + 1] - back.y[j]) * q, fold = s * s * f * (1 - f) * 4; return [X + (U - X) * f + fold * 0.7 * sin(f * 9 + this.t * 0.4), Y + (V - Y) * f + fold * (1.7 + 0.6 * sin(f * 11 - this.t * 0.5))]; };
-    const edge = (f) => { const out = []; for (let i = 0; i <= 8; i++) out.push(...between(f, i / 8)); return out; }, hem = []; for (let i = 0; i <= 10; i++) hem.push(...between(i / 10, 1));
+    length(this.veil[0], along(c, this.veil[0], ['#8fe0cd', '#7f9fe6', '#b48fe650']), (s) => 5 + 13 * s * (1 - s ** 2.2) * 1.5 - 2.2 * s ** 4, 0.4, 0.8, 0.35, 2.4);
+    length(this.veil[1], along(c, this.veil[1], ['#a5ead8', '#86b4ea', '#9d8fe6a0']), (s) => 5.5 + 12 * s * (1 - s ** 2.4) * 1.5 - 2.6 * s ** 4, 0.45, 0.8, 0.35, 2.4);
+    // a part of it that the wind carries back over the blade and the hilt
+    length(this.train, along(c, this.train, ['#d3efe9', '#a6d6de', '#7fb4d8', '#8fa6e2b0']), (s) => 4.6 + 5.4 * sin(PI * Math.min(1, s * 0.95)) * (1 - s * 0.45) - 2.6 * s ** 4, 0.42, 1, 0.3, 2.2); if (!small) for (const f of [0.4, -0.3]) { const [p] = sides(this.train, (s) => f * (4.6 + 5.4 * sin(PI * Math.min(1, s * 0.95)) * (1 - s * 0.45) - 2.6 * s ** 4), 0.42, 0.3, this.t); c.globalAlpha = was * 0.4; c.strokeStyle = '#4f8fb8'; c.lineWidth = 0.4; c.beginPath(); through(c, p.slice(4, -2), true); c.stroke(); c.globalAlpha = was; }
+    // the robe: from the waist down between its front and its back, over a knee that gives a little, down to the blade where she stands; its hem lies there in folds
+    const between = (f, s) => { const a = s * front.n, b = s * back.n, i = Math.min(front.n - 1, Math.floor(a)), j = Math.min(back.n - 1, Math.floor(b)), p = a - i, q = b - j, X = front.x[i] + (front.x[i + 1] - front.x[i]) * p, Y = front.y[i] + (front.y[i + 1] - front.y[i]) * p, U = back.x[j] + (back.x[j + 1] - back.x[j]) * q, V = back.y[j] + (back.y[j + 1] - back.y[j]) * q, fold = s * s * f * (1 - f) * 4, knee = 1.5 * Math.exp(-(((s - 0.46) / 0.24) ** 2)) * (1 - f) ** 1.6, lie = Math.max(0, (s - 0.8) / 0.2) ** 2; return [X + (U - X) * f + knee + (0.6 * (1 - 2 * f) + 0.5 * sin(f * 13 + this.t * 0.4)) * lie + fold * 0.4 * sin(f * 9 + this.t * 0.4), Y + (V - Y) * f + (0.35 + 0.62 * sin(f * 15.5 - this.t * 0.45) * sin(PI * Math.min(1, f * 1.15 + 0.08))) * lie]; };
+    const edge = (f) => { const out = []; for (let i = 0; i <= 8; i++) out.push(...between(f, i / 8)); return out; }, hem = []; for (let i = 0; i <= 18; i++) hem.push(...between(i / 18, 1));
     const up = edge(1), rev = []; for (let i = up.length - 2; i >= 0; i -= 2) rev.push(up[i], up[i + 1]);
     const [wx, wy] = this.at(0, -24), [fx, fy] = between(0.35, 1);
     fill(shade(c, wx, wy, fx, fy, ['#ffffff', '#dcf5ec', '#86c9d4']), () => { through(c, edge(0), true); through(c, hem); through(c, rev); });
     body(() => fill(shade(c, 0, -33, 0, -23.6, ['#ffffff', '#f4fff9']), () => { c.moveTo(1.9, -33); c.bezierCurveTo(3.6, -32, 3.9, -30, 3.5, -27.6); c.bezierCurveTo(3.2, -26, 2.5, -25, 2.6, -23.6); c.lineTo(-1.95, -23.6); c.bezierCurveTo(-2, -26, -2.6, -29, -2.2, -31.4); c.bezierCurveTo(-1.4, -32.4, -0.6, -33, 0.2, -33.2); }));
-    if (!small) { c.globalAlpha = was * 0.42; c.strokeStyle = '#3f8f9f'; c.lineWidth = 0.42; c.setLineDash([1.7, 1.3]); for (const f of [0.22, 0.5, 0.78]) { c.beginPath(); through(c, edge(f).slice(2), true); c.stroke(); } c.setLineDash([]); }
+    if (!small) for (const [f, w, a] of [[0.13, 0.1, 0.5], [0.4, 0.13, 0.62], [0.7, 0.12, 0.5]]) { const one = edge(f).slice(4), two = []; for (let i = 8; i >= 2; i--) two.push(...between(f + w * ((i - 2) / 6) ** 1.3, i / 8)); fill(shade(c, one[0], one[1], one.at(-2), one.at(-1), ['#4f9fb400', '#4f9fb4']), () => { through(c, one, true); through(c, two); }, a); } // folds: they begin at the waist as nothing and open to the hem
     // the far sleeve, in the wind behind her
     { const l = this.sleeve, wide = (s) => 3 + 1.2 * s + 9.6 * s * s - 4.6 * s ** 5; length(l, along(c, l, ['#fbfffc', '#bfeee2', '#7fb0e8']), wide, 0.36, 0.97, 0.22, 3.6);
       if (!small) for (const [f, a, k] of [[0.94, 0.55, '#ffffff'], [0.45, 0.3, '#5a97c8'], [-0.25, 0.3, '#5a97c8']]) { c.globalAlpha = was * a; c.strokeStyle = k; c.lineWidth = f > 0.9 ? 0.6 : 0.4; const [p] = sides(l, (s) => wide(s) * f, 0.36, 0.22, this.t); c.beginPath(); through(c, f > 0.9 ? p : p.slice(6), true); c.stroke(); } }
+    scarf(1); // one from her belt
     // the near arm, held before her, and what falls from it
     const [hx, hy] = this.hand(), [sx, sy] = this.at(1.6, -31.6), [ex, ey] = this.at(1.2, -27.4), l = this.cuff, [p, q] = sides(l, (s) => 2.6 + 6.4 * s - 3 * s ** 3, 0.16, 0.12, this.t), ux = (l.x[l.n] - l.x[l.n - 1]) * 0.8, uy = (l.y[l.n] - l.y[l.n - 1]) * 0.8;
     fill(shade(c, sx, sy, this.cuff.x[this.cuff.n], this.cuff.y[this.cuff.n], ['#ffffff', '#cdf2e7', '#84bfe0']), () => { c.moveTo(sx, sy); c.quadraticCurveTo((sx + hx) / 2 + 1, (sy + hy) / 2 - 1.2, hx + 0.6, hy - 0.8); through(c, p); c.bezierCurveTo(p.at(-2) + ux, p.at(-1) + uy, q[0] + ux, q[1] + uy, q[0], q[1]); through(c, q.slice(0, -6)); c.quadraticCurveTo((ex + hx) / 2 - 0.4, (ey + hy) / 2 + 4.4, ex, ey); });
-    c.globalAlpha = was; c.fillStyle = SKIN; c.beginPath(); c.ellipse(hx + 1, hy - 0.5, 1.15, 0.7, -0.4, 0, TAU); c.fill();
+    c.globalAlpha = was; c.fillStyle = SKIN; c.save(); c.translate(hx + 0.45, hy - 0.3); c.rotate(-0.24); c.beginPath(); c.moveTo(-0.3, -0.75); c.bezierCurveTo(0.5, -0.85, 0.9, -0.85, 1.3, -0.72); c.bezierCurveTo(2.2, -0.62, 3, -0.3, 3.2, -0.02); c.bezierCurveTo(3.25, 0.2, 2.9, 0.24, 2.6, 0.18); c.bezierCurveTo(2, 0.32, 1.5, 0.5, 0.9, 0.62); c.bezierCurveTo(0.4, 0.7, 0, 0.6, -0.3, 0.5); c.closePath(); c.fill(); c.beginPath(); c.moveTo(0.5, -0.7); c.bezierCurveTo(0.9, -1.35, 1.5, -1.62, 1.9, -1.5); c.bezierCurveTo(2.15, -1.35, 1.95, -1.1, 1.65, -0.95); c.bezierCurveTo(1.5, -0.8, 1.4, -0.5, 1.2, -0.4); c.closePath(); c.fill(); c.restore(); // her hand, open, the thumb up
     // the sash and its ends
     for (const l of this.sash) length(l, '#e2604a', (s) => (small ? 1.6 : 1.1) * (0.8 + 0.5 * s - 0.6 * s ** 5));
     body(() => {
@@ -642,17 +654,14 @@ class Figure {
     // her hair: three lengths, one mass at the head
     length(this.hair[2], HAIR, (s) => 1.6 * (1 - s) + 0.2); length(this.hair[1], '#122744', (s) => 3 * (1 - s ** 1.6) + 0.25); length(this.hair[0], along(c, this.hair[0], [HAIR, '#15294a', '#24507c']), (s) => 3.3 + 1.6 * sin(PI * Math.min(1, s * 1.5)) * (1 - s) - 3.1 * s ** 1.7);
     if (!small) { c.globalAlpha = was * 0.35; c.strokeStyle = '#8fc6e6'; c.lineWidth = 0.4; const [g] = sides(this.hair[0], (s) => 1.7 * (1 - s)); c.beginPath(); through(c, g.slice(4, -4), true); c.stroke(); c.globalAlpha = was; }
+    // the other lies over her shoulder and goes out over her hair
+    scarf(0); body(() => fill('#e2604a', () => { c.moveTo(-1.5, -33.1); c.bezierCurveTo(0.4, -33.6, 1.8, -33, 2.9, -31.3); c.bezierCurveTo(3.5, -30, 3.4, -28.8, 2.9, -27.7); c.bezierCurveTo(2.3, -28.2, 1.9, -29.2, 1.3, -30.2); c.bezierCurveTo(0.6, -31.2, -0.4, -31.5, -1.4, -31.3); })); c.globalAlpha = was;
     body(() => {
       c.fillStyle = HAIR; c.beginPath(); c.moveTo(2.5, -38.9); c.bezierCurveTo(1.7, -40.7, -1.7, -40.6, -2.1, -37.6); c.bezierCurveTo(-2.3, -36, -2.2, -34.4, -1.4, -33.2); c.bezierCurveTo(0.2, -33.9, 0.5, -36, 0.75, -37.4); c.bezierCurveTo(1.1, -38.4, 1.8, -38.6, 2.5, -38.9); c.closePath(); c.fill();
       c.beginPath(); c.ellipse(-0.4, -41.2, 1.5, 1.7, -0.3, 0, TAU); c.fill(); c.strokeStyle = '#ffd98a'; c.lineWidth = small ? 0.9 : 0.6; c.beginPath(); c.moveTo(-2.8, -41.4); c.lineTo(2.2, -40.8); c.stroke();
     });
     for (const l of this.ribbon) length(l, '#fff0d0', (s) => (small ? 1.2 : 0.85) * (1.05 - s ** 1.5), 0.5, 0.9);
-    // the sword
-    c.save(); c.rotate(this.tilt); c.globalAlpha = was;
-    c.fillStyle = shade(c, -17, 0, 36, 0, ['#9fd8e6', '#ffffff', '#fff3c4']); c.beginPath(); c.moveTo(-17, -1.1); c.lineTo(27, -0.8); c.lineTo(36, 0.3); c.lineTo(27, 1.2); c.lineTo(-17, 1.2); c.closePath(); c.fill();
-    if (!small) { c.strokeStyle = '#5a9db8'; c.lineWidth = 0.3; c.globalAlpha = was * 0.7; c.beginPath(); c.moveTo(-16, 0.1); c.lineTo(33, 0.3); c.stroke(); c.globalAlpha = was; }
-    for (const [w, k, x0, y0, x1, y1] of [[1.9, '#ffd98a', -17, -2.6, -17, 2.8], [1.9, '#2f7f86', -18.6, 0, -24.6, 0.2]]) { c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
-    c.restore(); c.globalAlpha = was;
+    c.globalAlpha = was;
   }
 }
 
@@ -730,6 +739,13 @@ const spot = (p) => { const [x, y] = see(p); return [x, y]; };
 const SHIP = Object.freeze({ box: [-184, -84, 164, 58], engines: [58, -58].map((x) => [...spot([x, 12, -80]), 17 * cos(TURN), 17]), tips: [spot([-134, 11, -66]), spot([134, 11, -66])], bridge: spot([0, 49.2, 7.5]), hatch: spot([0, 26, -61]), ground: spot([-20, FLOOR, 0])[1], mid: 0 });
 
 const path = (c, p) => { c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+/** An engine as one looks into it: the lip, bright above; the throat, that goes in; a wheel of blades; the cone in its middle. */
+function nozzle(c, x, y, rx, ry, colour) {
+  const round = (k, l, dy = 0) => { c.fillStyle = colour(l); c.beginPath(); c.ellipse(x, y + dy * ry, rx * k, ry * k, 0, 0, 2 * Math.PI); c.fill(); };
+  round(1.2, 0.62); round(1.15, 0.4, 0.03); round(1.04, 0.16); round(0.98, 0.26, 0.05); round(0.9, 0.08);
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * 2 * Math.PI, b = a + 0.26, C = Math.cos, S = Math.sin; c.fillStyle = colour(S(a) < 0 ? 0.34 : 0.24); c.beginPath(); c.moveTo(x + rx * 0.24 * C(a), y + ry * 0.24 * S(a)); c.lineTo(x + rx * 0.84 * C(a + 0.12), y + ry * 0.84 * S(a + 0.12)); c.lineTo(x + rx * 0.84 * C(b + 0.12), y + ry * 0.84 * S(b + 0.12)); c.closePath(); c.fill(); }
+  round(0.3, 0.12); round(0.25, 0.46, -0.02); round(0.12, 0.7, -0.06);
+}
 /** All of it; `colour(light)` gives a side its colour, by how much light it gets (0…1). */
 function drawShip(c, colour, small = false) {
   c.lineJoin = 'round';
@@ -738,7 +754,7 @@ function drawShip(c, colour, small = false) {
   const quad = (q, s) => { c.fillStyle = s; path(c, q.map(see)); c.fill(); };
   quad([[-17, 24, -60.5], [17, 24, -60.5], [21, -8, -60.5], [-21, -8, -60.5]], colour(0.1)); for (let y = 19; y > -8; y -= 5) quad([[-17.6 - (19 - y) * 0.11, y, -60.6], [17.6 + (19 - y) * 0.11, y, -60.6], [17.7 + (19 - y) * 0.11, y - 1, -60.6], [-17.7 - (19 - y) * 0.11, y - 1, -60.6]], colour(0.3));
   quad([[-12, 51.5, 7.5], [12, 51.5, 7.5], [15.5, 47, 7.5], [-15.5, 47, 7.5]], colour(0));
-  for (const [x, y, rx, ry] of SHIP.engines) for (const [k, l] of [[1.2, 0.5], [1.06, 0.02], [0.72, 0.16], [0.6, 0]]) { c.fillStyle = colour(l); c.beginPath(); c.ellipse(x, y, rx * k, ry * k, 0, 0, 2 * Math.PI); c.fill(); }
+  for (const [x, y, rx, ry] of SHIP.engines) nozzle(c, x, y, rx, ry, colour);
 }
 /** Only its outline, on the sides from which light comes: [colour, from the left (-1) or the right (1)]. */
 function drawRim(c, lights, wide = 1.5) {
@@ -747,7 +763,829 @@ function drawRim(c, lights, wide = 1.5) {
   for (const [colour, side] of lights) { const [s, q] = make(); q.drawImage(body, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = colour; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'destination-out'; q.drawImage(body, -side * wide * k, wide * 0.8 * k); c.drawImage(s, l, u, W / k, H / k); }
 }
 
-return { SHIP, drawShip, drawRim };
+/**
+ * The craft as it flies: from any side. `turn`: how far its nose is turned from straight ahead of us to the left; `down`: how far one looks down on it (less than 0: up at it); `roll`: how it leans; `gear`: 1 its legs are out, 0 in.
+ * @returns {{faces: {p: number[][], n: number[], d: number}[], spot: (p: number[]) => number[], engines: number[][], behind: number}} sides from far to near; where a point is; its engines; how much one sees into them, 0–1
+ */
+function pose({ turn = TURN, down = DOWN, roll = 0, gear = 1 }) {
+  const ct = cos(turn), st = sin(turn), cd = cos(down), sd = sin(down), cr = cos(roll), sr = sin(roll);
+  const eye = ([x0, y0, z]) => { const x = x0 * cr - y0 * sr, y = x0 * sr + y0 * cr, X = x * ct - z * st, d = x * st + z * ct, k = 1 / (1 + (d * cd - y * sd) / 1100); return [X * k, -(y * cd + d * sd) * k, d * cd - y * sd]; };
+  const legs = new Set(LEGS), faces = []; PARTS.forEach((part, i) => { const up = legs.has(i) ? (1 - gear) * 30 : 0; /* the foot comes up, the leg slides into the body above it */ if (up > 28) return; for (const f of part) { const q = up ? f.map(([x, y, z]) => [x, y < -6 ? y + up : y, z]) : f,  p = q.map(eye), area = p.reduce((s, [x, y], j) => { const [X, Y] = p[(j + 1) % p.length]; return s + x * Y - X * y; }, 0); if (area <= 0) continue; const [a, b, c] = q, u = b.map((v, j) => v - a[j]), v = c.map((w, j) => w - a[j]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1, nx = n[0] / l, ny = n[1] / l, nz = n[2] / l, rx = nx * cr - ny * sr, ry = nx * sr + ny * cr; faces.push({ p, n: [rx * ct - nz * st, ry, rx * st + nz * ct], d: p.reduce((s, w) => s + w[2], 0) / p.length, part: i }); } });
+  // which part covers which: they stand beside each other, so what is nearer to us is what is on our side
+  const left = cr * st * cd - sr * sd > 0, above = sr * st * cd + cr * sd > 0, [far, near] = left ? [[4, 5, 6, 7], [14, 15, 16, 17]] : [[16, 17, 15, 14], [7, 6, 4, 5]], [legFar, legNear] = left ? [[8, 9], [12, 13]] : [[12, 13], [8, 9]];
+  const order = above ? [0, 1, 2, 3, ...far, ...legFar, 10, 11, ...legNear, ...near] : [...far, 11, 10, 0, 1, 2, 3, ...legFar, ...legNear, ...near], rank = order.reduce((m, q, i) => { m[q] = i; return m; }, []); faces.sort((a, b) => rank[a.part] - rank[b.part] || b.d - a.d);
+  return { faces, spot: eye, engines: [58, -58].map((x) => [x, 12, -80]), behind: Math.max(0, ct * cd) / (cos(TURN) * cos(DOWN)) };
+}
+/** Which of PARTS are legs. */
+const LEGS = [0, 1, 2, 3, 8, 9, 12, 13];
+/** That, on a canvas; `colour(light, side)`: the light on a side, and whether it looks to the left (-1) or the right (1); `rims`: [colour, from the left (-1) or the right (1)], as drawRim() has them, so strong. */
+function drawPose(c, { faces, engines, spot, behind }, colour, rims = [], strong = 1, wide = 1.5) {
+  // the whole of it first, so that nothing shows between two sides
+  const all = new Path2D(); for (const { p } of faces) { p.forEach(([x, y], i) => (i ? all.lineTo(x, y) : all.moveTo(x, y))); all.closePath(); } c.fillStyle = colour(0.3, 0); c.fill(all);
+  for (const { p, n } of faces) { const q = colour(Math.min(1, Math.max(0, 0.27 + 0.4 * Math.max(-0.5, n[1]) - 0.16 * n[0])), n[0]); c.fillStyle = q; c.strokeStyle = q; c.lineWidth = 0.6; path(c, p); c.fill(); c.stroke(); }
+  if (behind > 0.02) for (const e of engines) { const [x, y] = spot(e), k = 17, flat = behind * cos(TURN); nozzle(c, x, y, k * flat, k, (l) => colour(l, 0)); }
+  const open = Math.min(1, Math.max(0, (behind - 0.45) / 0.4)); if (open > 0) { c.globalAlpha = open; const quad = (q, s) => { c.fillStyle = s; path(c, q.map(spot)); c.fill(); }; quad([[-17, 24, -60.5], [17, 24, -60.5], [21, -8, -60.5], [-21, -8, -60.5]], colour(0.1, 0)); for (let y = 19; y > -8; y -= 5) quad([[-17.6 - (19 - y) * 0.11, y, -60.6], [17.6 + (19 - y) * 0.11, y, -60.6], [17.7 + (19 - y) * 0.11, y - 1, -60.6], [-17.7 - (19 - y) * 0.11, y - 1, -60.6]], colour(0.3, 0)); quad([[-12, 51.5, 7.5], [12, 51.5, 7.5], [15.5, 47, 7.5], [-15.5, 47, 7.5]], colour(0, 0)); c.globalAlpha = 1; }
+  if (!rims.length) return;
+  // the light on its outline: the whole of it, less the whole of it a little aside; one sheet is kept for that
+  const half = 0.6, width = Math.ceil(c.canvas.width * half), height = Math.ceil(c.canvas.height * half), t = c.getTransform(), m = [t.a * half, t.b * half, t.c * half, t.d * half, t.e * half, t.f * half];
+  sheet ||= document.createElement('canvas'); if (sheet.width !== width || sheet.height !== height) Object.assign(sheet, { width, height }); const b = sheet.getContext('2d', { willReadFrequently: true });
+  for (const [paint, side] of rims) { b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, width, height); b.setTransform(...m); b.fillStyle = paint; b.fill(all); b.globalCompositeOperation = 'destination-out'; b.translate(-side * wide, wide * 0.8); b.fill(all); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = strong; c.drawImage(sheet, 0, 0, width / half, height / half); c.restore(); }
+}
+let sheet = null;
+
+/** A side with 0.3 more all round, as a line round it would add, so that nothing shows between two of them. */
+const wider = (p, by = 0.3) => p.map(([x, y], i) => {
+  const n = p.length, a = p[(i + n - 1) % n], b = p[(i + 1) % n]; let ux = x - a[0], uy = y - a[1], vx = b[0] - x, vy = b[1] - y; const l = Math.hypot(ux, uy) || 1, m = Math.hypot(vx, vy) || 1; ux /= l; uy /= l; vx /= m; vy /= m;
+  const k = by / Math.max(0.35, 1 + ux * vx + uy * vy); return [x + (uy + vy) * k, y - (ux + vx) * k];
+});
+/** Four corners as the painter takes a flat piece (painter.js `plane`): its middle and half its sides, receding; null: it has none. */
+function quad([a, b, c, d]) {
+  const x1 = b[0] - c[0], y1 = b[1] - c[1], x2 = d[0] - c[0], y2 = d[1] - c[1], sx = a[0] - b[0] + c[0] - d[0], sy = a[1] - b[1] + c[1] - d[1], D = x1 * y2 - x2 * y1; if (Math.abs(D) < 1e-6) return null;
+  const g = (sx * y2 - x2 * sy) / D, h = (x1 * sy - sx * y1) / D; if (Math.min(1 + g, 1 + h, 1 + g + h) < 1e-3) return null;
+  const ax = b[0] - a[0] + g * b[0], ay = b[1] - a[1] + g * b[1], bx = d[0] - a[0] + h * d[0], by = d[1] - a[1] + h * d[1]; return [[a[0] + (ax + bx) / 2, a[1] + (ay + by) / 2, 1 + (g + h) / 2], [ax / 2, ay / 2, g / 2], [bx / 2, by / 2, h / 2]];
+}
+/** A side as pieces with four corners each. */
+function quads(p) {
+  const all = []; for (let i = 1; i + 2 < p.length; i += 2) { const four = [p[0], p[i], p[i + 1], p[i + 2]], q = quad(four); if (q) { all.push(q); continue; } const [a, b, c, d] = four, big = (x, y, z) => Math.abs((y[0] - x[0]) * (z[1] - x[1]) - (z[0] - x[0]) * (y[1] - x[1])); /* seen from its edge and twisted: two triangles, the way that covers less */ for (const t of big(a, b, c) + big(a, c, d) <= big(a, b, d) + big(b, c, d) ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]]) { const m = [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3], h = t.map(([x, y], j) => [(x + t[(j + 1) % 3][0]) / 2, (y + t[(j + 1) % 3][1]) / 2]); t.forEach((v, j) => { const e = quad([v, h[j], m, h[(j + 2) % 3]]); if (e) all.push(e); }); } } return all;
+}
+const NOZZLE = 20.6; // half the picture of an engine, in the craft's own measure
+/** drawPose() by the card itself, for one that moves: nothing is painted and handed over, whatever way it is turned. Its body goes into the layer `name`, the light on its outline, from the left and from the right, into the two halves of `name` + ' rim'.
+ *  @param {{box: number[], u: number, full: number, sharp: number, colour: (v: number, n: number) => number[], body: number[], steel: (v: number) => string, rims: [number[], number][], wide?: number}} o box: the part of its picture that is kept; u: how many pixels one of its measures gets at least now, full: at its nearest, sharp: the same for its engines, one picture for all; colour: of a side, 0–1; body: what its bare metal (`steel`) is tinted with */
+function pourPose(p, name, { faces, engines, spot, behind }, { box: [l, t, r, d], u, full, sharp, colour, body, steel, rims, wide = 1.5 }) {
+  const { w } = p, W = r - l, H = d - t, s = w / W, hx = w / 2, hy = (H * s) / 2, dy = p.dy, at = ([x, y]) => [(x - l) * s, (y - t) * s], flat = (four, c, al = 1) => { for (const [M, A, B] of quads(four)) p.plane(null, M, A, B, undefined, al, c); };
+  // a sheet for all of the way would be too fine for one far off, and a new one for every size too many: by halves of halves
+  let k = (full * W) / w; while (k * 0.7071 > (u * W) / w) k *= 0.7071; p.dy = 0;
+  mouth(p, sharp, steel);
+  p.into(name, 0, H * s, k); for (const { p: q, n } of faces) flat(wider(q).map(at), colour(min1(0.27 + 0.4 * Math.max(-0.5, n[1]) - 0.16 * n[0]), n[0]));
+  if (behind > 0.02) for (const e of engines) { const [x, y] = at(spot(e)); p.plane('dk nozzle', [x, y, 1], [NOZZLE * s * behind * cos(TURN), 0, 0], [0, NOZZLE * s, 0], undefined, 1, body); }
+  const open = min1((behind - 0.45) / 0.4); if (open > 0) { const back = (q, v) => flat(q.map((e) => at(spot(e))), colour(v, 0), open); back([[-17, 24, -60.5], [17, 24, -60.5], [21, -8, -60.5], [-21, -8, -60.5]], 0.1); for (let y = 19; y > -8; y -= 5) { const e = 17.6 + (19 - y) * 0.11; back([[-e, y, -60.6], [e, y, -60.6], [e + 0.1, y - 1, -60.6], [-e - 0.1, y - 1, -60.6]], 0.3); } back([[-12, 51.5, 7.5], [12, 51.5, 7.5], [15.5, 47, 7.5], [-15.5, 47, 7.5]], 0); }
+  // the light on its outline: the whole of it, less the whole of it a little aside
+  p.into(`${name} rim`, 0, hy, k); rims.forEach(([c, side], i) => { const x = hx * (i + 0.5); p.plane(null, [x, hy / 2, 1], [hx / 2, 0, 0], [0, hy / 2, 0], undefined, 1, c); p.stencil(name, x, hy / 2, hx / 2, hy / 2); p.carve(name, x - side * wide * s * 0.5, hy / 2 + wide * 0.8 * s * 0.5, hx / 2, hy / 2); });
+  p.out(); p.dy = dy;
+}
+const mouth = (p, sharp, steel) => p.layer('dk nozzle', 2 * NOZZLE * sharp, 2 * NOZZLE * sharp, sharp.toFixed(3), (c) => { c.scale(sharp, sharp); c.translate(NOZZLE, NOZZLE); nozzle(c, 0, 0, 17, 17, steel); });
+/** The sheet of pourPose() at its largest, made ahead of time: its body (0), or its outline and the picture of an engine (1). */
+function makeRoom(p, name, [l, t, r, d], full, half, steel) { if (half) mouth(p, full, steel); const { w } = p, H = ((d - t) * w) / (r - l), dy = p.dy; p.dy = 0; p.into(half ? `${name} rim` : name, 0, half ? H / 2 : H, (full * (r - l)) / w); p.plane(null, [1, 1, 1], [1, 0, 0], [0, 1, 0], undefined, 0.01, [0, 0, 0]); p.out(); p.dy = dy; }
+const min1 = (v) => Math.min(1, Math.max(0, v));
+
+return { SHIP, drawShip, drawRim, pose, drawPose, quad, quads, pourPose, makeRoom };
+})();
+
+// ──────────── window/js/city.js ────────────
+AmbientLib['city'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+
+
+const { sin, cos, max, min, floor, PI } = Math, TAU = PI * 2;
+const chance = (n) => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); }, smooth = (x) => { const c = min(1, max(0, x)); return c * c * (3 - 2 * c); };
+/** What a tower can look like: half its width at the ground, its sides and roof as points [x, y] from the left foot over the roof to the right one (y up, for one 100 high), and where its highest place is. */
+const SHAPES = {
+  slab: { half: 24, p: [[-24, 0], [-24, 92], [-16, 100], [24, 100], [24, 0]], top: [4, 100] },
+  step: { half: 32, p: [[-32, 0], [-32, 48], [-22, 48], [-22, 74], [-12, 74], [-12, 100], [12, 100], [12, 80], [22, 80], [22, 58], [32, 58], [32, 0]], top: [0, 100] },
+  wedge: { half: 24, p: [[-24, 0], [-24, 74], [24, 100], [24, 0]], top: [12, 93.5] },
+  dome: { half: 26, p: [[-26, 0], [-26, 82], [-24, 89], [-18, 95], [-9, 99], [0, 100], [9, 99], [18, 95], [24, 89], [26, 82], [26, 0]], top: [0, 100] },
+  twin: { half: 36, p: [[-36, 0], [-36, 100], [-14, 100], [-14, 66], [12, 66], [12, 88], [36, 88], [36, 0], [12, 0], [12, 54], [-14, 54], [-14, 0]], top: [-25, 100] },
+  spire: { half: 17, p: [[-17, 0], [-12, 60], [-15, 62], [-15, 67], [-9, 69], [-5, 88], [0, 100], [5, 88], [9, 69], [15, 67], [15, 62], [12, 60], [17, 0]], top: [0, 100] },
+  blocks: { half: 29, p: [[-22, 0], [-22, 30], [-29, 30], [-29, 58], [-16, 58], [-16, 82], [-21, 82], [-21, 100], [12, 100], [12, 76], [26, 76], [26, 44], [18, 44], [18, 0]], top: [-5, 100] },
+  prow: { half: 25, p: [[-25, 0], [-25, 84], [0, 100], [25, 84], [25, 0]], top: [0, 99] },
+};
+const WINDOWS = ['#ffd8a0', '#9fdcf4', '#ff9ac8', '#a8f0c8', '#c8b0ff', '#ffb26c'];
+/** The far row and the near one: [shape, where across the window, how high (of the space over the ground), how wide, wall, wall below, how it is lit, the colour of its light, an edge in neon]. */
+const FAR = [['slab', 0.02, 0.60, 1.5, '#232f78', '#1c2560', 'dots', 1], ['dome', 0.105, 0.74, 1.35, '#2c2a74', '#211f5a', 'bands', 4], ['wedge', 0.20, 0.58, 1.5, '#1f3a72', '#1a2a58', 'dots', 0], ['spire', 0.285, 0.93, 1.5, '#2a3486', '#1e2766', 'floors', 1, '#5ad0f0'], ['twin', 0.385, 0.70, 1.2, '#34296e', '#261f56', 'dots', 2], ['step', 0.475, 0.80, 1.35, '#1d3c70', '#182c56', 'fins', 0], ['prow', 0.565, 0.60, 1.3, '#2b2c78', '#1f2160', 'dots', 3], ['slab', 0.635, 0.95, 1.05, '#272f80', '#1c2464', 'floors', 5], ['blocks', 0.72, 0.68, 1.3, '#38286a', '#291e52', 'dots', 1], ['dome', 0.80, 0.56, 1.3, '#1c3e6c', '#182c54', 'bands', 0], ['wedge', 0.875, 0.84, 1.35, '#2c2f7e', '#202362', 'fins', 4], ['step', 0.965, 0.74, 1.35, '#31296e', '#241f56', 'dots', 0]];
+const NEAR = [['blocks', 0.045, 0.50, 1.25, '#3a1f52', '#26163c', 'dots', 0, '#ff6ab4'], ['prow', 0.13, 0.38, 1.0, '#123c50', '#0e2a3c', 'floors', 1], ['step', 0.225, 0.47, 1.05, '#172052', '#111840', 'dots', 5], ['dome', 0.32, 0.33, 1.05, '#43203c', '#2c1630', 'bands', 2], ['slab', 0.415, 0.42, 1.0, '#14304e', '#10223c', 'fins', 3, '#58e0b4'], ['wedge', 0.51, 0.40, 1.05, '#2a1c52', '#1c143c', 'dots', 4], ['twin', 0.655, 0.45, 0.8, '#123a4a', '#0e2838', 'dots', 1], ['step', 0.77, 0.36, 0.95, '#3c1e44', '#281632', 'floors', 0], ['slab', 0.855, 0.52, 1.05, '#161f50', '#10163c', 'dots', 2, '#7a9aff'], ['blocks', 0.95, 0.44, 1.15, '#143648', '#0f2636', 'dots', 0]];
+
+/** Behind those: a row that stands between and above them, few windows; and the farthest, in the haze, of which one sees no more than how tall they are. */
+const MID = [['step', 0.0, 0.62, 1.7], ['slab', 0.062, 0.50, 1.5], ['prow', 0.15, 0.84, 1.35], ['blocks', 0.245, 0.68, 1.5], ['dome', 0.335, 0.80, 1.2], ['wedge', 0.43, 0.66, 1.7], ['twin', 0.522, 0.85, 1.15], ['step', 0.60, 0.70, 1.4], ['blocks', 0.685, 0.80, 1.3], ['slab', 0.762, 0.74, 1.3], ['dome', 0.838, 0.70, 1.2], ['spire', 0.92, 0.95, 1.9], ['prow', 0.985, 0.62, 1.4]].map((q, i) => [...q, ['#263a80', '#2a3478', '#22407c'][i % 3], '#3a3a80', 'few', i % 2 ? 1 : 0]);
+const HAZE = [['slab', 0.03, 0.74, 1.5], ['blocks', 0.095, 0.90, 1.1], ['dome', 0.18, 0.66, 1.5], ['step', 0.232, 0.97, 1.0], ['prow', 0.305, 0.72, 1.6], ['wedge', 0.375, 0.88, 1.2], ['twin', 0.445, 0.90, 1.0], ['slab', 0.495, 0.70, 1.5], ['spire', 0.565, 0.98, 1.7], ['blocks', 0.60, 0.80, 1.5], ['step', 0.72, 0.93, 1.1], ['prow', 0.80, 0.86, 1.1], ['wedge', 0.85, 0.72, 1.5], ['slab', 0.895, 0.90, 0.9], ['twin', 0.965, 0.80, 1.2]].map((q) => [...q, '#3a4088', '#5c4a90', 'none', 0]);
+
+/** Where each stands in a window: its middle, its foot, how wide and how high one unit is, where its roof is. */
+function plan(w, base, tall) { const of = (l, k) => l.map(([shape, x, high, wide, ...rest], i) => { const S = SHAPES[shape], u = wide * (tall / 330), v = (high * tall) / 100; return { shape, i, k, x: w * x, base, u, v, rest, top: base - S.top[1] * v, topX: w * x + S.top[0] * u }; }); return { far: of(FAR, 0), near: of(NEAR, 1), mid: of(MID, 2), haze: of(HAZE, 3) }; }
+
+function tower(c, q) {
+  const { shape, i, k, u, v, rest: [col, low, lit, hue, neon] } = q, S = SHAPES[shape], H = 100 * v, at = ([x, y]) => [x * u, -y * v], trace = () => { c.beginPath(); S.p.forEach((p, n) => (n ? c.lineTo(...at(p)) : c.moveTo(...at(p)))); c.closePath(); };
+  c.save(); c.translate(q.x, q.base); const g = c.createLinearGradient(0, -H, 0, 0); g.addColorStop(0, col); g.addColorStop(1, low); trace(); c.fillStyle = g; c.fill(); c.save(); trace(); c.clip(); c.fillStyle = k > 1 ? '#ffffff06' : '#ffffff0a'; c.fillRect(-S.half * u, -H, S.half * u * 0.7, H);
+  const seed = i * 31 + k * 400, light = WINDOWS[hue], a = k ? 0.9 : 0.62, half = S.half * u, step = k ? 6.4 : 7.6;
+  if (lit === 'dots') for (let y = 9, r = 0; y < H - 6; y += step, r++) for (let x = -half + 5, n = 0; x < half - 4; x += step * 0.86, n++) { const d = chance(seed + r * 12.9 + n * 7.3); if (d > (k ? 0.24 : 0.09)) continue; c.globalAlpha = a * (0.55 + 0.45 * chance(d * 91)); c.fillStyle = d < 0.03 ? WINDOWS[(hue + 2) % 6] : light; c.fillRect(x, -y - 3, 2.6, 3.4); }
+  if (lit === 'few') for (let y = 12, r = 0; y < H - 8; y += 8, r++) for (let x = -half + 6, n = 0; x < half - 5; x += 7, n++) { if (chance(seed + r * 12.9 + n * 7.3) > 0.045) continue; c.globalAlpha = 0.42; c.fillStyle = light; c.fillRect(x, -y - 3, 2.2, 2.8); }
+  if (lit === 'floors') for (let y = 10, r = 0; y < H - 8; y += step * 1.5, r++) { const d = chance(seed + r * 3.7); if (d > 0.55) continue; c.globalAlpha = a * (0.35 + 0.5 * chance(seed + r)); c.fillStyle = light; const x0 = -half + 4 + half * chance(seed + r * 5) * 0.9, W = half * (0.5 + 0.9 * chance(seed + r * 9)); c.fillRect(x0, -y - 2, min(W, half - 4 - x0), 2.6); }
+  if (lit === 'fins') for (let x = -half + 6, n = 0; x < half - 4; x += step * 1.35, n++) { c.globalAlpha = a * (0.22 + 0.5 * chance(seed + n * 2.3)); c.fillStyle = light; const y0 = H * (0.10 + 0.3 * chance(seed + n)), y1 = H * (0.62 + 0.3 * chance(seed + n * 4)); c.fillRect(x, -y1, 1.8, y1 - y0); }
+  if (lit === 'bands') for (let y = 16, r = 0; y < H - 4; y += 27, r++) { c.globalAlpha = a * (0.45 + 0.4 * chance(seed + r)); c.fillStyle = light; c.fillRect(-half, -y, half * 2, 1.9); for (let x = -half + 4, n = 0; x < half - 3; x += 7, n++) if (chance(seed + r * 17 + n) > 0.72) { c.globalAlpha = a * 0.7; c.fillRect(x, -y - 11, 3, 5); } }
+  c.restore(); if (neon) { c.save(); c.beginPath(); c.rect(-80 * u, -H - 30, 160 * u, H + 30 - q.base * 0.243); c.clip(); /* down to where the viaduct covers it */ c.strokeStyle = neon; c.lineJoin = 'round'; for (const [W, al] of [[7, 0.10], [3.6, 0.22], [1.5, 0.95]]) { c.globalAlpha = al; c.lineWidth = W; c.beginPath(); S.p.forEach((p, n) => (n ? c.lineTo(...at(p)) : c.moveTo(...at(p)))); c.stroke(); } c.restore(); }
+  if (shape !== 'spire' && i % 3 !== 1) { const [x, y] = at(S.top); c.fillStyle = col; c.fillRect(x - 1, y - (k === 1 ? 13 : 20), 2, (k === 1 ? 13 : 20) + 6); }
+  c.restore();
+}
+const paintCity = (c, list) => { for (const q of list) tower(c, q); };
+/** The rows behind, with the haze that stands between them: one strip, `w` wide, down to `base`. */
+function paintBack(c, P, w, base) {
+  const mist = (from, list) => { const g = c.createLinearGradient(0, base * from, 0, base); for (const [o, q] of list) g.addColorStop(o, q); c.fillStyle = g; c.fillRect(0, base * from, w, base * (1 - from)); };
+  mist(0.1, [[0, '#4a3a9000'], [0.6, '#5a3f9066'], [1, '#c0705a80']]); c.fillStyle = '#54468e'; c.fillRect(0, base * 0.52, w, base * 0.48); paintCity(c, P.haze);
+  mist(0.16, [[0, '#6a4a9c00'], [0.45, '#7a4a9c70'], [0.8, '#c06a6a78'], [1, '#e08a5a88']]); c.fillStyle = '#343a80'; c.fillRect(0, base * 0.62, w, base * 0.38); paintCity(c, P.mid);
+  mist(0.3, [[0, '#5a3f9000'], [0.5, '#6a408e5c'], [1, '#d07a5a70']]);
+}
+
+return { plan, paintCity, paintBack };
+})();
+
+// ──────────── window/js/kerb.js ────────────
+AmbientLib['kerb'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+
+
+const { sin, cos, floor, PI, hypot } = Math, TAU = PI * 2, chance = (n) => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); };
+const box = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); }, poly = (c, col, ...p) => { c.fillStyle = col; c.beginPath(); for (let i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i], p[i + 1]); c.closePath(); c.fill(); }, disc = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
+
+const round = (c, x0, x1, y0, y1) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#0c0e14b0'); g.addColorStop(0.35, '#0c0e1420'); g.addColorStop(0.6, '#0c0e1408'); g.addColorStop(1, '#0c0e14a0'); c.fillStyle = g; c.fillRect(x0, y0, x1 - x0, y1 - y0); };
+// ── bikes: nobody's name on them ──
+const line = (c, col, w, ...p) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i], p[i + 1]); c.stroke(); };
+const ring = (c, x, y, r) => { c.strokeStyle = '#0b1013'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.strokeStyle = '#76838a'; c.lineWidth = 0.45; for (let i = 0; i < 6; i++) { const a = (i * PI) / 6 + 0.2; c.beginPath(); c.moveTo(x + r * 0.9 * cos(a), y + r * 0.9 * sin(a)); c.lineTo(x - r * 0.9 * cos(a), y - r * 0.9 * sin(a)); c.stroke(); } disc(c, x, y, 1.6, '#39464c'); };
+const bike = (c, x, col) => { const R = [x + 12, -11.6], F = [x + 48, -11.6], B = [x + 28, -11], S = [x + 23.6, -27], H = [x + 42, -30.5]; ring(c, ...R, 10.4); ring(c, ...F, 10.4);
+  c.strokeStyle = col; c.lineWidth = 1.7; for (const [q, a, b] of [[R, 3.5, 5.6], [F, 4.1, 5.9]]) { c.beginPath(); c.arc(...q, 12.2, a, b); c.stroke(); } // the guards over its wheels
+  line(c, col, 2, ...R, ...B); line(c, col, 1.7, ...R, x + 24.6, -23); line(c, col, 2.5, ...B, ...S); c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(...B); c.quadraticCurveTo(x + 35, -13.5, x + 42.6, -26); c.stroke(); line(c, col, 1.9, x + 25.4, -19.6, x + 34, -19.4, x + 42, -28.6); line(c, '#3a474d', 2.2, ...H, x + 43.6, -24, ...F);
+  disc(c, ...B, 3.2, '#2a343a'); line(c, '#5b686e', 1.3, B[0] - 3.4, B[1] + 5.4, B[0] + 3.4, B[1] - 5.4); line(c, '#1a2226', 1.7, B[0] - 5.4, B[1] + 5.6, B[0] - 1.6, B[1] + 5.6); line(c, '#1a2226', 1.7, B[0] + 1.6, B[1] - 5.6, B[0] + 5.4, B[1] - 5.6); line(c, '#4a565c', 1.2, B[0] - 1, B[1] + 1, B[0] - 5, 0); // chain wheel, cranks, stand
+  line(c, '#2c363b', 1.8, ...S, x + 23, -30.6); poly(c, '#151c20', x + 16, -33.4, x + 27.6, -32.6, x + 29.6, -31.2, x + 26, -30.2, x + 17, -30.4); line(c, '#2c363b', 1.8, ...H, x + 41, -37.6); line(c, '#151c20', 2, x + 41, -37.6, x + 36.4, -38.4); poly(c, '#4b585e', x + 44.4, -36.6, x + 57, -36.6, x + 55, -27.4, x + 46, -27.4); for (let i = 1; i < 4; i++) line(c, '#2a343a', 0.5, x + 44.4 + i * 3.1, -36.4, x + 46 + i * 2.2, -27.6); for (const y of [-33.6, -30.6]) line(c, '#2a343a', 0.5, x + 45, y, x + 56.4, y); disc(c, x + 45.4, -25.4, 1.2, '#f4ecc8'); };
+
+// ── cables: they start and end at the same three hooks and hang in their own way ──
+const HOOKS = [6, 13, 20], CABLE = [200, 64]; const HANG = [[11, 33, 21], [27, 15, 38], [17, 40, 25]], THICK = [1.7, 1.1, 1.3];
+const paintCable = (v) => (c) => { HOOKS.forEach((y, i) => { const s = HANG[v % 3][i], m = 100 + 22 * (chance(v * 7 + i) - 0.5); c.strokeStyle = ['#11171b', '#1a2227', '#161d22'][i]; c.lineWidth = THICK[i]; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(m * 0.5, y + s * 1.1, m + 46, y + s * 1.25, 200, y); c.stroke(); }); if (v % 3 === 1) { c.strokeStyle = '#1a2227'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(70, 40); c.bezierCurveTo(76, 60, 92, 58, 98, 42); c.stroke(); } };
+return { bike, HOOKS, CABLE, paintCable };
+})();
+
+// ──────────── window/js/shops.js ────────────
+AmbientLib['shops'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { bike } = AmbientLib['kerb'];
+
+
+
+const { sin, floor, PI } = Math, TAU = PI * 2, HEI = "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif";
+const chance = (n) => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); };
+const box = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); }, poly = (c, col, ...p) => { c.fillStyle = col; c.beginPath(); for (let i = 0; i < p.length; i += 2) c[i ? 'lineTo' : 'moveTo'](p[i], p[i + 1]); c.closePath(); c.fill(); }, disc = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
+
+// ── the flats ──
+const STOREY = 62, GROUND = 100, BAY = 100, STAIR = 46;
+/** Walls: colour, its lower edge, the frames of its windows, the panels of its balconies, whether it is tiled. */
+const FACES = {
+  cream: ['#8c7d62', '#6a5e49', '#d8d4c0', '#a8987a', false], rose: ['#8a5850', '#66403c', '#c8c4b8', '#a87468', true], mint: ['#567a6e', '#3e5a52', '#d0d8cc', '#6e9486', true], grey: ['#65727a', '#48535a', '#b4c0c4', '#82919a', true],
+  brick: ['#7a4436', '#562e26', '#c8b898', '#94604c', true], blue: ['#4a6684', '#344a62', '#bccad4', '#6a88a4', false], ochre: ['#94703e', '#6e522e', '#d8c8a0', '#b08c56', false], white: ['#8e9690', '#6a726e', '#5a6e70', '#aab2aa', true],
+};
+/** The cells of a facade as they lie on its strip: a row for each kind, four of each, no two alike; the stairs beside them. */
+const KINDS = ['win', 'bal', 'pole', 'open'], MANY = 4, GAP = 4;
+const STRIP = [MANY * (BAY + GAP) + STAIR + GAP, KINDS.length * (STOREY + GAP)], VARIANTS = MANY;
+/** Where on the strip a cell is, 0–1. */
+const cellAt = (kind, v) => { const row = kind === 'stair' ? v % 4 : KINDS.indexOf(kind), x = kind === 'stair' ? MANY * (BAY + GAP) + 2 : 2 + v * (BAY + GAP), y = 2 + row * (STOREY + GAP); return [x / STRIP[0], y / STRIP[1], (x + (kind === 'stair' ? STAIR : BAY)) / STRIP[0], (y + STOREY) / STRIP[1]]; };
+/** What can light up in a cell, for each of the four: [x, y over its floor, w, h]. */
+const PANES = {
+  win: [[[16, 17, 42, 36]], [[12, 19, 48, 33]], [[24, 15, 36, 39]], [[14, 18, 34, 34], [57, 27, 13, 20]]], bal: [[[8, 24, 84, 29]], [[8, 24, 84, 29]], [[8, 23, 84, 31]], [[8, 25, 58, 28]]],
+  pole: [[[12, 25, 32, 29], [56, 25, 32, 29]], [[10, 25, 42, 29], [66, 28, 22, 24]], [[14, 26, 28, 27], [54, 25, 36, 29]], [[34, 25, 46, 30]]], open: [[[18, 4, 40, 44]], [[18, 4, 40, 44]], [[12, 4, 46, 44]], [[40, 4, 40, 44]]], stair: Array(4).fill([[13, 22, 20, 24]]),
+};
+
+const cooler = (c, x, y) => { box(c, x, -y - 17, 25, 17, '#9aa6a6'); box(c, x, -y - 17, 25, 1.6, '#c0caca'); disc(c, x + 10, -y - 8.4, 6.4, '#5a686c'); disc(c, x + 10, -y - 8.4, 2, '#9aa6a6'); box(c, x + 19, -y - 13, 4, 1.4, '#5a686c'); box(c, x + 19, -y - 10, 4, 1.4, '#5a686c'); box(c, x + 2, -y, 2, 4, '#3a4448'); box(c, x + 21, -y, 2, 4, '#3a4448'); };
+const washing = (c, x, y, w, most, k) => { box(c, x, -y, w, 1.6, '#c8c4b0'); const cols = ['#b85a4c', '#d8cca8', '#4c86a0', '#6e9a70', '#d0d8d8', '#c88a9c', '#33465c']; for (let i = 0, q = x + 4; q < x + w - 11; i++) { const W = 9 + 5 * chance(k + i), L = most * (0.62 + 0.38 * chance(k + i * 3)), col = cols[floor(chance(k + i * 5) * 7)], s = chance(k + i * 7); if (s > 0.55) poly(c, col, q, -y + 1, q + W, -y + 1, q + W + 2.6, -y + 6, q + W - 1, -y + 7.4, q + W - 1, -y + L, q + 1, -y + L, q + 1, -y + 7.4, q - 2.6, -y + 6); else if (s > 0.35) { box(c, q + 1, -y + 1, W - 2, 3.6, col); box(c, q + 1, -y + 4, W * 0.36, L - 4, col); box(c, q + W * 0.56, -y + 4, W * 0.36, L - 4, col); } else box(c, q, -y + 1, W, L, col); q += W + 5; } };
+const GREENS = ['#3f7a4c', '#4f8c50', '#2f6a4c', '#5a8a4a'], POTS = ['#9a5a3c', '#b8b0a0', '#5a6a78', '#8a4434'];
+/** Something in a pot, never the same twice running: a bush, long leaves, one that hangs down, a small tree, flowers. */
+const pot = (c, x, y, k) => { const col = GREENS[floor(chance(k) * 4)], what = floor(chance(k * 2.3 + 5) * 5), w = 8 + 4 * chance(k + 8), m = x + w / 2, tuft = (n, len, open) => { c.fillStyle = col; for (let j = 0; j < n; j++) { const a = ((j - (n - 1) / 2) / n) * open; c.beginPath(); c.moveTo(m - 1, y - 6); c.quadraticCurveTo(m + sin(a) * len * 0.5 - 1.6, y - 6 - len * 0.6, m + sin(a) * len, y - 6 - Math.cos(a) * len); c.quadraticCurveTo(m + sin(a) * len * 0.5 + 1.6, y - 6 - len * 0.5, m + 1, y - 6); c.fill(); } };
+  if (what === 0) { for (const [a, b, q] of [[-3.4, -9, 3.6], [3.2, -9.6, 3.8], [0, -13, 4.2]]) disc(c, m + a, y + b, q, col); disc(c, m - 1, y - 14.4, 1.8, '#ffffff1c'); } else if (what === 1) tuft(6, 13, 2.2); else if (what === 2) { tuft(4, 6, 2.6); c.strokeStyle = col; c.lineWidth = 1.5; for (const [a, l] of [[-4, 11], [-1, 7], [3, 13]]) { c.beginPath(); c.moveTo(m + a * 0.6, y - 7); c.quadraticCurveTo(m + a * 1.5, y - 8, m + a * 1.6, y - 7 + l); c.stroke(); } } else if (what === 3) { box(c, m - 0.7, y - 17, 1.4, 12, '#5a4632'); for (const [a, b, q] of [[-2.6, -17, 3.2], [2.6, -18, 3.4], [0, -21, 3.4]]) disc(c, m + a, y + b, q, col); } else { tuft(4, 9, 1.8); for (const [a, b] of [[-3.4, -14], [0.4, -16.4], [3.6, -13]]) disc(c, m + a, y + b, 1.7, ['#e08a98', '#f0c86a', '#e8e0e8'][floor(chance(k + 2) * 3)]); }
+  const p = POTS[floor(chance(k * 3 + 1) * 4)]; poly(c, p, x, y - 7, x + w, y - 7, x + w - 1.6, y, x + 1.6, y); box(c, x - 0.6, y - 8, w + 1.2, 2, p); box(c, x - 0.6, y - 8, w + 1.2, 0.7, '#ffffff40'); };
+const pipe = (c, x, col) => { box(c, x, -STOREY, 3.4, STOREY, col); box(c, x, -STOREY, 1, STOREY, '#ffffff30'); box(c, x - 1, -20, 5.4, 2.4, col); };
+
+function cell(c, [col, low, frame, panel, tiled], kind, v) {
+  const W = kind === 'stair' ? STAIR : BAY, clear = ([x, y, w, h]) => c.clearRect(x, -y - h, w, h), edge = ([x, y, w, h], q = 2.4) => box(c, x - q, -y - h - q, w + 2 * q, h + 2 * q, frame), k = v * 17 + kind.length * 5 + col.charCodeAt(2);
+  box(c, 0, -STOREY, W, STOREY, col); if (tiled) { c.fillStyle = '#00000016'; for (let y = 5; y < STOREY; y += 5.6) c.fillRect(0, -y, W, 0.9); for (let i = 0; i < 16; i++) { c.fillStyle = i & 1 ? '#ffffff0e' : '#00000012'; c.fillRect(floor(chance(k + i) * (W / 10)) * 10, -5 - 5.6 * floor(1 + chance(k * 3 + i) * 9), 10, 4.7); } } box(c, 0, -3, W, 3, low); box(c, 0, -4, W, 1, '#ffffff18');
+  const P = PANES[kind][v];
+  if (kind === 'win') { edge(P[0]); clear(P[0]); const [x, y, w, h] = P[0]; box(c, x + w / 2 - 1.2, -y - h, 2.4, h, frame); // two leaves, and the grille before them, with a floor for flowers
+    c.fillStyle = v & 1 ? '#8a9698' : '#5e6c6c'; for (let i = 0, n = Math.round((w + 10) / 6.4); i <= n; i++) c.fillRect(x - 5 + (i * (w + 9)) / n, -y - h - 1, 1.1, h + 9); for (const q of [-y - h - 1, -y - h * 0.5, -y + 7]) c.fillRect(x - 5, q, w + 10.4, 1.5); if (v === 1) { pot(c, x - 2, -y + 7, k); pot(c, x + 12, -y + 7, k + 2); } else if (v === 0) pot(c, x + 28, -y + 7, k + 5); else if (v === 3) { box(c, x + 4, -y - 1, 15, 8, '#8a5c3a'); box(c, x + 24, -y + 1, 9, 6, '#4a7a9a'); } if (v === 3) { const q = P[1]; edge(q, 2); clear(q); box(c, q[0], -q[1] - q[3] * 0.5, q[2], 1.4, frame); cooler(c, 72, 4); } else if (v !== 2) { cooler(c, [68, 70][v], [27, 9][v]); if (v === 0) { c.strokeStyle = '#c8ccc4'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(91, -26); c.lineTo(94, -22); c.lineTo(94, 0); c.stroke(); } } else box(c, 78, -34, 9, 9, low); }
+  if (kind === 'bal') { const [x, y, w, h] = P[0]; box(c, 3, -57, 94, 55, low); edge(P[0], 3); clear(P[0]); for (let q = 1, n = Math.round(w / 21); q < n; q++) box(c, x + (w * q) / n - 1.1, -y - h, 2.2, h, frame); box(c, x, -y - h + 7, w, 1.6, frame); box(c, 4, -21, 92, 18, panel); c.fillStyle = '#00000022'; for (let i = 9; i < 94; i += 7) c.fillRect(i, -20, 1.2, 16); if (v === 1) cooler(c, 68, 2.4); else if (v === 3) { cooler(c, 70, 28); box(c, 71, -26, 22, 1.6, frame); } else box(c, 4, -21, 92, 2, '#ffffff30'); c.globalAlpha = 0.85; if (v === 2) { for (const q of [14, 26, 70]) pot(c, q, -y, k + q); } if (v === 3) { box(c, 14, -y - 11, 22, 11, '#6a5a48'); box(c, 17, -y - 17, 13, 6, '#8a9a9c'); } c.globalAlpha = 1; }
+  if (kind === 'pole') { for (const q of P) { edge(q); clear(q); box(c, q[0] + q[2] / 2 - 1, -q[1] - q[3], 2, q[3], frame); box(c, q[0] - 4, -q[1] + 2.4, q[2] + 8, 2.4, low); } for (const x of [6, 92]) box(c, x, -24, 1.8, 8, '#4a5458'); if (v === 1) washing(c, 2, 21, 95, 17, k); else if (v === 0) { washing(c, 2, 21, 52, 16, k + 9); cooler(c, 66, 3); } else if (v === 2) { box(c, 2, -21, 95, 1.6, '#c8c4b0'); cooler(c, 8, 2); washing(c, 74, 21, 22, 13, k + 2); } else { box(c, 2, -21, 95, 1.6, '#c8c4b0'); washing(c, 60, 21, 34, 17, k + 4); } }
+  if (kind === 'open') { box(c, 5, -57, 90, 54, '#141b20'); edge(P[0], 2); clear(P[0]); { const [x, y, w, h] = P[0]; box(c, x + w / 2 - 1, -y - h, 2, h, frame); } if (v < 3) box(c, 66, -48, 20, 45, '#1f2a30'); else box(c, 12, -50, 20, 47, '#1f2a30'); if (v === 0) washing(c, 5, 54, 90, 17, k + 31); else if (v === 1) washing(c, 44, 54, 50, 26, k + 31); else box(c, 5, -54, 90, 1.4, '#8a8a7c'); if (v === 2) { box(c, 68, -30, 15, 26, '#c8d0cc'); box(c, 70, -26, 11, 9, '#8a9a9c'); } box(c, 3, -22, 94, 2.6, frame); c.fillStyle = panel; for (let i = 5; i < 96; i += 5.4) c.fillRect(i, -20, 1.8, 17); box(c, 2, -4, 96, 4, low); for (const q of [[10, 24, 82], [8], [], [58, 72]][v]) pot(c, q, -22, k + q); }
+  if (kind === 'stair') { edge(P[0], 3); clear(P[0]); const [x, y, w, h] = P[0]; for (const q of [1, 2]) box(c, x + (w * q) / 3 - 0.9, -y - h, 1.8, h, panel); for (const q of [1, 2, 3]) box(c, x, -y - (h * q) / 4 - 0.9, w, 1.8, panel); pipe(c, 3, '#8a9494'); pipe(c, 40, '#8a9494'); }
+}
+const paintFace = (c, id) => { const one = (kind, v) => { const [u, q] = cellAt(kind, v), w = kind === 'stair' ? STAIR : BAY; c.save(); c.translate(u * STRIP[0], q * STRIP[1] + STOREY); c.beginPath(); c.rect(-1, -STOREY - 1, w + 2, STOREY + 2); c.clip(); cell(c, FACES[id], kind, v); c.restore(); }; for (let v = 0; v < MANY; v++) { for (const kind of KINDS) one(kind, v); one('stair', v); } };
+
+// ── the shops ──
+/** [how wide, what its board says, the board, its letters, the light that falls out of it, whether its board is lit from inside]. */
+const SHOPS = {
+  noodle: [114, '面馆', '#b4301f', '#ffe9a8', '#ffc06a'], fruit: [106, '水果', '#2f8a46', '#fff6d0', '#ffe2a8'], barber: [84, '理发', '#29557e', '#f0f6fa', '#e4f0f4'], pharmacy: [108, '药房', '#157a5c', '#f4fff8', '#dcfff0'],
+  store: [122, '便利店', '#e2ecea', '#d2452c', '#e6fbff'], breakfast: [90, '早餐', '#d8942c', '#7a1f12', '#ffd08a'], tailor: [74, '裁缝', '#5a4a72', '#f4e4c4', '#ffcf92'], keys: [62, '配钥匙', '#c8b23a', '#2a2a2a', '#ffe0a0'],
+  tools: [88, '五金', '#3f5a86', '#f0f0e4', '#fff0cc'], paper: [80, '文具', '#d86a7c', '#ffffff', '#fff4d8'], flowers: [80, '花店', '#e8dfc8', '#a83a5c', '#ffe4ec'], wash: [78, '洗衣', '#3a86a8', '#ffffff', '#e4f6ff'], door: [46, '', '', '', '#ffd9a0'],
+};
+const board = (c, id, W, on, mute) => { const [, says, back, ink] = SHOPS[id]; box(c, 0, -100, W, 25, '#20282c'); box(c, 1.5, -99, W - 3, 22, back); box(c, 1.5, -99, W - 3, 2, '#ffffff50'); box(c, 1.5, -79, W - 3, 2, '#00000038'); c.fillStyle = ink; c.font = `800 16px ${HEI}`; c.textAlign = 'center'; c.textBaseline = 'middle'; if (mute) { c.globalAlpha = 0.8; for (const q of [-13, 3]) c.fillRect(W / 2 + q, -93, 10, 11); c.globalAlpha = 1; } else { const n = [...says].length, gap = n > 2 ? 19 : 24; [...says].forEach((q, i) => c.fillText(q, W / 2 + (i - (n - 1) / 2) * gap, -87.6)); } if (!on) { box(c, 0, -100, W, 25, '#0a121a8c'); } };
+const inside = (c, W, top, low) => { const g = c.createLinearGradient(0, -74, 0, 0); g.addColorStop(0, top); g.addColorStop(1, low); c.fillStyle = g; c.fillRect(4, -74, W - 8, 74); };
+const goods = (c, x, y, w, k, cols, H = 9, step = 6.4) => { for (let i = 0; i * step < w - 3; i++) { const h = H * (0.7 + 0.5 * chance(k + i)); box(c, x + i * step, y - h, step - 1.6, h, cols[floor(chance(k + i * 3) * cols.length)]); } box(c, x - 1, y, w + 1, 1.8, '#00000040'); };
+const tube = (c, x, w) => { box(c, x, -72, w, 2.2, '#ffffff'); };
+const lampOver = (c, x, col = '#b03c2c') => { box(c, x - 0.5, -74, 1, 9, '#4a2a1c'); poly(c, col, x - 9, -58, x - 3, -65, x + 3, -65, x + 9, -58); };
+const shutter = (c, W, k) => { const col = ['#66747a', '#5f7068', '#77695c', '#5a6880'][k % 4]; box(c, 3, -75, W - 6, 75, '#2a3236'); box(c, 5, -73, W - 10, 70, col); for (let y = 5; y < 72; y += 5) { box(c, 5, -y - 1.2, W - 10, 1.2, '#00000038'); box(c, 5, -y, W - 10, 0.9, '#ffffff1c'); } box(c, 5, -5.4, W - 10, 3.4, '#3a4448'); box(c, W / 2 - 5, -8, 10, 2, '#20282c'); if (k % 2) { box(c, W * 0.2, -50, 15, 11, '#d8d8c4'); box(c, W * 0.2 + 2, -47, 11, 1.2, '#8a8a7c'); box(c, W * 0.2 + 2, -44, 8, 1.2, '#8a8a7c'); } };
+const FRONT = {
+  noodle(c, W) { inside(c, W, '#ffd890', '#c07838'); // left the counter with its pots, over it a shelf with bowls; right the wall with what there is to eat, and room to go in
+    box(c, 8, -54, 58, 2, '#8a4a2c'); for (let i = 0; i < 7; i++) { const x = 11 + i * 7.8; if (i % 3 === 2) { box(c, x, -61, 4, 7, ['#c85a40', '#5a8a7c'][i & 1]); box(c, x + 1.2, -63, 1.6, 2.4, '#f0e4c4'); } else for (let j = 0; j < 3 - (i & 1); j++) poly(c, j & 1 ? '#c8d8dc' : '#f2ecdc', x, -56.4 - j * 2.2, x + 6, -56.4 - j * 2.2, x + 4.6, -54.2 - j * 2.2, x + 1.4, -54.2 - j * 2.2); }
+    box(c, 4, -30, 68, 30, '#8a4428'); for (const x of [6, 28, 50]) box(c, x, -26, 20, 21, '#7a3a22'); box(c, 4, -33, 71, 3.4, '#dca464'); for (const [x, w, h] of [[10, 22, 12], [38, 17, 15]]) { box(c, x, -33 - h, w, h, '#83939a'); box(c, x, -33 - h, w * 0.24, h, '#a8b6bc'); box(c, x - 1.4, -34.6 - h, w + 2.8, 2.2, '#c8d2d4'); box(c, x + w / 2 - 2, -36.4 - h, 4, 1.8, '#5a676c'); } poly(c, '#f4eee0', 60, -37, 67, -37, 65.4, -33, 61.6, -33);
+    lampOver(c, 26); lampOver(c, 56); box(c, 82, -62, 24, 30, '#7a3a22'); box(c, 83.4, -60.6, 21.2, 27.2, '#fff0cc'); for (let i = 0; i < 6; i++) { box(c, 86, -57 + i * 4, 10 - (i % 3) * 1.6, 1.3, '#8a4a34'); box(c, 99, -57 + i * 4, 3.4, 1.3, '#c8402c'); } box(c, 78, -4, W - 82, 4, '#a06030'); },
+  fruit(c, W) { inside(c, W, '#ffeec0', '#c09458'); tube(c, 12, W - 24); box(c, 8, -67.6, W - 16, 1.2, '#7a5a30');
+    for (const x of [16, 38, 80]) { box(c, x - 0.4, -67, 0.8, 4, '#5a4a2a'); c.lineCap = 'round'; for (let j = 0; j < 5; j++) { c.strokeStyle = j & 1 ? '#c99a2c' : '#ecc94c'; c.lineWidth = 2.5; const a = (j - 2) * 3; c.beginPath(); c.moveTo(x + a * 0.14, -63); c.quadraticCurveTo(x + a * 1.3, -60, x + a * 0.9, -52.5); c.stroke(); } disc(c, x, -63, 1.6, '#6a5a2c'); } // bananas on their hook
+    const ball = (x, y, q, col, low) => { disc(c, x, y, q, low); disc(c, x - q * 0.16, y - q * 0.2, q * 0.8, col); disc(c, x - q * 0.36, y - q * 0.42, q * 0.2, '#ffffff90'); }, F = [['#ee8c3a', '#b8601e'], ['#dc4a36', '#96281e'], ['#a8c84a', '#6e8e2a'], ['#ecc944', '#b08e22'], ['#8a4a90', '#5a2a60'], ['#f2b0a0', '#c07a6c'], ['#c8d46a', '#8e9a3a'], ['#c03a4a', '#7e1e2c']];
+    box(c, 8, -43, W - 16, 2, '#7a5030'); for (let i = 0; i < 5; i++) { const x = 17 + i * 17.6; disc(c, x, -48, 5.6, '#2f6a34'); c.strokeStyle = '#5a9a4c'; c.lineWidth = 1; for (const q of [-2.6, 0, 2.6]) { c.beginPath(); c.moveTo(x, -53.4); c.quadraticCurveTo(x + q * 1.7, -48, x, -42.8); c.stroke(); } } // melons
+    [[-28, 0], [-13, 3], [2, 6]].forEach(([y, k], r) => { for (let i = 0; i < 4; i++) { const w = (W - 14) / 4, x = 7 + i * w, [col, low] = F[(i * 3 + k) % 8]; for (let j = 0; j < 4; j++) ball(x + 4.4 + j * (w - 8.6) / 3, y - 7.4, 3.2, col, low); for (let j = 0; j < 3; j++) ball(x + 7 + j * (w - 14) / 2, y - 10.6, 3.2, col, low); box(c, x + 0.6, y - 5.4, w - 1.2, 7, '#8e6238'); box(c, x + 0.6, y - 5.4, w - 1.2, 1, '#b8864e'); if ((i + r) % 2) { box(c, x + w / 2 - 4, y - 4.4, 8, 4.4, '#fffbe8'); box(c, x + w / 2 - 2.4, y - 2.8, 4.8, 1, '#c8402c'); } } }); },
+  barber(c, W) { inside(c, W, '#ccd8d8', '#8a9a9c'); tube(c, 8, 34); box(c, 4, -5, W - 8, 5, '#6e7e82');
+    box(c, 7, -64, 17, 32, '#5a6e74'); box(c, 8.4, -62.6, 14.2, 29, '#a8c8cc'); poly(c, '#cfe4e6', 8.4, -42, 18, -62.6, 22, -62.6, 8.4, -34); box(c, 6, -31, 20, 2, '#4a5a5e'); for (let i = 0; i < 4; i++) box(c, 8 + i * 4, -31 - 4 - (i & 1) * 2, 2.6, 4 + (i & 1) * 2, ['#3a86a8', '#d8a83c', '#c84a5c', '#5a9a7c'][i]);
+    // the chair, from its side: foot, column, seat, arm, back, head rest, a plate for one's feet
+    poly(c, '#59666b', 23, -4, 41, -4, 38, -7, 26, -7); box(c, 30.4, -15, 3.4, 9, '#8a979b'); poly(c, '#b03a2c', 21, -21, 41, -21, 42, -15, 23, -15); poly(c, '#c84a38', 37, -21, 43, -21, 48, -42, 42.6, -43); poly(c, '#b03a2c', 43.4, -45, 48.6, -44, 49.6, -51, 44.6, -52); c.strokeStyle = '#3a464a'; c.lineCap = 'round'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(25.6, -29); c.lineTo(38, -29); c.moveTo(27, -29); c.lineTo(27, -21); c.stroke(); c.lineWidth = 1.8; c.beginPath(); c.moveTo(22.4, -17); c.lineTo(16.6, -9); c.lineTo(13, -9.6); c.stroke();
+    box(c, 50, -74, 19, 74, '#2f4a56'); box(c, 52.4, -71, 14.2, 63, '#b4d0d2'); poly(c, '#ffffff38', 52.4, -30, 66.6, -58, 66.6, -46, 52.4, -18); box(c, 53.8, -38, 1.6, 9, '#4a5a5e'); box(c, W - 15, -76, 11, 76, '#42565e'); },
+  pharmacy(c, W) { inside(c, W, '#d2e8de', '#94b8ac'); tube(c, 10, W - 20); for (const y of [-54, -41, -28]) goods(c, 9, y, W - 40, y, ['#ffffff', '#3f9a78', '#e8a0a0', '#6aa8c8', '#f0e8c0', '#ffffff'], 8, 6); box(c, 8, -23, W - 40, 23, '#e8f4f0'); box(c, 8, -24, W - 40, 2.4, '#3f9a78'); box(c, W - 29, -74, 24, 74, '#2a5a4c'); box(c, W - 26, -70, 18, 64, '#b4dccc'); box(c, W - 20, -52, 6, 2.2, '#157a5c'); box(c, W - 18.1, -53.9, 2.2, 6, '#157a5c'); for (const x of [14, 34, 54]) { box(c, x, -30, 10, 5.4, '#ffffff'); box(c, x + 1.4, -28.4, 7, 1, '#3f9a78'); } box(c, 58, -34, 9, 9.4, '#33464a'); for (let i = 0; i < 6; i++) box(c, 9 + i * 11, -20, 9, 16, '#ffffff90'); },
+  store(c, W) { inside(c, W, '#dbe9ec', '#a4bec4'); tube(c, 8, W - 16); for (const y of [-52, -38, -24, -10]) goods(c, 9, y, 48, y * 3, ['#e85a48', '#f0c23c', '#4a9ac8', '#5ab070', '#ffffff', '#e88ab0'], 8.5, 5.4); box(c, 60, -66, 26, 62, '#8ac8d0'); box(c, 62, -64, 22, 58, '#cfeef0'); for (let j = 0; j < 4; j++) goods(c, 63.5, -52 + j * 14, 20, j * 5, ['#e8603c', '#3a9a70', '#f0d04a', '#3f6ac0'], 9, 4.8); box(c, W - 32, -74, 27, 74, '#9ab4b8'); box(c, W - 29.6, -72, 10, 68, '#bcd8dc'); box(c, W - 18, -72, 10, 68, '#bcd8dc'); box(c, 4, -76, W - 8, 3, '#2f9a6a'); box(c, 4, -73, W - 8, 1.4, '#e8803c'); box(c, W - 28.6, -46, 8, 10, '#e85a48'); box(c, W - 17, -40, 8, 7, '#f0c23c'); for (let i = 0; i < 4; i++) box(c, 9, -51 + i * 14, 48, 1.4, '#ffd24a'); },
+  breakfast(c, W) { inside(c, W, '#ffdc9c', '#b87838'); box(c, 4, -28, W - 34, 28, '#c89048'); for (const x of [14, 38]) for (let i = 0; i < 4; i++) { box(c, x, -33 - i * 6, 20, 5.2, '#d8b070'); box(c, x, -33 - i * 6, 20, 1, '#8a5c30'); } lampOver(c, 44, '#d8942c'); box(c, W - 27, -62, 19, 26, '#fff4d8'); for (let i = 0; i < 5; i++) box(c, W - 24, -58 + i * 4.4, 13, 1.2, '#a85a2c'); disc(c, W - 18, -20, 8, '#8a949c'); box(c, W - 26, -20, 16, 20, '#6a747c'); for (let i = 0; i < 4; i++) disc(c, 62 - i * 0.4, -30 - i, 1.6, '#fff4e0'); },
+  tailor(c, W) { inside(c, W, '#ffdca8', '#a87048'); lampOver(c, 26, '#3f6a5c'); box(c, 6, -66, W - 12, 1.6, '#7a5030'); for (const [x, col, l] of [[40, '#b0484c', 30], [51, '#3f6a86', 34], [61, '#d8c49a', 28]]) poly(c, col, x, -64, x + 7, -64, x + 10, -60, x + 8, -57, x + 9, -64 + l, x - 2, -64 + l, x - 1, -57, x - 3, -60); box(c, 7, -22, 34, 3, '#7a4a2c'); box(c, 10, -19, 2, 19, '#4a3020'); box(c, 36, -19, 2, 19, '#4a3020'); box(c, 13, -26, 22, 4, '#20282c'); box(c, 28, -36, 5, 11, '#20282c'); box(c, 13, -37, 18, 4, '#20282c'); disc(c, 34, -33, 3.4, '#8a9498'); box(c, 13, -31, 3, 6, '#20282c'); for (let i = 0; i < 6; i++) box(c, 8 + i * 4.6, -52, 3, 5, ['#c84a4a', '#4a8ac0', '#e8c04a', '#6aa06a', '#ffffff', '#8a5aa0'][i]); box(c, 7, -47, 29, 1.6, '#7a5030'); box(c, 44, -20, 20, 12, '#8a5a7a'); box(c, 44, -8, 20, 2, '#5a3a24'); },
+  keys(c, W) { inside(c, W, '#ffe8b0', '#9a7448'); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { const x = 11 + i * 7.6, y = -66 + j * 9; disc(c, x, y, 1.9, '#a8782a'); disc(c, x, y, 0.7, '#ffe8b0'); box(c, x - 0.6, y + 1, 1.2, 5, '#a8782a'); box(c, x, y + 4.4, 1.6, 1, '#a8782a'); } box(c, 4, -26, W - 8, 26, '#5a6a78'); box(c, 4, -28, W - 8, 3, '#9aa8b0'); box(c, 14, -36, 13, 8, '#c84a3c'); disc(c, 31, -32, 3.6, '#8a949c'); },
+  tools(c, W) { inside(c, W, '#fff0d0', '#9a8058'); tube(c, 10, W - 20); goods(c, 8, -46, W - 16, 4, ['#c84a34', '#3f6aa0', '#8a9498', '#e0a83c'], 11, 8); goods(c, 8, -28, W - 16, 9, ['#8a9498', '#c84a34', '#4a7a5c'], 9, 7); box(c, 8, -20, W - 16, 20, '#5a4a3c'); },
+  paper(c, W) { inside(c, W, '#fff6e0', '#b89a70'); goods(c, 8, -48, W - 16, 14, ['#e86a7c', '#4aa0c0', '#f0c84a', '#7ab868', '#ffffff'], 12, 4.4); goods(c, 8, -28, W - 16, 21, ['#4a6ab0', '#e8884a', '#ffffff', '#58a890'], 11, 4.4); box(c, 8, -20, W - 16, 20, '#a8764a'); },
+  flowers(c, W) { inside(c, W, '#fff0ec', '#a89080'); tube(c, 10, W - 20); for (const [y, n, k] of [[-30, 5, 1], [-6, 5, 7]]) for (let i = 0; i < n; i++) { const x = 13 + i * 13.4, col = ['#e8587c', '#f4c04a', '#ffffff', '#c06ad0', '#f08a5c'][(i + k) % 5]; poly(c, '#7a8c94', x - 4.6, y - 8, x + 4.6, y - 8, x + 3.4, y + 6, x - 3.4, y + 6); c.fillStyle = '#3f8a50'; for (const q of [-1, 0, 1]) { c.beginPath(); c.ellipse(x + q * 3, y - 13, 2, 7, q * 0.5, 0, TAU); c.fill(); } for (const [a, b] of [[-5, -18], [0, -21], [5, -18], [-2, -15], [3, -14]]) disc(c, x + a, y + b, 2.8, col); } },
+  wash(c, W) { inside(c, W, '#d0dfe6', '#90a6b2'); tube(c, 10, W - 20); for (const x of [10, 40]) for (const y of [-36, -4]) { box(c, x, y - 27, 27, 29, '#e8f0f4'); box(c, x, y - 27, 27, 4, '#3a86a8'); disc(c, x + 13.5, y - 11, 9, '#8aa4b0'); disc(c, x + 13.5, y - 11, 6.6, '#2f5a70'); } },
+};
+/** One shop, or the door between two of them, on a sheet of its width by GROUND; `on`: still open; `mute`: a board without words, for where it is too small to read. */
+function paintShop(c, id, on, k = 0, mute = false) {
+  const W = SHOPS[id][0]; c.translate(0, GROUND); box(c, 0, -GROUND, W, GROUND, '#39403f');
+  if (id === 'door') { box(c, 0, -GROUND, W, GROUND, '#6c6a60'); box(c, 0, -GROUND, W, 6, '#8a887c'); box(c, 2, -80, 42, 5, '#8a887c'); box(c, 7, -74, 32, 74, '#23292c'); const g = c.createLinearGradient(0, -74, 0, 0); g.addColorStop(0, '#d8a860'); g.addColorStop(1, '#5a4430'); c.fillStyle = g; c.fillRect(10, -71, 26, 71); for (let i = 0; i < 5; i++) box(c, 10, -4 - i * 5, 26 - i * 3, 1.6, '#3a2c20'); c.fillStyle = '#2f5a50'; for (let i = 0; i <= 5; i++) c.fillRect(9.4 + i * 5.2, -71, 1.8, 71); for (const y of [-70, -46, -20]) c.fillRect(10, y, 26, 2); box(c, 15, -92, 16, 8, '#2f5f8c'); box(c, 15.8, -91.2, 14.4, 6.4, '#3a6f9e'); for (const x of [19, 23, 27]) box(c, x - 1, -90, 2, 4, '#e8f0f4'); box(c, 40.6, -58, 4.4, 9, '#2a3236'); for (let i = 0; i < 3; i++) box(c, 41.4, -56.6 + i * 2.4, 2.8, 1.2, '#a8d8b0'); return; }
+  if (on) { FRONT[id](c, W); box(c, 0, -76, 4, 76, '#4a5452'); box(c, W - 4, -76, 4, 76, '#4a5452'); box(c, 4, -76, W - 8, 4, '#00000040'); } else shutter(c, W, k + W);
+  board(c, id, W, on, mute);
+}
+
+// ── what stands on the pavement: [how wide, how high, drawing] ──
+const wheel = (c, x, r) => { c.strokeStyle = '#0c1216'; c.lineWidth = 2.6; c.beginPath(); c.arc(x, -r - 1, r, 0, TAU); c.stroke(); disc(c, x, -r - 1, r * 0.42, '#5a666c'); disc(c, x, -r - 1, 1.4, '#20282c'); };
+const THINGS = {
+  bikes: [102, 42, (c) => { bike(c, 0, '#e8c230'); bike(c, 42, '#3a9ad8'); }], bike: [60, 42, (c) => bike(c, 0, '#3fb48a')], bikeB: [60, 42, (c) => bike(c, 0, '#e8c230')],
+  scooter: [66, 44, (c) => { wheel(c, 12, 8); wheel(c, 52, 8); poly(c, '#c04a3c', 4, -16, 8, -24, 26, -25, 30, -10, 42, -10, 47, -34, 52, -34, 50, -16, 44, -5, 20, -5, 17, -14); box(c, 6, -29, 24, 4.6, '#1c2428'); box(c, 44, -39, 5, 6, '#2a3236'); box(c, 40, -41, 8, 2, '#1c2428'); box(c, 50, -31, 4, 4, '#f0e8c8'); box(c, 0, -37, 13, 10, '#33557a'); }],
+  scooterB: [66, 44, (c) => { wheel(c, 12, 8); wheel(c, 52, 8); poly(c, '#d8dcd4', 4, -16, 8, -24, 26, -25, 30, -10, 42, -10, 47, -34, 52, -34, 50, -16, 44, -5, 20, -5, 17, -14); box(c, 6, -29, 24, 4.6, '#7a3a2c'); box(c, 44, -39, 5, 6, '#2a3236'); box(c, 40, -41, 8, 2, '#1c2428'); box(c, 50, -31, 4, 4, '#f0e8c8'); }],
+  stools: [70, 30, (c) => { const stool = (x, col) => { box(c, x, -14, 13, 3, col); poly(c, col, x + 1, -11, x + 3.6, -11, x + 2, 0, x - 0.8, 0); poly(c, col, x + 9.4, -11, x + 12, -11, x + 13.8, 0, x + 11, 0); }; stool(2, '#c8402c'); stool(54, '#c8402c'); box(c, 18, -25, 34, 3, '#e4dcc4'); box(c, 21, -22, 2, 22, '#8a8474'); box(c, 47, -22, 2, 22, '#8a8474'); stool(28, '#2f78b0'); box(c, 25, -30, 6, 5, '#d8e0dc'); box(c, 38, -31, 3, 6, '#b03c2c'); }],
+  stack: [28, 40, (c) => { for (let i = 0; i < 6; i++) { box(c, 6, -13 - i * 4, 14, 2.8, i % 2 ? '#c8402c' : '#2f78b0'); } poly(c, '#2f78b0', 7, -13, 10, -13, 8, 0, 5, 0); poly(c, '#2f78b0', 16, -13, 19, -13, 21, 0, 18, 0); }],
+  crates: [52, 26, (c) => { const crate = (x, y, col) => { box(c, x, y - 12, 22, 12, col); c.fillStyle = '#00000048'; for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) c.fillRect(x + 2.4 + i * 4.8, y - 10 + j * 4.6, 3, 2.8); box(c, x, y - 12, 22, 1.4, '#ffffff38'); }; crate(2, 0, '#3f7ab0'); crate(26, 0, '#3f7ab0'); crate(12, -12.6, '#c85a34'); }],
+};
+
+// ── what lights the street: small lamps on the house fronts, over the boards, and cables from house to house ──
+const STEEL = '#262e33';
+/** How wide and high its sheet is, where on it its foot is (x, 2 over its lower edge), and where light falls out of it: so far aside, so high over the ground. It hangs over the house door, under the first window of the stairs. */
+const LAMP = { W: 50, H: 40, x: 10, out: 21, up: 101, draw(c) { box(c, -3, -30, 5, 16, STEEL); poly(c, STEEL, 0, -27.3, 21, -31.1, 21, -28.9, 0, -24.7); box(c, 20, -31, 2, 5, STEEL); poly(c, '#3a4c4c', 18, -26, 24, -26, 31, -17, 11, -17); poly(c, '#fff3cf', 12, -17, 30, -17, 27, -14.6, 15, -14.6); } };
+
+return { STOREY, GROUND, BAY, STAIR, FACES, STRIP, VARIANTS, cellAt, PANES, paintFace, SHOPS, paintShop, THINGS, LAMP };
+})();
+
+// ──────────── window/js/land.js ────────────
+AmbientLib['land'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+
+
+const { max, min, round } = Math;
+const clamp = (x, a, b) => max(a, min(b, x));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, u) => { const A = hex(a), B = hex(b); return `#${A.map((v, i) => round(v + (B[i] - v) * clamp(u, 0, 1)).toString(16).padStart(2, '0')).join('')}`; }, al = (h, a) => `${h.slice(0, 7)}${round(clamp(a, 0, 1) * 255).toString(16).padStart(2, '0')}`;
+const fill = (g, stops) => { for (const [o, k] of stops) g.addColorStop(o, k); return g; };
+const down = (c, y0, y1, ...s) => fill(c.createLinearGradient(0, y0, 0, y1), s), over = (c, x0, x1, ...s) => fill(c.createLinearGradient(x0, 0, x1, 0), s), slant = (c, x0, y0, x1, y1, ...s) => fill(c.createLinearGradient(x0, y0, x1, y1), s), round_ = (c, x, y, r, ...s) => fill(c.createRadialGradient(x, y, 0, x, y, r), s);
+const shape = (c, f, draw) => { c.beginPath(); draw(c); c.fillStyle = f; c.fill(); };
+
+return { clamp, hex, mix, al, down, over, slant, round_, shape };
+})();
+
+// ──────────── window/js/kit.js ────────────
+AmbientLib['kit'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { al, down, mix, shape } = AmbientLib['land'];
+
+
+
+
+const { sin, cos, max, min, abs, hypot, floor, round, PI } = Math, TAU = PI * 2;
+function dice(seed) { let s = (seed * 2654435761) >>> 0; const f = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; f.in = (a, b) => a + (b - a) * f(); return f; }
+const chance = (n) => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); }, lerp = (a, b, u) => a + (b - a) * u, soft = (x) => { const u = min(1, max(0, x)); return u * u * (3 - 2 * u); };
+const poly = (c, pts) => { pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+/** Points on a smooth curve through `pts` (each may carry more numbers, a width for one), `n` for each stretch. */
+function curve(pts, n = 8) { const out = [], at = (i) => pts[min(pts.length - 1, max(0, i))]; for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < n; k++) { const u = k / n, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; out.push(b.map((_, j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3))); } out.push([...pts.at(-1)]); return out; }
+/** A ribbon along points [x, y, half its width]: a stem, a branch, a root, a crack. */
+function ribbon(c, fill, pts) {
+  const L = [], Q = []; pts.forEach(([x, y, w], i) => { const a = pts[max(0, i - 1)], b = pts[min(pts.length - 1, i + 1)], m = hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / m, ny = (b[0] - a[0]) / m; L.push([x + nx * w, y + ny * w]); Q.push([x - nx * w, y - ny * w]); }); shape(c, fill, (q) => poly(q, [...L, ...Q.reverse()]));
+}
+
+// ── pines ──
+/** Each kind as large as 1, its root at (0, 0), growing up (minus) and to the right: `stems` [x, y, half the width], `arms` that carry a crown each, `crowns` [x, y, half the width, height, in front?]. Every arm ends under its crown. */
+const PINES = [
+  // an old one that holds one arm out
+  { stems: [[[0, 0.008, 0.046], [0.02, -0.2, 0.036], [0.12, -0.4, 0.03], [0.06, -0.62, 0.022], [0.1, -0.86, 0.012]]], arms: [[[0.115, -0.37, 0.02], [0.3, -0.45, 0.015], [0.54, -0.45, 0.007]], [[0.075, -0.57, 0.017], [-0.1, -0.67, 0.012], [-0.29, -0.65, 0.006]], [[0.065, -0.66, 0.014], [0.2, -0.75, 0.01], [0.36, -0.75, 0.005]]], crowns: [[-0.3, -0.64, 0.27, 0.12, 0], [0.39, -0.74, 0.23, 0.11, 0], [0.56, -0.44, 0.27, 0.12, 1], [0.09, -0.84, 0.28, 0.15, 1]] },
+  // one that the wind has pushed over
+  { stems: [[[0, 0.008, 0.046], [-0.05, -0.18, 0.037], [0.04, -0.38, 0.03], [0.26, -0.51, 0.022], [0.52, -0.57, 0.011]]], arms: [[[0, -0.3, 0.019], [0.16, -0.31, 0.014], [0.36, -0.26, 0.006]], [[0.13, -0.44, 0.018], [0.12, -0.6, 0.013], [0.2, -0.72, 0.006]]], crowns: [[0.2, -0.7, 0.27, 0.13, 0], [0.38, -0.25, 0.2, 0.09, 1], [0.6, -0.55, 0.3, 0.13, 1]] },
+  // a tall one in storeys
+  { stems: [[[0, 0.008, 0.042], [0.025, -0.3, 0.032], [-0.02, -0.6, 0.024], [0.03, -0.88, 0.015], [0.02, -1.08, 0.008]]], arms: [[[0.02, -0.34, 0.016], [0.14, -0.42, 0.011], [0.29, -0.41, 0.005]], [[0.0, -0.5, 0.015], [-0.13, -0.58, 0.01], [-0.27, -0.57, 0.005]], [[-0.015, -0.66, 0.013], [0.1, -0.74, 0.009], [0.22, -0.73, 0.004]], [[0.015, -0.8, 0.01], [-0.08, -0.87, 0.007], [-0.18, -0.86, 0.004]]], crowns: [[-0.19, -0.85, 0.16, 0.08, 0], [0.31, -0.4, 0.22, 0.1, 1], [-0.28, -0.56, 0.21, 0.1, 1], [0.23, -0.72, 0.18, 0.09, 1], [0.02, -1.04, 0.18, 0.13, 1]] },
+  // one that hangs out of a wall
+  { stems: [[[-0.03, 0.008, 0.042], [0.14, -0.05, 0.036], [0.34, -0.02, 0.028], [0.54, 0.08, 0.018], [0.76, 0.07, 0.008]]], arms: [[[0.17, -0.05, 0.018], [0.2, -0.18, 0.013], [0.28, -0.27, 0.006]], [[0.4, 0.0, 0.015], [0.48, -0.1, 0.01], [0.6, -0.13, 0.005]], [[0.5, 0.06, 0.013], [0.54, 0.18, 0.009], [0.64, 0.23, 0.004]]], crowns: [[0.29, -0.25, 0.25, 0.12, 0], [0.62, -0.11, 0.23, 0.1, 0], [0.66, 0.25, 0.18, 0.08, 1], [0.84, 0.08, 0.22, 0.1, 1]] },
+  // two from one root
+  { stems: [[[0, 0.008, 0.038], [-0.09, -0.2, 0.03], [-0.12, -0.45, 0.022], [-0.05, -0.7, 0.01]], [[0.02, 0.008, 0.034], [0.1, -0.14, 0.027], [0.26, -0.3, 0.019], [0.36, -0.5, 0.009]]], arms: [[[-0.115, -0.4, 0.015], [-0.24, -0.48, 0.01], [-0.36, -0.47, 0.005]], [[-0.115, -0.48, 0.013], [0.0, -0.54, 0.009], [0.1, -0.52, 0.004]]], crowns: [[0.1, -0.51, 0.17, 0.08, 0], [-0.37, -0.46, 0.21, 0.1, 1], [-0.05, -0.68, 0.26, 0.14, 1], [0.38, -0.48, 0.25, 0.12, 1]] },
+  // a low broad one
+  { stems: [[[0, 0.008, 0.05], [0.06, -0.13, 0.04], [0.0, -0.28, 0.029], [0.06, -0.42, 0.014]]], arms: [[[0.045, -0.18, 0.02], [0.2, -0.26, 0.014], [0.35, -0.25, 0.006]], [[0.005, -0.26, 0.018], [-0.14, -0.33, 0.012], [-0.3, -0.31, 0.006]]], crowns: [[-0.31, -0.3, 0.24, 0.11, 0], [0.37, -0.24, 0.24, 0.11, 1], [0.05, -0.4, 0.29, 0.15, 1]] },
+];
+/** A crown: a flat cushion with lobes above and a soft lower edge; the side to the light is a second cushion that lies in the first. */
+function crown_(c, x, y, W, H, { deep, lit }, light, r) {
+  const n = max(4, round((W / H) * 2.4)), top = Array.from({ length: n + 1 }, (_, i) => { const t = PI * (1 - i / n), k = 0.86 + 0.2 * r(); return [cos(t) * (i === 0 || i === n ? 1 : 0.98), -(sin(t) ** 0.8) * (i === 0 || i === n ? 0 : k)]; });
+  const draw = (dx, dy, k) => (q) => { const at = ([u, v]) => [x + dx + u * W * k, y + dy + v * H * k]; q.moveTo(...at(top[0])); for (let i = 1; i <= n; i++) { const a = at(top[i - 1]), b = at(top[i]), m = hypot(b[0] - a[0], b[1] - a[1]) || 1; q.quadraticCurveTo((a[0] + b[0]) / 2 + ((b[1] - a[1]) / m) * m * 0.42, (a[1] + b[1]) / 2 - ((b[0] - a[0]) / m) * m * 0.42, ...b); } const [Lx, Ly] = at([-1, 0]), [Rx, Ry] = at([1, 0]); q.bezierCurveTo(Rx - W * 0.5 * k, Ry + H * 0.34 * k, Lx + W * 0.5 * k, Ly + H * 0.3 * k, Lx, Ly); q.closePath(); };
+  shape(c, down(c, y - H, y + H * 0.3, [0, mix(deep, lit, 0.35)], [1, deep]), draw(0, 0, 1)); c.save(); c.beginPath(); draw(0, 0, 1)(c); c.clip(); shape(c, down(c, y - H * 1.1, y + H * 0.05, [0, lit], [1, mix(deep, lit, 0.45)]), draw(light * W * 0.12, -H * 0.3, 0.9)); c.restore();
+}
+/** A pine of a kind, `s` high about, its root at (x, y) in the rock. `flip`: which way it grows; `light`: where the light is, -1 left, 1 right; `slope`: how the ground falls there to the right (its roots follow it). */
+function pine(c, x, y, s, kind, { deep, lit, stem }, { flip = 1, light = -1, slope = 0, seed = 1 } = {}) {
+  const { stems, arms, crowns } = PINES[kind % PINES.length], r = dice(seed * 13 + kind), at = ([u, v, ...o]) => [x + flip * u * s, y + v * s, ...o.map((w) => w * s)], bark = mix(stem, lit, 0.3), wall = kind % PINES.length === 3, mine = (a) => crowns.reduce((m, q) => (hypot(q[0] - a.at(-1)[0], q[1] - a.at(-1)[1]) < hypot(m[0] - a.at(-1)[0], m[1] - a.at(-1)[1]) ? q : m)), branch = (a) => ribbon(c, stem, curve(a.map(at), 8));
+  for (const [u, v, W, H, f] of [...arms.filter((a) => !mine(a)[4]).map(branch), ...crowns].filter(Boolean)) if (!f) { const [X, Y] = at([u, v]); crown_(c, X, Y, W * s, H * s, { deep: mix(deep, stem, 0.25), lit: mix(lit, deep, 0.4) }, light, r); }
+  for (const a of arms) if (mine(a)[4]) branch(a);
+  for (const q of stems) { const p = curve(q.map(at), 10); ribbon(c, stem, p); if (s > 40) ribbon(c, bark, p.slice(4).map(([X, Y, w], i, l) => [X + light * w * 0.48, Y, w * 0.3 * min(1, i / 6, (l.length - 1 - i) / 6)])); }
+  // it holds on with its roots, that go over the ground and into it
+  for (const [d, long, w] of wall ? [[-1, 0.12, 0.024], [1, 0.11, 0.022]] : [[-1, 0.15, 0.022], [1, 0.17, 0.024], [0.2, 0.07, 0.02]]) ribbon(c, stem, curve((wall ? [[0.05, -0.015, w], [-0.01, d * long * 0.45, w * 0.8], [-0.035, d * long, w * 0.1]] : [[stems[0][1][0] * flip * 0.62, -0.13, w * 0.5], [d * 0.03 + stems[0][1][0] * flip * 0.2, -0.035, w], [d * long * 0.66, 0.012, w * 0.6], [d * long, 0.036, w * 0.08]]).map(([u, v, e]) => [x + (wall ? flip * u : u) * s, y + (v + (wall ? 0 : u * slope)) * s, e * s]), 6));
+  for (const [u, v, W, H, f] of crowns) if (f) { const [X, Y] = at([u, v]); crown_(c, X, Y, W * s, H * s, { deep, lit }, light, r); }
+}
+
+// ── rock ──
+/** A rock from its outline and the ridges on it: `left` and `right` from the summit down, `ridges` lines from the summit to the foot between them; the faces between two lines are the lighter the nearer they are to the light, and there is never a gap or an edge that ends in a face. All in [x, y] of the rock's own size, W wide, H high; (x, foot) the middle of its foot. */
+function crag(c, x, foot, W, H, { left, right, ridges, cracks = [] }, { lit, dark, low, rim }, { flip = 1, light = -1, fine = true } = {}) {
+  const at = ([u, v]) => [x + flip * u * W, foot - H + v * H], lines = [left, ...ridges, right].map((l) => l.map(at)); if (flip < 0) lines.reverse(); const n = lines.length - 1, y0 = min(...lines.flat().map((q) => q[1])), tone = (i) => { const u = n > 1 ? i / (n - 1) : 0; return mix(lit, dark, light < 0 ? u : 1 - u); };
+  const grade = (k) => down(c, y0, foot, [0, k], [0.45, mix(k, low, 0.22)], [1, low]);
+  shape(c, grade(tone(floor(n / 2))), (q) => poly(q, [...lines[0], ...lines[n].slice().reverse()])); for (let i = 0; i < n; i++) shape(c, grade(tone(i)), (q) => poly(q, [...lines[i], ...lines[i + 1].slice().reverse()]));
+  if (fine) for (const l of cracks) { const p = l.map(at); ribbon(c, al(mix(dark, '#000000', 0.12), 0.55), p.map(([X, Y], i) => [X, Y, max(0.35, W * 0.006) * (1 - i / (p.length - 0.6))])); }
+  const edge = light < 0 ? lines[0] : lines[n], w = max(0.5, W * 0.0075); ribbon(c, down(c, y0, foot, [0, rim], [0.3, al(rim, 0.75)], [0.85, al(rim, 0)]), edge.map(([X, Y], i) => [X - light * w, Y + w * (i ? 0 : 1), w * min(1, 0.12 + i * 0.6)]));
+}
+/** Outlines for `crag`. CRAGS are massive: a high one with a shoulder, one with a step, a blunt one. SPIRES are steep and slim, each broken off in its own way: slanting, split into two heads, with a shoulder, a needle, a block that has lost a corner. */
+const CRAGS = [
+  { left: [[-0.2, 0.06], [-0.27, 0.12], [-0.24, 0.24], [-0.33, 0.3], [-0.35, 0.48], [-0.42, 0.56], [-0.44, 0.8], [-0.5, 1]], right: [[0.13, 0.045], [0.2, 0.07], [0.23, 0.2], [0.3, 0.25], [0.29, 0.42], [0.38, 0.5], [0.37, 0.72], [0.46, 1]], ridges: [[[-0.1, 0.012], [-0.12, 0.14], [-0.05, 0.28], [-0.14, 0.46], [-0.08, 0.68], [-0.14, 1]], [[0.06, 0], [0.09, 0.1], [0.04, 0.22], [0.13, 0.36], [0.09, 0.56], [0.17, 0.74], [0.14, 1]]], cracks: [[[-0.05, 0.28], [0.0, 0.36], [-0.015, 0.47]], [[0.09, 0.56], [0.045, 0.63], [0.06, 0.74]]] },
+  { left: [[-0.04, 0.005], [-0.13, 0.035], [-0.15, 0.2], [-0.31, 0.235], [-0.34, 0.4], [-0.29, 0.5], [-0.38, 0.62], [-0.41, 0.82], [-0.5, 1]], right: [[0.1, 0.01], [0.17, 0.09], [0.15, 0.26], [0.25, 0.34], [0.24, 0.56], [0.34, 0.65], [0.36, 0.84], [0.44, 1]], ridges: [[[0.01, 0], [-0.03, 0.12], [-0.06, 0.23], [-0.16, 0.31], [-0.12, 0.5], [-0.2, 0.7], [-0.17, 1]], [[0.06, 0.005], [0.06, 0.14], [0.02, 0.28], [0.1, 0.42], [0.05, 0.6], [0.14, 0.78], [0.1, 1]]], cracks: [[[-0.16, 0.31], [-0.22, 0.38], [-0.21, 0.5]]] },
+  { left: [[-0.26, 0.09], [-0.32, 0.13], [-0.36, 0.28], [-0.33, 0.37], [-0.43, 0.5], [-0.42, 0.7], [-0.54, 1]], right: [[0.17, 0.025], [0.27, 0.06], [0.26, 0.28], [0.36, 0.38], [0.38, 0.66], [0.48, 1]], ridges: [[[-0.08, 0], [-0.12, 0.16], [-0.04, 0.34], [-0.14, 0.52], [-0.08, 0.74], [-0.14, 1]], [[0.1, 0.01], [0.15, 0.14], [0.1, 0.3], [0.2, 0.46], [0.14, 0.68], [0.24, 1]]], cracks: [[[-0.04, 0.34], [0.01, 0.42], [-0.01, 0.55]]] },
+];
+const SPIRES = [
+  { left: [[-0.2, 0.105], [-0.22, 0.24], [-0.18, 0.3], [-0.25, 0.52], [-0.24, 0.7], [-0.32, 1]], right: [[0.17, 0.022], [0.2, 0.16], [0.24, 0.2], [0.22, 0.44], [0.3, 0.52], [0.29, 0.76], [0.36, 1]], ridges: [[[-0.06, 0.05], [-0.09, 0.2], [-0.03, 0.38], [-0.1, 0.6], [-0.07, 1]], [[0.08, 0], [0.1, 0.14], [0.05, 0.32], [0.12, 0.5], [0.08, 0.74], [0.13, 1]]], cracks: [[[0.05, 0.32], [0.0, 0.38], [0.012, 0.47]]] },
+  { left: [[-0.19, 0.055], [-0.23, 0.12], [-0.21, 0.3], [-0.28, 0.36], [-0.27, 0.6], [-0.36, 0.68], [-0.38, 1]], right: [[0.13, 0.058], [0.19, 0.09], [0.2, 0.26], [0.26, 0.33], [0.25, 0.58], [0.33, 0.7], [0.36, 1]], ridges: [[[-0.1, 0], [-0.11, 0.1], [-0.06, 0.22], [-0.1, 0.42], [-0.05, 0.66], [-0.1, 1]], [[0.02, 0.135], [0.03, 0.2], [0.0, 0.34], [0.08, 0.52], [0.04, 0.74], [0.1, 1]]], cracks: [[[0.02, 0.135], [0.0, 0.2], [-0.02, 0.31]]] },
+  { left: [[-0.2, 0.05], [-0.23, 0.14], [-0.2, 0.28], [-0.26, 0.46], [-0.25, 0.66], [-0.32, 1]], right: [[0.1, 0.085], [0.12, 0.24], [0.105, 0.4], [0.2, 0.43], [0.27, 0.49], [0.26, 0.66], [0.34, 0.76], [0.37, 1]], ridges: [[[-0.08, 0], [-0.11, 0.12], [-0.05, 0.27], [-0.11, 0.47], [-0.06, 0.7], [-0.1, 1]], [[0.03, 0.02], [0.05, 0.18], [0.02, 0.34], [0.1, 0.47], [0.07, 0.62], [0.14, 0.8], [0.12, 1]]], cracks: [[[0.07, 0.62], [0.03, 0.68], [0.04, 0.77]]] },
+  { left: [[-0.05, 0.03], [-0.1, 0.12], [-0.09, 0.3], [-0.17, 0.42], [-0.16, 0.62], [-0.26, 0.74], [-0.3, 1]], right: [[0.055, 0.05], [0.09, 0.16], [0.08, 0.34], [0.16, 0.48], [0.17, 0.7], [0.27, 0.82], [0.3, 1]], ridges: [[[0, 0], [-0.03, 0.16], [0.01, 0.36], [-0.05, 0.56], [-0.02, 0.78], [-0.06, 1]]], cracks: [] },
+  { left: [[-0.24, 0.02], [-0.26, 0.2], [-0.3, 0.26], [-0.28, 0.5], [-0.36, 0.62], [-0.38, 1]], right: [[0.2, 0.12], [0.24, 0.26], [0.22, 0.42], [0.3, 0.5], [0.31, 0.78], [0.38, 1]], ridges: [[[-0.1, 0], [-0.13, 0.16], [-0.07, 0.34], [-0.14, 0.56], [-0.1, 1]], [[0.05, 0.055], [0.04, 0.16], [0.1, 0.3], [0.05, 0.52], [0.12, 0.76], [0.1, 1]]], cracks: [[[-0.07, 0.34], [-0.02, 0.41], [-0.035, 0.52]]] },
+];
+/** Mountains in one piece: `pts` the skyline from left to right. From every summit a ridge runs down and from every saddle a valley, down to `base`; the faces between them lie towards the light or away from it. Opaque: what is behind doesn't show through. `light`: where it is, -1 left, 1 right, or at which x it stands. */
+function range(c, pts, base, { lit, dark, low, rim }, { light = -1, seed = 1, wide = 1, haze = 0.5, sway = 26 } = {}) {
+  const r = dice(seed), n = pts.length, turn = [0]; for (let i = 1; i < n - 1; i++) { const up = pts[i][1] < pts[i - 1][1], go = pts[i + 1][1] < pts[i][1]; if (up !== go) turn.push(i); } turn.push(n - 1);
+  const top = min(...pts.map((q) => q[1])), grade = (k, y = top) => down(c, y, base, [0, k], [haze, mix(k, low, 0.55)], [1, low]), run = (i, lean) => { const [x, y] = pts[i], H = base - y, l = [[x, y]]; let X = x; for (const v of [0.16, 0.34, 0.55, 0.78, 1]) { X += (lean * 0.5 + (r() - 0.5)) * sway * wide * (0.5 + v); l.push([X, y + H * v]); } return l; };
+  shape(c, grade(lit), (q) => poly(q, [...pts, [pts[n - 1][0], base], [pts[0][0], base]]));
+  // each stretch of the skyline that falls away from the light, with the two lines at its ends, is one face in the shade; and beside its ridge one of half the shade
+  const side = (x) => (abs(light) === 1 ? light : light < x ? -1 : 1), lines = turn.map((i) => run(i, i === 0 || i === n - 1 ? 0 : -side(pts[i][0]))); for (const [k, [x, y]] of [[0, pts[0]], [lines.length - 1, pts[n - 1]]]) lines[k] = [0, 0.16, 0.34, 0.55, 0.78, 1].map((v) => [x, lerp(y, base, v)]);
+  c.save(); c.beginPath(); poly(c, [...pts, [pts[n - 1][0], base], [pts[0][0], base]]); c.clip();
+  for (let k = 0; k < turn.length - 1; k++) { const a = turn[k], b = turn[k + 1], falls = pts[b][1] > pts[a][1], away = side((pts[a][0] + pts[b][0]) / 2) < 0 ? falls : !falls, sky = pts.slice(a, b + 1), ridge = falls ? lines[k] : lines[k + 1], valley = falls ? lines[k + 1] : lines[k], y = min(pts[a][1], pts[b][1]); if (away) shape(c, grade(dark, y), (q) => poly(q, [...sky, ...lines[k + 1].slice(1), ...lines[k].slice(1).reverse()]));
+    const half = ridge.map(([X, Y], i) => { const [Z] = valley[i], u = [0, 0.2, 0.34, 0.3, 0.42, 0.5][i] ?? 0.4; return [i ? lerp(X, Z, u) : X, Y]; }); shape(c, grade(mix(lit, dark, away ? 0.72 : 0.26), y), (q) => poly(q, [...ridge, ...half.slice(1).reverse()])); }
+  c.restore(); ribbon(c, rim, pts.map(([x, y]) => [x, y + 0.5 * wide, 0.7 * wide]));
+}
+/** A cliff at one side of the picture (`side` -1 left, 1 right), up to `T` and out beyond the window: `pts` its edge from the top down, [across, up] for `at`; its faces lie between lines that run from the top to the bottom, the brightest at the gap; so there is no edge that ends in one. */
+function wall(c, pts, side, [lit, dark, low, rim], at, T, seed, s, far = 260) {
+  const r = dice(seed), line = (y) => { for (let i = 1; i < pts.length; i++) if (y >= pts[i][1]) { const [a, b] = pts[i - 1], [d, e] = pts[i]; return a + ((d - a) * (b - y)) / (b - e); } return pts.at(-1)[0]; }, H = max(640, T + 40), first = pts.map(([x, y], i) => [x, i ? y : H]), lines = [first]; let d = 0;
+  for (const wide of [24, 44, 78, far]) { d += wide; const l = []; for (let y = H; y > -20; y -= r.in(52, 110)) l.push([line(y) * 0.6 + pts[0][0] * 0.4 * (d > 60 ? 1 : 0) + line(y) * 0.4 * (d > 60 ? 0 : 1) + side * (d + r.in(-0.32, 0.32) * wide), y]); l.push([line(-20) + side * d, -20]); lines.push(l); }
+  lines.push([[side * 4000, H], [side * 4000, -20]]); const tone = [lit, mix(lit, dark, 0.42), mix(lit, dark, 0.7), mix(lit, dark, 0.88), dark], base = at([0, -20])[1], g = (k) => down(c, at([0, min(H, T)])[1], base, [0, mix(k, dark, 0.18)], [0.5, k], [1, mix(k, low, 0.6)]);
+  shape(c, g(dark), (q) => poly(q, [...first, [side * 4000, -20], [side * 4000, H]].map(at))); c.save(); c.beginPath(); poly(c, [...first, [side * 4000, -20], [side * 4000, H]].map(at)); c.clip(); for (let i = 0; i < 5; i++) shape(c, g(tone[i]), (q) => poly(q, [...lines[i], ...lines[i + 1].slice().reverse()].map(at)));
+  const e = first.map(at); for (let i = 1; i < e.length; i++) if (side * (first[i - 1][0] - first[i][0]) > 14) shape(c, al(rim, 0.2), (q) => poly(q, [e[i - 1], e[i], [e[i][0] + side * 7 * s, e[i][1] + 5 * s], [e[i - 1][0] + side * 5 * s, e[i - 1][1] + 3 * s]])); // light on what lies flat
+  c.restore(); ribbon(c, rim, e.map(([x, y]) => [x, y, 0.95 * s]));
+}
+// ── clouds ──
+/** A row of a sea of clouds, `W` long, its crests about `y`, `z` its size: heaps of a few large joined shapes, three deep, the light on their crests; below them the depth, `deep`, down to `H`. */
+function clouds(c, { W, H, y, z, seed, light, body, deep, gap = 300, tall = 1 }) {
+  const r = dice(seed), heaps = []; for (let x = -160 * z; x < W + 200 * z; x += gap * z * r.in(0.5, 0.95)) heaps.push([x, r.in(0.7, 1.35), r.in(0.3, 1) * tall]);
+  c.fillStyle = down(c, y + 6 * z, y + 78 * z, [0, al(body, 0)], [0.4, mix(body, deep, 0.45)], [1, deep]); c.fillRect(0, y + 6 * z, W, H);
+  // three deep, the high ones at the back; each heap is one shape, that has no underside: it goes down into what lies before it
+  for (const [tier, dip, much, size] of [[0, 0, 1, 1], [1, 26, 0.6, 0.84], [2, 50, 0.3, 0.74]]) for (const [X, wide, high] of heaps) {
+    const x = X + (tier ? r.in(-90, 90) * z : 0), R = 40 * z * wide * size, up = 58 * z * high * size, base = y + (36 + dip) * z, lobes = [[r.in(-0.3, 0.3) * R, up, R * r.in(0.9, 1.15)]];
+    for (const f of [-1, 1]) { let at = lobes[0][0]; for (let k = 0; k < 4; k++) { const a = R * r.in(0.55, 0.95) * (1 - k * 0.14); at += f * (a * 0.95 + 9 * z); lobes.push([at, up * max(-0.1, 0.72 - 0.26 * k + r.in(-0.1, 0.12)), a]); } }
+    const top = base - max(...lobes.map(([, v, a]) => v + a)), end = base + 16 * z, k0 = mix(body, light, much); shape(c, down(c, top, end, [0, k0], [0.4, mix(k0, body, 0.6)], [0.7, al(mix(body, deep, 0.3 + 0.15 * tier), tier ? 0.8 : 1)], [0.88, al(mix(body, deep, 0.5), tier ? 0.2 : 0.75)], [1, al(mix(body, deep, 0.6), 0)]), (q) => { for (const [u, v, a] of lobes) { q.moveTo(x + u + a * 1.22, base - v); q.ellipse(x + u, base - v, a * 1.22, a, 0, 0, PI, true); q.quadraticCurveTo(x + u - a * 1.25, end - 4 * z, x + u - a * 1.22 - 34 * z, end); q.lineTo(x + u + a * 1.22 + 34 * z, end); q.quadraticCurveTo(x + u + a * 1.25, end - 4 * z, x + u + a * 1.22, base - v); q.closePath(); } });
+  }
+  c.fillStyle = down(c, y + 66 * z, y + 130 * z, [0, al(deep, 0)], [1, deep]); c.fillRect(0, y + 66 * z, W, H);
+}
+
+return { dice, curve, ribbon, PINES, pine, crag, CRAGS, SPIRES, range, wall, clouds };
+})();
+
+// ──────────── window/js/abyss.js ────────────
+AmbientLib['abyss'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { curve, ribbon } = AmbientLib['kit'];
+
+
+
+const { sin, cos, min, max, floor, PI } = Math, TAU = PI * 2, chance = (n) => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); }, smooth = (x) => { const c = min(1, max(0, x)); return c * c * (3 - 2 * c); };
+const path = (c, l) => { c.beginPath(); l.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); };
+/** The same shape many times, each a little aside: an edge as soft as `r`. */
+const soft = (c, r, draw) => { const N = 44, was = c.globalAlpha; c.globalAlpha = was * 0.075; for (let i = 0; i < N; i++) { const a = i * 2.399, q = r * Math.sqrt((i + 0.5) / N); c.save(); c.translate(q * cos(a), q * sin(a)); draw(); c.restore(); } c.globalAlpha = was; };
+
+/** Three shapes that swim, each 320 by 100, looking to the left, the middle of the body at half its height: a long heavy one; a ribbon; one that frays out behind. No eye, no mouth, nothing one could name. */
+const BODY = [320, 100];
+const FORMS = [
+  (c) => { path(c, curve([[5, 52], [30, 41], [74, 31], [124, 27], [168, 31], [214, 39], [262, 47], [317, 51], [258, 56], [208, 63], [162, 70], [116, 73], [66, 69], [26, 61], [5, 52]], 7)); c.closePath(); c.fill(); },
+  (c) => { ribbon(c, '#ffffff', curve([[4, 50, 0.6], [22, 50, 4.6], [70, 49, 8], [140, 50, 7.6], [230, 50, 5], [290, 50, 2.4], [317, 50, 0.4]], 10)); },
+  (c) => { path(c, curve([[4, 48], [22, 30], [66, 19], [118, 22], [170, 33], [230, 40], [316, 44], [250, 50], [300, 57], [226, 60], [262, 70], [180, 70], [120, 80], [62, 80], [20, 66], [4, 48]], 7)); c.closePath(); c.fill(); },
+];
+const FORM_COUNT = FORMS.length, paintBody = (n) => (c) => soft(c, 3.4, () => { c.fillStyle = '#ffffff'; FORMS[n](c); });
+return { BODY, FORM_COUNT, paintBody };
+})();
+
+// ──────────── window/js/heights.js ────────────
+AmbientLib['heights'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { down, mix, shape } = AmbientLib['land'];
+
+
+
+const { sin, cos, max, min, abs, PI } = Math, TAU = PI * 2;
+const line = (c, col, wide, draw) => { c.strokeStyle = col; c.lineWidth = wide; c.lineCap = c.lineJoin = 'round'; c.beginPath(); draw(c); c.stroke(); };
+/** A closed outline through points with its corners cut off softly: `k` of the shorter side. */
+function cut(c, pts, k = 0.32, open = false) {
+  const n = pts.length; for (let i = 0; i < n; i++) { const p = pts[i], a = pts[(i + n - 1) % n], b = pts[(i + 1) % n]; if (open && (i === 0 || i === n - 1)) { if (i) c.lineTo(...p); else c.moveTo(...p); continue; } const la = Math.hypot(a[0] - p[0], a[1] - p[1]) || 1, lb = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1, r = min(la, lb) * k, A = [p[0] + ((a[0] - p[0]) / la) * r, p[1] + ((a[1] - p[1]) / la) * r], B = [p[0] + ((b[0] - p[0]) / lb) * r, p[1] + ((b[1] - p[1]) / lb) * r]; if (i) c.lineTo(...A); else c.moveTo(...A); c.quadraticCurveTo(...p, ...B); }
+  if (!open) c.closePath();
+}
+/** A hall with a curved roof, seen from the front, its foot in the middle at (x, y): `W` wide without the eaves. A second roof stands on the first where `floors` is 2 or more; lit from within. */
+function hall(c, x, y, W, { floors = 1, wall, post, tile, edge, light, base }) {
+  let w = W, Y = y; if (base) { shape(c, base, (q) => q.rect(x - w * 0.62, Y - W * 0.07, w * 1.24, W * 0.07)); Y -= W * 0.07; }
+  for (let f = 0; f < floors; f++) {
+    const H = w * (f ? 0.2 : 0.3), n = f ? 4 : 5; shape(c, wall, (q) => q.rect(x - w / 2, Y - H, w, H)); shape(c, down(c, Y - H, Y, [0, mix(light, wall, 0.25)], [1, light]), (q) => { for (let i = 0; i < n; i++) q.rect(x - w / 2 + (w * (i + 0.18)) / n, Y - H * 0.78, (w * 0.64) / n, H * (f ? 0.6 : 0.78)); });
+    shape(c, post, (q) => { for (let i = 0; i <= n; i++) q.rect(x - w / 2 + (w * i) / n - w * 0.016, Y - H, w * 0.032, H); });
+    Y -= H; const E = w * 0.7, R = w * (f === floors - 1 ? 0.3 : 0.18), T = w * (f === floors - 1 ? 0.3 : 0.4);
+    shape(c, down(c, Y - R, Y + w * 0.05, [0, mix(tile, edge, 0.35)], [1, tile]), (q) => { q.moveTo(x - E, Y - w * 0.03); q.quadraticCurveTo(x - T * 1.35, Y - R * 0.18, x - T, Y - R); q.lineTo(x + T, Y - R); q.quadraticCurveTo(x + T * 1.35, Y - R * 0.18, x + E, Y - w * 0.03); q.quadraticCurveTo(x + E * 0.8, Y + w * 0.05, x + E * 0.62, Y + w * 0.05); q.lineTo(x - E * 0.62, Y + w * 0.05); q.quadraticCurveTo(x - E * 0.8, Y + w * 0.05, x - E, Y - w * 0.03); });
+    line(c, edge, max(0.7, w * 0.014), (q) => { q.moveTo(x - E, Y - w * 0.03); q.quadraticCurveTo(x - T * 1.35, Y - R * 0.18, x - T, Y - R); q.lineTo(x + T, Y - R); q.quadraticCurveTo(x + T * 1.35, Y - R * 0.18, x + E, Y - w * 0.03); }); if (f === floors - 1) line(c, edge, max(1, w * 0.03), (q) => { q.moveTo(x - T * 1.04, Y - R - w * 0.02); q.lineTo(x + T * 1.04, Y - R - w * 0.02); });
+    Y -= R * (f === floors - 1 ? 1 : 0.86); w *= 0.66;
+  }
+  return Y;
+}
+
+return { line, cut, hall };
+})();
+
+// ──────────── window/js/gate.js ────────────
+AmbientLib['gate'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { line } = AmbientLib['heights'];
+const { curve, dice, ribbon, wall } = AmbientLib['kit'];
+const { al, down, mix, over, shape, slant } = AmbientLib['land'];
+
+
+
+
+
+
+
+const { sin, cos, max, min, PI } = Math, TAU = PI * 2;
+const poly = (c, pts) => { pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+/** The ring, its middle at (0, 0), `r` its opening: cut stones, wide and narrow by turns, a raised band with a fret cut into it, a keystone; a piece has broken out of its shoulder, and something has grown over it. */
+function ring(c, r) {
+  const A = r * 1.06, B = r * 1.27, n = 20, lit = (m) => 0.5 - 0.5 * (cos(m) * 0.72 + sin(m) * 0.7), rnd = dice(8); shape(c, '#153f60', (q) => { q.arc(0, 0, B, 0, TAU); q.arc(0, 0, r, 0, TAU, true); });
+  let a = -PI / 2 - PI / n; for (let i = 0; i < n; i++) { const w = (TAU / n) * (i % 2 ? 0.8 : 1.2), b = a + w, m = (a + b) / 2, e = 0.011, k = lit(m), out = i === 0 ? B * 1.075 : B * (i === 3 ? 0.93 : 1) * rnd.in(0.99, 1.008), gone = i === 3; shape(c, mix('#1f6680', i % 2 ? '#62c2b2' : '#7dd8c2', k), (q) => { if (gone) { q.moveTo(cos(a + e) * out * 1.03, sin(a + e) * out * 1.03); q.lineTo(cos(m - 0.04) * out * 0.95, sin(m - 0.04) * out * 0.95); q.lineTo(cos(m + 0.05) * out * 0.985, sin(m + 0.05) * out * 0.985); q.lineTo(cos(b - e) * out * 0.93, sin(b - e) * out * 0.93); } else q.arc(0, 0, out, a + e, b - e); q.arc(0, 0, A, b - e * 1.2, a + e * 1.2, true); q.closePath(); }); if (!gone) line(c, al('#e4fff2', 0.18 + 0.6 * k), r * 0.011, (q) => q.arc(0, 0, out * 0.988, a + 0.025, b - 0.025));
+    if (!gone) line(c, al(k > 0.45 ? '#1d6278' : '#8fe0d0', 0.62), r * 0.013, (q) => { const at = (u, v) => [cos(a + (b - a) * u) * (A + (out - A) * v), sin(a + (b - a) * u) * (A + (out - A) * v)], P = i % 2 ? [[0.22, 0.3], [0.22, 0.7], [0.78, 0.7], [0.78, 0.3]] : [[0.16, 0.7], [0.16, 0.28], [0.62, 0.28], [0.62, 0.56], [0.38, 0.56]]; P.forEach((p, x) => (x ? q.lineTo(...at(...p)) : q.moveTo(...at(...p)))); }); a = b; }
+  shape(c, slant(c, -r, -r, r, r, [0, '#e4fff4'], [0.5, '#7fd6c8'], [1, '#2f7f92']), (q) => { q.arc(0, 0, r * 1.062, 0, TAU); q.arc(0, 0, r, 0, TAU, true); }); line(c, al('#0f3558', 0.8), r * 0.01, (q) => q.arc(0, 0, r * 1.066, 0, TAU));
+  // what hangs down from its shoulder
+  for (const [m, long, k] of [[-2.52, 0.62, 0], [-2.4, 0.36, 1], [-2.24, 0.5, 2], [-0.98, 0.26, 3]]) { const x = cos(m) * B * 0.99, y = sin(m) * B * 0.99, L = r * long, X = (u) => x - r * 0.02 + r * 0.022 * sin(u * 5 + k); line(c, '#1d5a56', r * 0.011, (q) => { q.moveTo(x, y); for (let u = 0; u <= 1; u += 0.1) q.lineTo(X(u), y + L * u); }); for (let u = 0.06; u < 1; u += 0.085) { const f = Math.round(u * 100) % 2 ? 1 : -1, z = r * 0.045 * (1.15 - 0.5 * u); shape(c, u < 0.4 ? '#58b98a' : '#3d9a7c', (q) => { const px = X(u), py = y + L * u; q.moveTo(px, py); q.quadraticCurveTo(px + f * z * 0.9, py - z * 0.4, px + f * z * 1.25, py + z * 0.7); q.quadraticCurveTo(px + f * z * 0.3, py + z * 0.7, px, py); }); } }
+}
+/** What it stands on: a stone with a groove that holds the ring, a slab, three steps; the island under them, uneven, with a shore. `y`: where the water is. */
+function foot(c, x, y, r, s) {
+  const S = [['#3f8f98', '#1c4a72'], ['#5fb4ac', '#245a7c'], ['#3a8492', '#1a406a']], slab = (w, y0, h, [lit, dark], edge = '#c6f4e4') => { shape(c, over(c, x - w, x + w, [0, lit], [0.45, mix(lit, dark, 0.35)], [1, dark]), (q) => q.rect(x - w, y0, w * 2, h)); shape(c, over(c, x - w, x + w, [0, edge], [1, mix(edge, dark, 0.6)]), (q) => q.rect(x - w, y0, w * 2, max(1.4, h * 0.13))); };
+  { const at = ([u, v]) => [x + u * s, y - v * s], top = [[-318, 0], [-312, 9], [-296, 12], [-284, 27], [-258, 38], [-236, 34], [-226, 22], [-206, 19], [-194, 28], [-176, 26], [70, 26], [176, 25], [198, 32], [222, 30], [232, 15], [250, 11], [262, 19], [282, 17], [292, 7], [306, 6], [312, 0]], low = [-296, -252, -200, -112, -12, 84, 176, 226, 276]; shape(c, down(c, y - 28 * s, y, [0, '#4d4590'], [0.5, '#332f72'], [1, '#20225a']), (q) => poly(q, top.map(at)));
+    for (const [i, u] of low.entries()) { const v = low[i + 1] ?? 309, a = (z) => { for (let k = 1; k < top.length; k++) if (z <= top[k][0]) return top[k - 1][1] + ((top[k][1] - top[k - 1][1]) * (z - top[k - 1][0])) / (top[k][0] - top[k - 1][0]); return 0; }, k = i % 3; shape(c, down(c, y - 20 * s, y, [0, ['#5a519e', '#3d387e', '#4a438e'][k]], [1, ['#2c2b68', '#22235c', '#272862'][k]]), (q) => poly(q, [[u, a(u) - 5], [(u + v) / 2, a((u + v) / 2) - 6], [v, a(v) - 5], [v - 8, 0], [u + 9, 0]].map(at))); }
+    ribbon(c, '#8f86dc', top.slice(1, -1).map((o, i) => [...at(o), (i < 1 || i > 17 ? 0.5 : 0.8) * s])); for (const [u, v, W, H] of [[-344, 0, 12, 7], [334, 0, 11, 6]]) shape(c, down(c, y - H * s, y, [0, '#6f66b4'], [1, '#2c2b68']), (q) => poly(q, [[u - W, v], [u - W * 0.6, v + H * 0.8], [u, v + H], [u + W * 0.7, v + H * 0.5], [u + W, v]].map(at)));
+    const q = dice(4); for (const u of [-300, -222, -214, -206, 236, 244, 298, -180]) for (let i = 0; i < 4; i++) { const [px, py] = at([u + (i - 1.5) * 1.6, u < -290 ? 10 : u < -200 ? 19 : u < 0 ? 25 : u < 260 ? 12 : 5]), l = q.in(5, 11) * s, dx = (i - 1.5) * 1.6 * s + q.in(-1, 1) * s; shape(c, i % 2 ? '#4f9a8c' : '#3a7a80', (g) => { g.moveTo(px - 0.7 * s, py + 3 * s); g.quadraticCurveTo(px, py - l * 0.5, px + dx, py - l); g.quadraticCurveTo(px + 0.9 * s, py - l * 0.4, px + 0.7 * s, py + 3 * s); g.closePath(); }); } }
+  slab(r * 1.52, y - 30 * s, 11 * s, S[2]); slab(r * 1.36, y - 41 * s, 11 * s, S[0]); slab(r * 1.2, y - 53 * s, 12 * s, S[1]); cheek(c, x, y, r, s, 1.185, 0, ['#9fead6', '#46a0a6', '#1f5078']);
+}
+/** One side of the stone that holds the ring, cut out round about it at `k` of its opening, so that the ring stands in the groove between the one behind and the one before it. */
+function cheek(c, x, y, r, s, k, up, [lit, mid, dark]) {
+  const cy = y - 53 * s - r * 1.235, base = y - 52.5 * s, end = r * 1.13, tip = base - (40 + up) * s, a = Math.acos(min(1, (tip - cy) / (r * k))), arc = []; for (let i = 0; i <= 40; i++) { const m = a - (2 * a * i) / 40; arc.push([x - r * k * sin(m), cy + r * k * cos(m)]); }
+  const face = (q) => { q.moveTo(x - end, base); q.lineTo(x - end + r * 0.055, base - 15 * s); q.lineTo(x - end - r * 0.02, base - 20 * s); q.lineTo(x - end + r * 0.01, tip); for (const p of arc) q.lineTo(...p); q.lineTo(x + end - r * 0.01, tip); q.lineTo(x + end + r * 0.02, base - 20 * s); q.lineTo(x + end - r * 0.055, base - 15 * s); q.lineTo(x + end, base); q.closePath(); };
+  shape(c, slant(c, x - end, tip, x + end, base, [0, lit], [0.5, mid], [1, dark]), face); if (!up) ribbon(c, over(c, x - end, x + end, [0, '#eafff6'], [0.6, al('#bff0e0', 0.8)], [1, al('#bff0e0', 0.3)]), arc.slice(1, -1).map(([X, Y]) => [X, Y + 0.7 * s, 0.9 * s])); if (!up) { c.save(); c.beginPath(); face(c); c.clip(); for (const f of [-1, 1]) ribbon(c, al(f < 0 ? '#1d6278' : '#8fe0d0', 0.55), curve([[x + f * end * 0.93, base - 6 * s, 0.8 * s], [x + f * end * 0.55, base - 6 * s, 0.8 * s], [x + f * end * 0.3, base - 5 * s, 0.5 * s]], 5)); c.restore(); }
+}
+/** What is left of others: pillars, each broken in its own way, and stones; [across from the middle, wide, high, how it leans, the break (from left to right, below its height), what grows on it]. */
+const RUINS = [[-446, 27, 196, 0.02, [16, 0, 3, 26], 1], [-380, 24, 66, -0.13, [0, 14, 8, 22], 0], [396, 31, 124, 0, [4, 0, 0, 5], 2], [482, 25, 226, -0.045, [34, 30, 6, 0], 1]];
+function ruins(c, w, y, s) {
+  const tones = ['#8a7ccc', '#5f54a6', '#38347e'];
+  const near = min(1, (w / 2 / s - 24) / 500); // in a narrow window they stand nearer, so that its edge cuts none of them
+  RUINS.forEach(([X_, W, H, lean, cut_, grown], i) => { const X = X_ * near, at = ([u, v]) => { const x = X + u * W + sin(lean) * v, h = v * cos(lean) - u * W * sin(lean) * 0; return [w / 2 + x * s, y - h * s]; }, U = [-0.5, -0.16, 0.2, 0.5], T = cut_.map((d) => H - d), r = dice(30 + i);
+    for (let k = 0; k < 3; k++) shape(c, down(c, y - H * s, y, [0, tones[k]], [1, mix(tones[k], '#4a2f7c', 0.4)]), (q) => poly(q, [[U[k], -2], [U[k], T[k]], [U[k + 1], T[k + 1]], [U[k + 1], -2]].map(at))); // three faces, light, half, dark
+    ribbon(c, '#b9aef4', [[-0.47, 4], [-0.47, T[0] - 1]].map((o) => [...at(o), 0.8 * s])); for (let v = 30 + 6 * i, n = 0; v < min(...T) - 8; v += r.in(30, 42), n++) { ribbon(c, '#241f5c99', [[-0.5, v], [0.5, v - 0.5]].map((o) => [...at(o), 0.55 * s])); if (n % 2 === i % 2) shape(c, tones[2], (q) => poly(q, [[0.5, v + 7], [0.32, v + 2], [0.5, v - 6]].map(at))); }
+    if (i === 2) { for (const [v0, v1, W1] of [[H - 5, H + 1, 0.62], [H - 14, H - 6, 0.74]]) shape(c, over(c, ...[-W1, W1].map((u) => at([u, 0])[0]), [0, '#9a8ed8'], [0.5, '#6257a8'], [1, '#38347e']), (q) => poly(q, [[-W1, v0], [W1, v0], [W1 * (v0 > H - 6 ? 0.7 : 1), v1], [-W1, v1]].map(at))); } // it has kept its head
+    for (const [u, h] of [[0.86, 7], [0.7, 13]]) { shape(c, over(c, ...[-u, u].map((q) => w / 2 + (X + q * W) * s), [0, '#7f73c4'], [0.45, '#554b9a'], [1, '#322e76']), (q) => q.rect(w / 2 + (X - u * W) * s, y - h * s, 2 * u * W * s, (h === 7 ? 7.5 : 6.5) * s)); c.fillStyle = '#b9aef4'; c.fillRect(w / 2 + (X - u * W) * s, y - h * s, 2 * u * W * s, 1.1 * s); }
+    if (grown) { const [mx, my] = at([-0.1, (T[1] + T[2]) / 2]); if (grown === 1) shape(c, '#3f9a80', (q) => poly(q, [[-0.5, T[0] + 1], [-0.16, T[1] + 2], [0.2, T[2] + 2], [0.2, T[2] - 5], [0.02, T[2] - 9], [-0.16, T[1] - 6], [-0.34, T[0] - 10], [-0.5, T[0] - 6]].map(at))); for (const [u, long] of grown === 2 ? [[-0.4, 52], [-0.18, 34], [0.3, 26]] : [[-0.3, 30]]) { const [px, py] = at([u, grown === 2 ? H - 13 : T[1] - 6]); ribbon(c, '#2f7f74', curve([[px, py, 0.6 * s], [px + 2 * s, py + long * 0.5 * s, 0.55 * s], [px - 1 * s, py + long * s, 0.3 * s]], 8)); for (let v = 5; v < long; v += 5.5) shape(c, v % 11 < 6 ? '#58b98a' : '#3d9a7c', (q) => { const f = Math.round(v / 5.5) % 2 ? 1 : -1, X_ = px + 1.5 * s * sin((v / long) * 3), Y = py + v * s, z = 4.4 * s * (1.1 - (0.5 * v) / long); q.moveTo(X_, Y); q.quadraticCurveTo(X_ + f * z * 0.9, Y - z * 0.4, X_ + f * z * 1.2, Y + z * 0.6); q.quadraticCurveTo(X_ + f * z * 0.3, Y + z * 0.7, X_, Y); }); } void mx; void my; } });
+  // a drum that has rolled away
+  { const x = w / 2 + 348 * s, R = 15 * s, L = 34 * s; shape(c, down(c, y - 2 * R, y, [0, '#8a7ccc'], [0.5, '#554b9a'], [1, '#2f2b70']), (q) => { q.moveTo(x - L / 2, y - 2 * R + 3 * s); q.lineTo(x + L / 2, y - 2 * R + 6 * s); q.lineTo(x + L / 2, y + 1); q.lineTo(x - L / 2, y + 1); q.closePath(); }); shape(c, '#a497e4', (q) => q.ellipse(x - L / 2, y - R + 2 * s, R * 0.46, R - 1 * s, 0.03, 0, TAU)); shape(c, '#b4a9ee', (q) => q.ellipse(x - L / 2, y - R + 2 * s, R * 0.27, R * 0.6, 0.03, 0, TAU)); }
+}
+/** The rock that closes the place in, far and near: the edge towards the middle, [across, up from the water], from the top down. */
+const ROCK = [
+  [[[-430, 640], [-410, 330], [-370, 302], [-384, 214], [-332, 182], [-338, 116], [-276, 92], [-270, 44], [-206, 26], [-196, -20]], -1, ['#9a68b8', '#6a4398', '#d08cb2', '#c4a4e0'], 5], [[[440, 640], [428, 380], [384, 350], [398, 236], [340, 204], [350, 124], [290, 96], [282, 40], [222, 22], [210, -20]], 1, ['#905fb0', '#623e92', '#c886ae', '#b898da'], 6],
+  [[[-560, 640], [-536, 392], [-486, 366], [-500, 262], [-452, 230], [-458, 150], [-404, 118], [-398, 52], [-342, 30], [-330, -20]], -1, ['#6f4ba4', '#3f2b78', '#8f5a9e', '#a58ce0'], 7], [[[570, 640], [548, 420], [500, 396], [512, 286], [462, 250], [470, 160], [420, 132], [414, 58], [364, 34], [350, -20]], 1, ['#64449a', '#38276e', '#865498', '#9a80d6'], 8],
+];
+/** The place without its water, for a card `w` wide: the cliffs, what is left of the others, the island; `y`: where the water is. */
+function shore(c, w, y, s) { ROCK.forEach(([pts, side, tones, seed]) => wall(c, pts, side, tones, ([u, v]) => [w / 2 + u * s, y - v * s], y / s + 60, seed, s, 150)); ruins(c, w, y, s); }
+/** The one moon there is: where it stands in this sky (0) and in the other (1), and between them while the sky turns: [across, down, how large (of the ring's opening), how it lies, its colour]. */
+const moonAt = (o) => { const go = (u, v) => u + (v - u) * o; return [go(0.26, -0.26), go(-0.28, 0.26), go(0.36, 0.24), go(0, 0.72), [1, go(1, 0.95), go(1, 0.79)]]; };
+/** A crescent of size `R`, its middle at (0, 0), on a canvas of its own. */
+function crescent(c, R, colour) { const t = c.getTransform(), k = max(2, Math.hypot(t.a, t.b) * 1.5), m = Object.assign(document.createElement('canvas'), { width: Math.ceil(R * 2.5 * k), height: Math.ceil(R * 2.5 * k) }), q = m.getContext('2d'); q.scale(m.width / (R * 2.5), m.width / (R * 2.5)); q.translate(R * 1.25, R * 1.25); q.fillStyle = colour; q.beginPath(); q.arc(0, 0, R, 0, TAU); q.fill(); q.globalCompositeOperation = 'destination-out'; q.beginPath(); q.arc(R * 0.42, R * -0.12, R * 0.86, 0, TAU); q.fill(); c.drawImage(m, -R * 1.25, -R * 1.25, R * 2.5, R * 2.5); }
+/** The sky in the ring: this one, or the other, and a few stars that are in both. `moon`: with it, for a picture that stands still. */
+function within(c, r, i, moon = true) {
+  c.fillStyle = down(c, -r, r, ...(i ? [[0, '#ffc9a0'], [0.5, '#ee6f9c'], [1, '#7a2f86']] : [[0, '#1f7f9a'], [0.5, '#6fd8b8'], [1, '#fff2b8']])); c.fillRect(-r, -r, 2 * r, 2 * r);
+  if (moon) { const [x, y, k, turn] = moonAt(i), R = k * r, halo = c.createRadialGradient(x * r, y * r, 0, x * r, y * r, R * 2.7); halo.addColorStop(0, i ? '#fff0c0b0' : '#ffffff90'); halo.addColorStop(1, '#ffffff00'); c.fillStyle = halo; c.fillRect(-r, -r, 2 * r, 2 * r); c.save(); c.translate(x * r, y * r); c.rotate(turn); crescent(c, R, i ? '#fff3c9' : '#ffffff'); c.restore(); }
+  c.fillStyle = '#ffffffc0'; for (const [X, Y, z] of [[-0.56, -0.46, 0.022], [-0.4, 0.62, 0.016], [0.56, 0.42, 0.022], [-0.68, 0.04, 0.015], [0.12, 0.66, 0.018], [0.1, -0.7, 0.014]]) { c.beginPath(); c.arc(X * r, Y * r, z * r, 0, TAU); c.fill(); }
+}
+/** How far up from the lower edge the water reaches, of the whole height; on the card too. */
+const WATER = 0.23;
+return { ring, foot, cheek, shore, moonAt, within, WATER };
+})();
+
+// ──────────── window/js/hill.js ────────────
+AmbientLib['hill'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { curve, dice, ribbon } = AmbientLib['kit'];
+const { al, down, over, shape } = AmbientLib['land'];
+
+
+
+
+
+
+const { sin, cos, max, min, PI, hypot } = Math, TAU = PI * 2;
+const at = (pts, u) => { for (let i = 1; i < pts.length; i++) if (u <= pts[i][0]) { const [a, b] = pts[i - 1], [d, e] = pts[i], v = (u - a) / (d - a), w = v * v * (3 - 2 * v); return b + (e - b) * w; } return pts.at(-1)[1]; };
+
+/** A hill: its crest, the light on it, and its hollows. */
+function hill(c, w, h, pts, folds, [lit, body, low, rim], s) {
+  const crest = (q) => { q.moveTo(-9, at(pts, -0.02) * h); for (let i = 0; i <= 120; i++) q.lineTo((i / 120) * w, at(pts, i / 120) * h); q.lineTo(w + 9, at(pts, 1.02) * h); }, top = min(...pts.map((p) => p[1])) * h; shape(c, down(c, top, h, [0, lit], [0.4, body], [1, low]), (q) => { crest(q); q.lineTo(w + 9, h + 9); q.lineTo(-9, h + 9); q.closePath(); });
+  c.save(); c.beginPath(); crest(c); c.lineTo(w + 9, h + 9); c.lineTo(-9, h + 9); c.closePath(); c.clip(); for (const [u, lean, wide, long, k = 0.5] of folds) { const x = u * w, y = at(pts, u) * h, L = long * h, g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, al(low, k)); g.addColorStop(0.45, al(low, k * 0.55)); g.addColorStop(1, al(low, 0)); c.save(); c.translate(x + lean * L * 0.5, y + L * 0.42); c.rotate(-Math.atan(lean)); c.scale(wide * w, L * 0.62); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); } c.restore();
+  ribbon(c, over(c, 0, w, [0, al(rim, 0.1)], [0.57, al(rim, 0.75)], [1, al(rim, 0.2)]), Array.from({ length: 121 }, (_, i) => [(i / 120) * w, at(pts, i / 120) * h + 0.5 * s, 0.8 * s]));
+}
+/** One tuft, its root at (0, 0), growing up, some 60 high: `n` blades of their own length and bend; those with plumes carry a few on stalks. */
+const KINDS = [[9, 30, 0.9, 0], [12, 44, 0.75, 0], [15, 36, 1.15, 0], [10, 48, 0.7, 3], [8, 40, 0.8, 5]];
+function tuft(c, kind, s, [dark, half, rim]) {
+  const [n, high, open, plumes] = KINDS[kind], r = dice(40 + kind); { const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, '#2a0f34b0'); g.addColorStop(1, '#2a0f3400'); c.save(); c.translate(2 * s, 1 * s); c.scale(17 * s, 2.6 * s); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); } for (let i = 0; i < n; i++) { const f = (i / (n - 1)) * 2 - 1 + r.in(-0.12, 0.12), H = high * (1 - 0.42 * f * f) * r.in(0.72, 1.12), D = f * open * H * 0.55 + r.in(-2, 2), k = r.in(0.75, 1.25), p = curve([[f * 3.4, 1.5, k], [f * 4 + D * 0.12, -H * 0.42, k * 0.9], [f * 4 + D * 0.48, -H * 0.8, k * 0.55], [f * 4 + D, -H, 0.08]], 6).map(([x, y, e]) => [x * s, y * s, e * s]); ribbon(c, r() < 0.32 ? half : dark, p); if (f > 0.2 && r() < 0.5) ribbon(c, rim, p.slice(5, -1).map(([x, y, e]) => [x + e * 0.8, y, e * 0.22])); }
+  for (let i = 0; i < plumes; i++) { const f = plumes > 1 ? (i / (plumes - 1)) * 2 - 1 : 0, H = (56 + 12 * r()) * (1 - 0.16 * f * f), D = f * 17 + 4, p = curve([[f * 2, 1, 0.7], [f * 3 + D * 0.15, -H * 0.5, 0.55], [f * 3 + D * 0.55, -H * 0.86, 0.45], [f * 3 + D, -H, 0.3]], 8); ribbon(c, dark, p.map(([x, y, e]) => [x * s, y * s, e * s]));
+    // the plume: soft, along the end of its stalk, all to one side, its hairs finer and finer
+    const top = p.at(-1), g = 1, plume = curve([p.at(-12), [top[0] + 2.4, top[1] + 2, 1], [top[0] + 9 + 3 * f, top[1] + 4.5, 1]], 9).map(([x, y], j, l) => [x, y, 1.9 * sin(PI * min(1, (j + 1.2) / (l.length + 0.6))) ** 0.8]); ribbon(c, half, plume.map(([x, y, e]) => [x * s, y * s, e * s])); ribbon(c, al(rim, 0.75), plume.map(([x, y, e]) => [x * s, (y - e * 0.45) * s, e * 0.42 * s]));
+    plume.forEach(([x, y, e], j) => { if (j < 2 || j > plume.length - 2) return; for (const v of [-1, 1]) { const l = (3.2 + 3 * r()) * (e / 1.9); ribbon(c, v < 0 ? al(rim, 0.8) : half, [[x * s, (y + v * e * 0.6) * s, 0.28 * s], [(x + l * 0.7 * g) * s, (y + v * e * 0.8 + (v < 0 ? -0.2 : 1.1)) * s, 0.2 * s], [(x + l * 1.3 * g) * s, (y + v * e * 0.7 + (v < 0 ? 0.6 : 2.4)) * s, 0.04 * s]]); } }); }
+}
+/** The spear, its foot at (0, 0), upright, 86 units long: shaft with its bindings, the socket, the blade with two faces. */
+function spear(c, u) {
+  c.save(); c.scale(u, u); shape(c, over(c, -0.8, 0.8, [0, '#2a1222'], [0.42, '#a85a3e'], [0.6, '#8a4434'], [1, '#33131f']), (q) => q.rect(-0.78, -63, 1.56, 63)); for (const y of [-56.4, -34.2, -31.8, -9.2]) { shape(c, over(c, -1, 1, [0, '#9a6a3a'], [0.4, '#ffe2a0'], [1, '#7a4a30']), (q) => q.roundRect(-1, y - 0.42, 2, 0.84, 0.3)); shape(c, '#1c0c1a66', (q) => q.rect(-0.78, y + 0.42, 1.56, 0.34)); }
+  shape(c, over(c, -1.25, 1.25, [0, '#5d4a3a'], [0.42, '#ffe9ae'], [1, '#7a5030']), (q) => { q.moveTo(-1.25, -61.6); q.lineTo(-0.72, -68); q.lineTo(0.72, -68); q.lineTo(1.25, -61.6); q.closePath(); }); shape(c, '#6a4a34', (q) => q.rect(-0.86, -67, 1.72, 0.4));
+  const half = (f) => (q) => { q.moveTo(0, -86); q.quadraticCurveTo(f * 1.15, -79, f * 1.82, -72.6); q.quadraticCurveTo(f * 1.75, -69.4, f * 0.72, -67.7); q.lineTo(0, -67.7); q.closePath(); }; shape(c, down(c, -86, -67, [0, '#ffffff'], [1, '#c2d2f2']), half(-1)); shape(c, down(c, -86, -67, [0, '#8fa2d2'], [1, '#33406f']), half(1)); ribbon(c, '#ffffff', [[0, -85.6, 0.05], [0.02, -76, 0.17], [0, -68, 0.17]]); ribbon(c, '#e8f0ff', [[-0.05, -85.8, 0.03], [-1.08, -79, 0.1], [-1.72, -72.6, 0.1]]); c.restore();
+}
+return { hill, tuft, spear };
+})();
+
+// ──────────── window/js/sect.js ────────────
+AmbientLib['sect'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { curve, ribbon } = AmbientLib['kit'];
+const { al, down, over, shape } = AmbientLib['land'];
+
+
+
+
+
+
+
+const { sin, cos, max, min, hypot, PI } = Math, TAU = PI * 2;
+const poly = (c, pts) => { pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+/** A terrace: a level floor on a wall of dressed stone, that goes down into the slope. */
+function terrace(c, x, y, W, s, H = 0.42, [lit, body, seam, edge] = ['#7d78c2', '#5d58a6', '#38347c', '#c9c8f4']) {
+  const w = W * 0.86, h = W * H, b = max(3 * s, W * 0.055); shape(c, down(c, y, y + h, [0, lit], [0.4, body], [1, al(body, 0)]), (q) => poly(q, [[x - w, y], [x + w, y], [x + w + h * 0.13, y + h * 0.55], [x + w - h * 0.08, y + h], [x - w + h * 0.2, y + h], [x - w - h * 0.11, y + h * 0.6]]));
+  c.save(); c.beginPath(); poly(c, [[x - w, y], [x + w, y], [x + w + h * 0.12, y + h], [x - w - h * 0.12, y + h]]); c.clip(); for (let r = 0; r * b < h; r++) { const Y = y + r * b, a = 0.4 * (1 - (r * b) / h); c.fillStyle = al(seam, a); c.fillRect(x - w * 1.1, Y, w * 2.2, max(0.5, 0.6 * s)); for (let i = -9; i < 10; i++) c.fillRect(x + (i + (r % 2) * 0.5) * b * 2.1, Y, max(0.5, 0.6 * s), b); } c.restore();
+  shape(c, edge, (q) => q.rect(x - w - 1.5 * s, y - 2.2 * s, 2 * w + 3 * s, 2.6 * s)); shape(c, al(seam, 0.5), (q) => q.rect(x - w, y + 0.4 * s, 2 * w, 1.6 * s));
+}
+/** A path with steps up a slope: `pts` [x, y, half its width]. */
+function steps(c, pts, s) {
+  const p = curve(pts, 10); ribbon(c, al('#2b2768', 0.4), p.map(([x, y, w]) => [x + 0.6 * s, y + 1.8 * s, w * 1.12])); ribbon(c, '#e2bcb8', p); let run = 0; for (let i = 1; i < p.length; i++) { const [x0, y0, w0] = p[i - 1], [x1, y1] = p[i], m = hypot(x1 - x0, y1 - y0); for (run -= m; run < 0; run += w0 * 1.5) { const u = min(1, max(0, 1 + run / m)), x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u, tx = (x1 - x0) / m, ty = (y1 - y0) / m; ribbon(c, '#7a609c', [[x - ty * w0 * 0.98, y + tx * w0 * 0.98, w0 * 0.12], [x + ty * w0 * 0.98, y - tx * w0 * 0.98, w0 * 0.12]]); } }
+}
+/** Up the stair: where a part of the way is, [y, half the width]; from `y0`, `w0` at its foot to `y1`, `w1`. */
+const flight = (y0, y1, w0, w1) => (v) => { const e = 1 - (1 - v) ** 1.32; return [y0 + (y1 - y0) * e, w0 + (w1 - w0) * e]; };
+/** The stair, seen from its foot: `n` steps, each a riser in the shade and a tread in the light of the gate; at both sides a cheek of stone with a balustrade: posts, a rail from post to post, a panel under it. */
+function stair(c, x, at, n, s) {
+  for (let i = 0; i < n; i++) { const [a, wa] = at(i / n), [b, wb] = at((i + 1) / n), H = a - b, t = b + H * (0.34 - 0.16 * (i / n)), wt = wa + ((wb - wa) * (a - t)) / H; // riser, then what one sees of the tread
+    shape(c, over(c, x - wa, x + wa, [0, '#3a357c'], [0.26, '#5a4a8c'], [0.42, '#b07a88'], [0.5, '#d79a86'], [0.58, '#b07a88'], [0.74, '#5a4a8c'], [1, '#3a357c']), (q) => poly(q, [[x - wa, a + 0.4], [x + wa, a + 0.4], [x + wt, t], [x - wt, t]])); shape(c, down(c, t, a, [0, '#1e1a4e66'], [0.5, '#1e1a4e11'], [1, '#1e1a4e00']), (q) => poly(q, [[x - wa, a], [x + wa, a], [x + wt, t], [x - wt, t]]));
+    shape(c, over(c, x - wt, x + wt, [0, '#7f79c4'], [0.28, '#b19ac4'], [0.42, '#ffd9a4'], [0.5, '#fff3cf'], [0.58, '#ffd9a4'], [0.72, '#b19ac4'], [1, '#7f79c4']), (q) => poly(q, [[x - wt, t + 0.3], [x + wt, t + 0.3], [x + wb, b], [x - wb, b]])); }
+  const thick = (w) => w * 0.17, mid = (f, v) => { const [y, w] = at(v); return [x + f * (w + thick(w) * 0.5), y, w]; };
+  for (const f of [-1, 1]) {
+    const P = Array.from({ length: 25 }, (_, i) => at(i / 24)), drop = (w) => w * 0.09; // the cheek: its top, and the side it turns to the steps
+    shape(c, f < 0 ? '#6f69b4' : '#8d88cf', (q) => poly(q, [...P.map(([y, w]) => [x + f * w, y - drop(w)]), ...P.map(([y, w]) => [x + f * (w + thick(w)), y - drop(w)]).reverse()])); shape(c, f < 0 ? '#4a4590' : '#3a3580', (q) => poly(q, [...P.map(([y, w]) => [x + f * w, y - drop(w)]), ...P.map(([y, w]) => [x + f * w, y]).reverse()])); shape(c, '#2f2a72', (q) => poly(q, [...P.map(([y, w]) => [x + f * (w + thick(w)), y - drop(w)]), ...P.map(([y, w]) => [x + f * (w + thick(w) * 1.12), y + drop(w) * 0.5]).reverse()]));
+    const V = [0.02, 0.19, 0.36, 0.52, 0.67, 0.81, 0.95], post = (v) => { const [X, y, w] = mid(f, v), k = w * 0.062, H = w * 0.25, Y = y - drop(w); return { X, Y, k, H }; };
+    const run = Array.from({ length: 41 }, (_, i) => post(V[0] + ((V.at(-1) - V[0]) * i) / 40)), band = (lo, hi) => (q) => poly(q, [...run.map((o) => [o.X, o.Y - o.H * lo]), ...run.map((o) => [o.X, o.Y - o.H * hi]).reverse()]); // one rail from the first post to the last, and under it one panel; the posts stand before them
+    shape(c, down(c, run.at(-1).Y - run.at(-1).H, run[0].Y, [0, '#5a55a4'], [1, '#423d88']), band(0.04, 0.64)); shape(c, '#7f7ac6', band(0.1, 0.16)); shape(c, '#cbc9f8', band(0.6, 0.74));
+    for (let i = V.length - 1; i >= 0; i--) { const A = post(V[i]);
+      const { X, Y, k, H } = A; shape(c, over(c, X - k, X + k, [0, '#8a85cc'], [0.6, '#b9b7f0'], [1, '#6f6ab6']), (q) => q.rect(X - k, Y - H * 0.86, k * 2, H * 0.92)); shape(c, '#d0cffa', (q) => q.rect(X - k * 1.35, Y - H * 0.93, k * 2.7, H * 0.09)); shape(c, over(c, X - k, X + k, [0, '#8a85cc'], [0.6, '#d0cffa'], [1, '#6f6ab6']), (q) => { q.moveTo(X - k * 0.95, Y - H * 0.93); q.bezierCurveTo(X - k * 1.25, Y - H * 1.08, X - k * 0.5, Y - H * 1.16, X, Y - H * 1.24); q.bezierCurveTo(X + k * 0.5, Y - H * 1.16, X + k * 1.25, Y - H * 1.08, X + k * 0.95, Y - H * 0.93); q.closePath(); }); }
+  }
+}
+/** The gate in units (4 pillars, a beam through them, three roofs), its foot in the middle at (0, 0), growing up. */
+function gate(c) {
+  const roof = (x, y, w, h) => { const top = w * 0.58, path = (q) => { q.moveTo(x - w, y - h * 0.1); q.quadraticCurveTo(x - w * 0.72, y - h * 0.12, x - top, y - h); q.lineTo(x + top, y - h); q.quadraticCurveTo(x + w * 0.72, y - h * 0.12, x + w, y - h * 0.1); q.quadraticCurveTo(x + w * 0.86, y + h * 0.24, x + w * 0.72, y + h * 0.26); q.lineTo(x - w * 0.72, y + h * 0.26); q.quadraticCurveTo(x - w * 0.86, y + h * 0.24, x - w, y - h * 0.1); };
+    shape(c, '#221d52', (q) => q.rect(x - w * 0.62, y + h * 0.2, w * 1.24, h * 0.22)); shape(c, down(c, y - h, y + h * 0.26, [0, '#7f8fdc'], [0.55, '#4a50a0'], [1, '#2c2b6c']), path); c.save(); c.beginPath(); path(c); c.clip(); const n = Math.round(w * 1.7); for (let i = 0; i <= n; i++) { const u = (i / n) * 2 - 1, X0 = x + u * top, X1 = x + u * w * 0.92; ribbon(c, '#262460', curve([[X0, y - h, 0.1], [x + u * (top + (w - top) * 0.28), y - h * 0.4, 0.13], [X1, y + h * 0.26, 0.17]], 6)); } c.restore();
+    shape(c, '#cfd8ff', (q) => { q.moveTo(x - top - 0.7, y - h - 1.1); q.quadraticCurveTo(x - top + 0.2, y - h - 0.55, x - top + 1, y - h - 0.5); q.lineTo(x + top - 1, y - h - 0.5); q.quadraticCurveTo(x + top - 0.2, y - h - 0.55, x + top + 0.7, y - h - 1.1); q.lineTo(x + top + 0.3, y - h + 0.3); q.lineTo(x - top - 0.3, y - h + 0.3); q.closePath(); }); // the ridge, its ends up
+    for (const f of [-1, 1]) ribbon(c, '#a9b8f4', curve([[x + f * top, y - h, 0.3], [x + f * w * 0.72, y - h * 0.26, 0.34], [x + f * w, y - h * 0.12, 0.2]], 8)); ribbon(c, '#a9b8f4', curve([[x - w, y - h * 0.08, 0.14], [x - w * 0.84, y + h * 0.18, 0.24], [x - w * 0.7, y + h * 0.24, 0.26], [x, y + h * 0.25, 0.26], [x + w * 0.7, y + h * 0.24, 0.26], [x + w * 0.84, y + h * 0.18, 0.24], [x + w, y - h * 0.08, 0.14]], 8)); };
+  const beam = (x0, x1, y, h) => { shape(c, down(c, y - h, y, [0, '#8f9ae6'], [0.16, '#5a5cae'], [0.2, '#4a4a9a'], [1, '#2c2866']), (q) => q.rect(x0, y - h, x1 - x0, h)); for (const [x, f] of [[x0, 1], [x1, -1]]) shape(c, '#c4ccfa', (q) => q.rect(f > 0 ? x : x - 0.9, y - h, 0.9, h)); };
+  for (const [x, w, y] of [[-25, 3.6, -21], [-11, 4.4, -30.5], [11, 4.4, -30.5], [25, 3.6, -21]]) { const f = x < 0 ? 1 : -1; shape(c, over(c, x - (f * w) / 2, x + (f * w) / 2, [0, '#4c1540'], [0.45, '#a82a48'], [0.8, '#f07252'], [1, '#ffab74']), (q) => q.rect(x - w / 2, y, w, -y - 1.6)); shape(c, over(c, x - f * w * 0.8, x + f * w * 0.8, [0, '#4a4692'], [0.6, '#8d88d0'], [1, '#d2cffa']), (q) => { q.moveTo(x - w * 0.6, -2.4); q.lineTo(x + w * 0.6, -2.4); q.quadraticCurveTo(x + w * 0.88, -1.6, x + w * 0.8, 0.1); q.lineTo(x - w * 0.8, 0.1); q.quadraticCurveTo(x - w * 0.88, -1.6, x - w * 0.6, -2.4); }); }
+  beam(-29, 29, -13.6, 3.2); beam(-13.6, 13.6, -25.6, 2.2); for (const x of [-18, 18]) beam(x - 9.6, x + 9.6, -17.5, 1.8); // through the pillars, with the same ends on both sides
+  roof(-21.5, -21.6, 14, 5); roof(21.5, -21.6, 14, 5); roof(0, -31.4, 22, 6.8);
+}
+return { terrace, steps, flight, stair, gate };
+})();
+
+// ──────────── window/js/ravine.js ────────────
+AmbientLib['ravine'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { hall } = AmbientLib['heights'];
+const { crag, ribbon, wall } = AmbientLib['kit'];
+const { down, over, shape } = AmbientLib['land'];
+const { terrace } = AmbientLib['sect'];
+
+
+
+
+
+
+
+
+const { sin, max, min, PI, floor } = Math, TAU = PI * 2;
+const poly = (c, pts) => { pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+const HOUSE = { wall: '#3c1638', post: '#9a3050', tile: '#262460', edge: '#a0a8f2', light: '#ffce8c' };
+/** The way up: the landings of the stair, the two ends of the bridge, the far end of the terrace: [across from the middle, up from below]; a lamp at each. */
+const STAIR = [[-324, 22], [-236, 62], [-318, 102], [-234, 142], [-308, 182], [-214, 218], [-112, 218], [140, 218]];
+/** The walls of the ravine, far, middle and near: the edge of each towards the gap, [across, up] from the top down. Where it comes forward there is a ledge. */
+const WALLS = {
+  far: [[[-128, 640], [-118, 520], [-96, 488], [-104, 372], [-72, 338], [-80, 236], [-52, 208], [-46, -20]], [[134, 640], [126, 500], [98, 470], [104, 352], [80, 322], [88, 220], [60, 190], [54, -20]]],
+  mid: [[[-236, 640], [-228, 456], [-194, 428], [-208, 312], [-176, 286], [-184, 170], [-172, 80], [-160, -20]], [[258, 640], [246, 508], [222, 486], [250, 372], [212, 344], [228, 244], [206, 214], [222, 118], [196, 92], [200, -20]]],
+  near: [[[-404, 640], [-392, 452], [-344, 424], [-358, 336], [-326, 312], [-318, 280], [-240, 262], [-208, 250], [-203, 217], [-186, 208], [-188, 176], [-204, 158], [-198, 84], [-172, 62], [-164, -20]], [[424, 640], [410, 484], [362, 456], [378, 338], [394, 318], [388, 218], [338, 190], [348, 96], [302, 68], [294, -20]]],
+};
+const TONES = { far: ['#8a76c8', '#5a4aa2', '#a884c4', '#b4a8ee'], mid: ['#6152a8', '#372e7a', '#6c4e98', '#9d94e6'], near: ['#403a82', '#1d1b4e', '#2b2260', '#7f79d6'] };
+/** The stair in the wall: every flight stands in a cut, the rock's inside dark behind it, its steps with their fronts; the landings are slabs that hold it. It comes up from below the picture. */
+function climb(c, at, s) {
+  const way = [[-244, -20], ...STAIR]; for (let i = 0; i < 6; i++) { const [x0, y0] = way[i], [x1, y1] = way[i + 1], f = Math.sign(x1 - x0), A = [x0 + f * 13, y0], B = [x1 - f * 13, y1], k = Math.round((B[1] - A[1]) / 4.6), up = 27, edge = [];
+    // the cut: over the steps as high as somebody needs it
+    const cut = [[A[0] - f * 26, y0], [A[0] - f * 25, y0 + 24], [A[0] - f * 4, y0 + up + 3], [(A[0] * 2 + B[0]) / 3, y0 + (y1 - y0) / 3 + up - 2], [(A[0] + 2 * B[0]) / 3, y0 + ((y1 - y0) * 2) / 3 + up + 3], [B[0] + f * 2, y1 + up], ...(i === 5 ? [[-206, y1 + up - 1], [-204, y1]] : [[B[0] + f * 26, y1 + 25], [B[0] + f * 27, y1]]), [B[0], y1]]; shape(c, down(c, ...[y1 + up, y0].map((v) => at([0, v])[1]), [0, '#14123f'], [1, '#231f5c']), (q) => poly(q, [...cut, A].map(at))); ribbon(c, '#8f88dc', cut.slice(1, 7).map((o) => [...at(o), 0.7 * s])); ribbon(c, '#0c0a2c80', cut.slice(1, 7).map(([x, y]) => [...at([x, y - 2.6]), 1.6 * s]));
+    for (let j = 0; j <= k; j++) { const u = j / k, X = A[0] + (B[0] - A[0]) * u, Y = A[1] + (B[1] - A[1]) * u; edge.push([X, Y]); if (j < k) edge.push([X, A[1] + ((B[1] - A[1]) * (j + 1)) / k]); }
+    // the steps: light on every tread, the front of the flight in the shade below, running out into the rock
+    shape(c, down(c, at([0, y1])[1], at([0, y0 - 22])[1], [0, '#6f67b6'], [1, '#3a3478']), (q) => poly(q, [...edge, [B[0], B[1] - 13], [A[0], A[1] - 13]].map(at))); shape(c, down(c, at([0, y1 - 13])[1], at([0, y0 - 40])[1], [0, '#1f1c54cc'], [1, '#1f1c5400']), (q) => poly(q, [[B[0], B[1] - 13], [A[0], A[1] - 13], [A[0], A[1] - 28], [B[0], B[1] - 30]].map(at))); for (let j = 1; j < edge.length - 1; j += 2) ribbon(c, '#cfc9ff', [[...at(edge[j]), 0.75 * s], [...at(edge[j + 1]), 0.75 * s]]); }
+  for (let i = 0; i < 6; i++) { const [x, y] = STAIR[i], W = i === 5 ? 22 : 18, [l, t] = at([x - W, y]); shape(c, down(c, t, t + 13 * s, [0, '#8a82cc'], [0.35, '#5a529e'], [1, '#3a3478']), (q) => poly(q, [[x - W, y], [x + W, y], [x + W - 3, y - 13], [x - W + 3, y - 13]].map(at))); c.fillStyle = '#d6d0ff'; c.fillRect(l - 1 * s, t - 1 * s, (2 * W + 2) * s, 2 * s); shape(c, '#17144466', (q) => poly(q, [[x - W + 3, y - 13], [x + W - 3, y - 13], [x + W - 7, y - 22], [x - W + 8, y - 24]].map(at))); }
+}
+/** The bridge from the last landing to the terrace: one arch between two rocks, a rail on posts from end to end. */
+function bridge(c, at, s) {
+  const [x0, y] = STAIR[5], [x1] = STAIR[6], a = x0 + 16, b = x1 + 4, top = (u) => y + 15 * sin(PI * u), X = (u) => a + (b - a) * u, N = 24, line = (d) => Array.from({ length: N + 1 }, (_, i) => [X(i / N), top(i / N) + d]), under = Array.from({ length: N + 1 }, (_, i) => { const u = i / N, v = 0.08 + 0.84 * u; return [X(v), y - 44 + 50 * sin(PI * u) ** 0.62]; });
+  shape(c, down(c, at([0, y + 15])[1], at([0, y - 50])[1], [0, '#8f86d8'], [0.4, '#625aa8'], [1, '#3a3478']), (q) => poly(q, [...line(0), [b, y - 44], ...under.slice().reverse(), [a, y - 44]].map(at))); ribbon(c, '#aaa2ee', under.map((o) => [...at(o), 1.1 * s])); for (let i = 1; i < N; i++) { const [p, q] = under[i], [m, n] = under[i - 1], l = Math.hypot(p - m, q - n), dx = (-(q - n) / l) * 7, dy = ((p - m) / l) * 7; ribbon(c, '#3a347899', [[...at([p, q]), 0.45 * s], [...at([p + dx, q + dy]), 0.45 * s]]); } // the stones of the arch
+  ribbon(c, '#d6d0ff', line(0).map((o) => [...at(o), 1.1 * s])); ribbon(c, '#8a82cc', line(4.2).map((o) => [...at(o), 0.6 * s])); ribbon(c, '#c4bdf8', line(10.5).map((o) => [...at(o), 1 * s])); for (let i = 0; i <= 6; i++) { const u = i / 6, [px, py] = at([X(u), top(u)]), e = i % 6 ? 0 : 1; shape(c, over(c, px - 2 * s, px + 2 * s, [0, '#a9a1ea'], [1, '#5a529e']), (q) => q.rect(px - (1.3 + 0.6 * e) * s, py - (12.5 + 2.5 * e) * s, (2.6 + 1.2 * e) * s, (13 + 2.5 * e) * s)); shape(c, '#d6d0ff', (q) => q.arc(px, py - (13 + 2.8 * e) * s, (1.7 + 0.7 * e) * s, 0, TAU)); }
+}
+const MOUND = { left: [[-0.45, 0], [-0.455, 0.2], [-0.43, 0.32], [-0.46, 0.46], [-0.43, 0.56], [-0.52, 0.68], [-0.55, 1]], right: [[0.55, 0], [0.56, 0.19], [0.62, 0.27], [0.6, 0.5], [0.61, 0.68], [0.7, 0.78], [0.72, 1]], ridges: [[[-0.28, 0], [-0.24, 0.16], [-0.31, 0.32], [-0.24, 0.52], [-0.32, 0.72], [-0.28, 1]], [[-0.02, 0], [0.03, 0.2], [-0.05, 0.38], [0.02, 0.6], [-0.04, 0.8], [0.0, 1]], [[0.27, 0], [0.24, 0.2], [0.32, 0.36], [0.26, 0.56], [0.36, 0.76], [0.33, 1]]], cracks: [[[-0.05, 0.38], [-0.12, 0.46], [-0.1, 0.58]]] };
+/** The whole of it as it stands under low clouds, for a card: `at` as in the picture, `T` how high it reaches. The clouds and the lamps' light come after it. */
+function still(c, at, s, T) {
+  for (const k of ['far', 'mid']) { for (const [i, side] of [[0, -1], [1, 1]]) wall(c, WALLS[k][i], side, TONES[k], at, T, (k === 'far' ? 3 : 11) + i, s); if (k === 'far') { const [x, y] = at([-141, 0]); shape(c, over(c, x - 17 * s, x + 17 * s, [0, '#e4dcff00'], [0.3, '#e4dcffb0'], [0.7, '#e4dcffd0'], [1, '#e4dcff00']), (q) => q.rect(x - 17 * s, y - T * s, 34 * s, T * s)); } }
+  const [X, B] = at([0, 0]); bridge(c, at, s); crag(c, X, B + 6 * s, 252 * s, 218 * s, MOUND, { lit: '#8076c4', dark: '#3b3380', low: '#5c4590', rim: '#c2bbfa' }); terrace(c, X + 16 * s, B - 218 * s, 158 * s, s, 0.11, ['#8f86d8', '#5a529e', '#2f2a6e', '#d6d0ff']); terrace(c, X + 18 * s, B - 226 * s, 124 * s, s, 0.07, ['#a69ee8', '#7068b4', '#3a3478', '#e2deff']);
+  for (const [dx, W, floors] of [[-52, 58, 1], [88, 58, 1], [18, 104, 3]]) hall(c, X + dx * s, B - 228 * s, W * s, { floors, ...HOUSE }); for (const [i, side] of [[0, -1], [1, 1]]) wall(c, WALLS.near[i], side, TONES.near, at, T, 21 + i, s); climb(c, at, s);
+}
+
+return { STAIR, still };
+})();
+
+// ──────────── window/js/umbrella.js ────────────
+AmbientLib['umbrella'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { al, down, shape } = AmbientLib['land'];
+const { ribbon } = AmbientLib['kit'];
+
+
+
+
+
+const { sin, cos, PI, hypot, max, min } = Math, TAU = PI * 2;
+const RED = { deep: '#7a1f3c', paper: ['#b02a48', '#ea5a48', '#ffb06a'], band: ['#ffb98a', '#fff0c8'], rim: '#ffd9c0', wood: '#c98a4a' }, BLUE = { deep: '#1d3a78', paper: ['#2c4fa8', '#5a9ad8', '#b8f0e4'], band: ['#c4ecf0', '#ffffff'], rim: '#e8fbff', wood: '#7f8fc0' };
+const line = (c, col, wide, draw) => { c.strokeStyle = col; c.lineWidth = wide; c.lineCap = 'round'; c.beginPath(); draw(c); c.stroke(); };
+/** A place on the paper: `u` round it, -1 the left edge, 1 the right; `t` from its top (0) to its rim (1). */
+const paper_ = (u, t) => { const x = 37 * u, q = (u + 1) / 2, y = 5 * ((1 - q) ** 2 + q * q) + 26 * q * (1 - q), cx = x * (0.62 - 0.026 * u * u), cy = -8.4 - 2.6 * u * u; return [2 * (1 - t) * t * cx + t * t * x, (1 - t) ** 2 * -17 + 2 * (1 - t) * t * cy + t * t * y]; };
+const field = (c, u0, u1, t0, t1) => { const n = 24, o = []; for (let i = 0; i <= n; i++) o.push(paper_(u0 + ((u1 - u0) * i) / n, t1)); for (let i = 0; i <= 10; i++) o.push(paper_(u1, t1 + ((t0 - t1) * i) / 10)); for (let i = n; i >= 0; i--) o.push(paper_(u0 + ((u1 - u0) * i) / n, t0)); for (let i = 0; i <= 10; i++) o.push(paper_(u0, t0 + ((t1 - t0) * i) / 10)); o.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); };
+/** A paper umbrella in units, its middle at (0, 0), upright. `soft`: only what one sees of it as a light under water. */
+function umbrella(c, { deep, paper, band, rim, wood }, soft = false) {
+  if (!soft) { line(c, wood, 1.9, (q) => { q.moveTo(0, -10); q.lineTo(0, 30); }); line(c, al('#fff0d8', 0.35), 0.5, (q) => { q.moveTo(-0.5, 6); q.lineTo(-0.5, 29); }); }
+  shape(c, down(c, -18, 9, [0, paper[0]], [0.55, paper[1]], [1, paper[2]]), (q) => field(q, -1, 1, 0, 1)); shape(c, down(c, -8, 9, [0, band[0]], [1, band[1]]), (q) => field(q, -1, 1, 0.66, 0.78)); const E = [-1, -0.81, -0.6, -0.36, -0.12, 0.12, 0.36, 0.6, 0.81, 1];
+  if (soft) return; for (let i = 0; i < 9; i++) if (i % 2) shape(c, al(deep, 0.16), (q) => field(q, E[i], E[i + 1], 0, 1)); // every other of its faces lies a little away from the light
+  for (const u of E.slice(1, -1)) ribbon(c, deep, Array.from({ length: 13 }, (_, i) => [...paper_(u, (i / 12) * 0.97), 0.2 + 0.09 * (i / 12)])); shape(c, al(deep, 0.5), (q) => field(q, -1, 1, 0.965, 1)); ribbon(c, al(rim, 0.9), Array.from({ length: 33 }, (_, i) => [...paper_(i / 16 - 1, 0.985), 0.24])); ribbon(c, al(rim, 0.55), Array.from({ length: 13 }, (_, i) => [...paper_(-0.995, i / 12), 0.2]));
+  line(c, deep, 2.4, (q) => { q.moveTo(0, -17); q.lineTo(0, -21); }); shape(c, deep, (q) => q.ellipse(0, -16.4, 3, 1.5, 0, 0, TAU));
+}
+return { RED, BLUE, umbrella };
+})();
+
+// ──────────── window/js/woods.js ────────────
+AmbientLib['woods'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { line } = AmbientLib['heights'];
+const { al, down, mix, over, shape, slant } = AmbientLib['land'];
+
+
+
+
+
+
+
+const { sin, cos, max, min, abs, PI, floor } = Math, TAU = PI * 2;
+
+/** A stem from its foot up out of the picture: `W` thick, its joints, and leaves on short twigs, that grow where a joint is and out to the side they are on. `at`: joints (from the foot) that have leaves for certain, with their side; `least`: how large a twig is at least. */
+function stem(c, x, foot, W, H, { dark, mid: half, lit, ring, leaf }, r, { bend = 0, leaves = 1, from = 0.3, at = null, least = 15 } = {}) {
+  const X = (y) => x + bend * ((foot - y) / H) ** 1.8, joint = W * r.in(5.2, 6.4), grade = (w, X0, k = 0) => over(c, X0 - w / 2, X0 + w / 2, [0, mix(dark, ring, k * 0.5)], [0.32, mix(half, ring, k)], [0.62, mix(lit, ring, k)], [0.74, mix(half, ring, k)], [1, mix(dark, ring, k * 0.5)]), twigs = [];
+  let y = foot; for (let i = 0; y > foot - H; i++) { const n = y - joint * (0.75 + 0.25 * min(1, i / 3)) * r.in(0.92, 1.08), a = X(y), b = X(n), w = W * (1 - 0.18 * ((foot - y) / H)), m = (a + b) / 2, M = (y + n) / 2; shape(c, grade(w, m), (q) => { q.moveTo(a - w * 0.5, y); q.bezierCurveTo(a - w * 0.46, y - w * 0.4, m - w * 0.455, M, b - w * 0.5, n); q.lineTo(b + w * 0.5, n); q.bezierCurveTo(m + w * 0.455, M, a + w * 0.46, y - w * 0.4, a + w * 0.5, y); q.closePath(); });
+    if (W > 3) { // the joint: a rounded ring, a little wider than the stem, light above, and under it a shade that runs out
+      const k = max(0.7, w * 0.085), sag = w * 0.05; shape(c, down(c, n, n + w * 0.5, [0, al(dark, 0.62)], [1, al(dark, 0)]), (q) => { q.moveTo(b - w * 0.5, n); q.quadraticCurveTo(b, n + sag, b + w * 0.5, n); q.lineTo(b + w * 0.48, n + w * 0.5); q.lineTo(b - w * 0.48, n + w * 0.5); q.closePath(); });
+      shape(c, grade(w * 1.08, b, 0.75), (q) => { q.moveTo(b - w * 0.5, n - k); q.quadraticCurveTo(b - w * 0.56, n, b - w * 0.5, n + k * 0.7); q.quadraticCurveTo(b, n + k * 0.7 + sag * 2, b + w * 0.5, n + k * 0.7); q.quadraticCurveTo(b + w * 0.56, n, b + w * 0.5, n - k); q.quadraticCurveTo(b, n - k + sag * 2, b - w * 0.5, n - k); q.closePath(); }); }
+    const f = r() < 0.5 ? -1 : 1, sure = at?.find(([J]) => J === i); if (sure || (leaves && (foot - n) / H > from && r() < 0.62 * leaves)) twigs.push([b + (sure?.[1] ?? f) * w * 0.4, n - w * 0.04, max(W * 1.5, least) * r.in(0.85, 1.25), sure?.[1] ?? f]); y = n; }
+  for (const [u, v, z, f] of twigs) spray(c, u, v, z, leaf, r, f);
+}
+/** Leaves on a twig: long, pointed, hanging a little. */
+function spray(c, x, y, s, [deep, light], r, side = r() < 0.5 ? -1 : 1) {
+  const tx = x + side * s * 0.75, ty = y - s * 0.28; line(c, deep, max(0.7, s * 0.035), (q) => { q.moveTo(x, y); q.quadraticCurveTo(x + side * s * 0.4, y - s * 0.3, tx, ty); });
+  for (const [u, a, l] of [[0.45, 0.9, 0.7], [0.75, 0.15, 0.85], [1, 0.62, 1], [1, 0.12, 0.95], [1, 1.12, 0.75]].slice(r() < 0.4 ? 1 : 0)) { const X = x + side * s * (0.8 * (1 - u) * u + 0.75 * u * u), Y = y - s * (0.6 * (1 - u) * u + 0.28 * u * u), L = s * l * r.in(0.8, 1.1), A = a + r.in(-0.14, 0.14), dx = side * cos(A) * L, dy = sin(A) * L, nx = -dy * 0.12, ny = dx * 0.12; shape(c, slant(c, X, Y, X + dx, Y + dy, [0, deep], [1, light]), (q) => { q.moveTo(X, Y); q.quadraticCurveTo(X + dx * 0.36 + nx, Y + dy * 0.36 + ny, X + dx, Y + dy); q.quadraticCurveTo(X + dx * 0.36 - nx, Y + dy * 0.36 - ny, X, Y); }); }
+}
+return { stem, spray };
+})();
+
+// ──────────── window/js/figure.js ────────────
+AmbientLib['figure'] = (() => {
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+//
+// Only what the pictures use of it.
+
+const { drift, Length } = AmbientLib['cloth'];
+const { line } = AmbientLib['heights'];
+const { al, over, shape, slant } = AmbientLib['land'];
+
+
+
+
+
+const { sin, max, min, PI } = Math, TAU = PI * 2;
+
+/** Somebody from behind who looks out: the weight on the right leg, the left foot turned out, the left elbow bent; a long robe to the ankles, girded, open behind from the knees down; straw hat, tied hair, a sword on the back whose strap goes over the left shoulder and round the right side. The feet at (0, 0), 75 high without the hat. */
+class Swordsman {
+  constructor() { this.t = 0; this.rest = 0; this.w = [0, 0, 0, 0]; this.v = [0, 0, 0, 0]; const L = (o) => new Length({ n: 7, waves: 0.9, quick: 0.7, ...o }); this.cord = L({ long: 11, heavy: 1.5, flutter: 0.22, firm: 11, k: 4.1 }); this.hair = L({ long: 13, heavy: 2.6, flutter: 0.1, firm: 18, k: 5.6 }); for (let i = 0; i < 400; i++) this.tick(1 / 60, 0.3); }
+  /** `ax`: the wind, to the right. It goes down the robe: at the thigh a little and at once, then the calf, the hem on the left, and most and last the hem on the right. */
+  tick(dt, ax) { this.t += dt; const g = ax * (1 + 0.3 * drift(this.t * 0.28, 2)); for (let i = 0; i < 4; i++) { const from = i ? this.w[i - 1] * [0, 2.5, 1.5, 1.75][i] : g * 2.1, to = from + (0.06 + 0.9 * g) * [0.1, 0.35, 0.7, 0.9][i] * drift(this.t * 0.55 - i * 0.6, i), k = [5, 4.2, 3.6, 3][i]; this.v[i] += ((to - this.w[i]) * k - this.v[i] * 3) * dt; this.w[i] += this.v[i] * dt; } this.cord.step(dt, this.t, g * 1.1, 0, null); this.hair.step(dt, this.t, g * 0.7, 0, PI / 2 - 0.08); }
+  go(dt, ax) { for (this.rest = min(0.1, this.rest + dt); this.rest >= 1 / 60; this.rest -= 1 / 60) this.tick(1 / 60, ax); }
+  draw(c) {
+    const [a, b, d, e] = this.w; c.save(); c.lineCap = c.lineJoin = 'round';
+    // legs: cloth bound into boots; the right one carries the weight, the left one rests, its foot turned out
+    for (const [x, turn, dark] of [[-4.2, -1, 0], [3.4, 0.22, 1]]) { shape(c, over(c, x - 3, x + 3, [0, dark ? '#2f5a68' : '#35626e'], [1, '#1c3c4a']), (q) => { q.moveTo(x - 2.7, -25); q.bezierCurveTo(x - 3.1, -21, x - 2.8, -18, x - 2.5, -15); q.lineTo(x + 2.4, -15); q.bezierCurveTo(x + 2.8, -18, x + 2.9, -21, x + 2.6, -25); q.closePath(); });
+      shape(c, over(c, x - 3, x + 3, [0, '#35505a'], [0.35, '#23363f'], [1, '#131f27']), (q) => { q.moveTo(x - 2.7, -16); q.quadraticCurveTo(x, -15, x + 2.6, -16); q.bezierCurveTo(x + 3.2, -12.5, x + 2.5, -8, x + 1.7, -4); if (turn > 0) { q.quadraticCurveTo(x + 2.1, -2.2, x + 3.1, -1.2); q.quadraticCurveTo(x + 3.7, 0.5, x + 2.2, 0.8); q.lineTo(x - 1.5, 0.8); q.quadraticCurveTo(x - 2.4, 0.4, x - 1.9, -1.4); } else { q.quadraticCurveTo(x + 2, -1.6, x + 1.8, 0.2); q.quadraticCurveTo(x + 0.4, 1, x - 1.4, 0.9); q.quadraticCurveTo(x - 4.6, 2.2, x - 6.6, 1.7); q.quadraticCurveTo(x - 7.6, 0.8, x - 5.4, -0.9); q.quadraticCurveTo(x - 3.2, -2, x - 1.9, -4); } q.bezierCurveTo(x - 2.7, -8, x - 3.4, -12.5, x - 2.7, -16); q.closePath(); }); line(c, '#6f8f8c', 0.55, (q) => { q.moveTo(x - 2.6, -15.3); q.quadraticCurveTo(x, -14.3, x + 2.5, -15.3); }); line(c, al('#7fa8a4', 0.5), 0.4, (q) => { q.moveTo(x - 1.9, -13); q.quadraticCurveTo(x - 2, -8, x - 1.3, -4.4); }); }
+    // a pale robe under the long one: its edge at the ankles, and where that is open
+    shape(c, over(c, -10, 12, [0, '#cfe0cc'], [0.5, '#a9c8bc'], [1, '#6f9c9c']), (q) => { q.moveTo(-7, -34); q.lineTo(8, -34); q.bezierCurveTo(8.6 + b * 0.6, -22, 9.4 + e * 0.6, -12, 9.8 + e * 0.8, -5.4); q.quadraticCurveTo(6.4 + e * 0.7, -2.9, 3 + d * 0.8, -4.4); q.quadraticCurveTo(-0.6 + d * 0.8, -2.8, -4 + d * 0.8, -4.3); q.quadraticCurveTo(-7 + d * 0.8, -3.2, -9.4 + d * 0.8, -5.6); q.bezierCurveTo(-9.2 + b * 0.5, -14, -8 + a, -24, -7, -34); q.closePath(); }); line(c, '#6f9c98', 0.5, (q) => { q.moveTo(2.4 + b * 0.5, -20); q.quadraticCurveTo(2.8 + b * 0.8, -12, 2.9 + d * 0.8, -4.6); });
+    // the nape, a collar
+    shape(c, '#d4a084', (q) => q.rect(-2, -69, 4, 6)); shape(c, '#e6dcc4', (q) => { q.moveTo(-2.9, -65.8); q.quadraticCurveTo(0, -64.2, 2.9, -65.8); q.lineTo(3.4, -63.8); q.quadraticCurveTo(0, -62, -3.4, -63.8); q.closePath(); });
+    // the robe: over sloping shoulders, girded at the waist, long and narrow over the legs, wider only at the hem; the left elbow holds it out
+    const up = max(0, e), H = (u) => d + (e - d) * u, hem = [[-11.4, -7], [-9.2, -4.3], [-6.7, -6.3], [-4.3, -4], [-1.6, -5.9], [0, -4.5], [1.7 - 0.1 * up, -5.5]].map(([x, y], i) => [x + H(i * 0.09), y - 0.06 * up * (i / 6)]), hem2 = [[3.7 + 0.16 * up, -6], [6, -4], [8.3, -6.3], [10.4, -4.6], [12.4, -7.3]].map(([x, y], i) => [x + H(0.62 + i * 0.095), y - (0.12 + 0.07 * i) * up]), slit = [2.6 + b * 0.55, -21];
+    const body = (q) => { q.moveTo(-3, -64.8); q.bezierCurveTo(-5.4, -64.2, -8, -62.8, -8.9, -59.8); q.bezierCurveTo(-10, -55.6, -11.6, -50.6, -13.2, -45.4); q.bezierCurveTo(-13.7, -43.4, -12, -41.8, -9.5, -40.4); q.bezierCurveTo(-9.9 + a * 0.4, -32, -10.1 + b * 0.7, -19, ...hem[0]); for (const i of [1, 3, 5]) q.quadraticCurveTo(...hem[i], ...hem[i + 1]); q.quadraticCurveTo(slit[0] - 0.7, -13, ...slit); q.quadraticCurveTo(slit[0] + 0.9 + 0.1 * up, -13, ...hem2[0]); for (const i of [1, 3]) q.quadraticCurveTo(...hem2[i], ...hem2[i + 1]); q.bezierCurveTo(10.6 + b * 0.9, -20, 9.6 + a * 0.6, -32, 8.7, -40.6); q.bezierCurveTo(9.2, -44.6, 9.9, -48.6, 10, -52); q.bezierCurveTo(9.8, -56.4, 9.5, -58.6, 8.8, -60.2); q.bezierCurveTo(7.8, -62.8, 5.4, -64.2, 3, -64.8); q.quadraticCurveTo(0, -63.2, -3, -64.8); q.closePath(); };
+    shape(c, slant(c, -13, -60, 13, -8, [0, '#4aa0a8'], [0.36, '#2b7485'], [1, '#163f59']), body); c.save(); c.beginPath(); body(c); c.clip();
+    // folds: above they go from the shoulders to the girdle, below from the girdle to the hem, and between them one feels the legs
+    const fold = (col, P) => shape(c, col, (q) => { q.moveTo(...P[0]); q.bezierCurveTo(...P[1], ...P[2], ...P[3]); q.lineTo(P[3][0] + P[4], P[3][1]); q.bezierCurveTo(P[2][0] + P[4] * 0.6, P[2][1], P[1][0] + 0.3, P[1][1], ...P[0]); q.closePath(); }), long = (col, x0, x1, wide, u, top = -39) => fold(col, [[x0, top], [x0 + (x1 - x0) * 0.2 + a * 0.6, -30], [x0 + (x1 - x0) * 0.62 + b, -17], [x1 + H(u), -2], wide]);
+    fold('#1b5068', [[-7.6, -61], [-8.4, -54], [-9.4, -48], [-9.7, -40], 1.5]); fold(al('#153f58', 0.85), [[-1.6, -57], [-1.4, -51], [-1.8, -45], [-2.6, -39], 1.7]); fold(al('#123a54', 0.9), [[6.8, -60], [5.8, -52], [5.6, -46], [4.6, -39], 2]); fold(al('#5fb4b8', 0.45), [[2.4, -58], [2.2, -52], [1.8, -46], [1.2, -40], 1]);
+    long(al('#174a62', 0.85), -8.6, -10, 2.2, 0.05); long(al('#5fb4b8', 0.42), -6.4, -7, 2.1, 0.12, -37); long(al('#143e57', 0.9), -2.6, -3.2, 3.1, 0.32); long(al('#4d9fa8', 0.36), 1.4, 0.6, 1.3, 0.45, -36); long(al('#10344e', 0.75), 2.4, 3.4, 1.7, 0.6, -24); long(al('#4d9fa8', 0.36), 4, 5.6, 1.7, 0.72, -37); long(al('#10344e', 0.95), 6, 8.2, 3, 0.84); long(al('#0e2f48', 0.8), 8, 11, 2.4, 0.97);
+    // the girdle, and the cloth that falls a little over it
+    line(c, '#0f3049', 2.1, (q) => { q.moveTo(-10.4, -40.4); q.quadraticCurveTo(-0.6, -38.4, 9.6, -40.6); }); line(c, '#c9a25a', 0.45, (q) => { q.moveTo(-10.4, -39.7); q.quadraticCurveTo(-0.6, -37.7, 9.6, -39.9); }); line(c, al('#0c2a3c', 0.5), 0.7, (q) => { q.moveTo(-10, -41.9); q.quadraticCurveTo(-0.6, -39.9, 9.4, -42); }); c.restore();
+    line(c, al('#7fbcb8', 0.7), 0.5, (q) => { q.moveTo(...hem[0]); for (const i of [1, 3, 5]) q.quadraticCurveTo(...hem[i], ...hem[i + 1]); }); line(c, al('#4f8f98', 0.7), 0.5, (q) => { q.moveTo(...hem2[0]); for (const i of [1, 3]) q.quadraticCurveTo(...hem2[i], ...hem2[i + 1]); }); // a woven edge
+    line(c, '#c4ece0', 0.8, (q) => { q.moveTo(-3.2, -64.6); q.bezierCurveTo(-5.4, -64, -7.9, -62.6, -8.7, -59.6); q.bezierCurveTo(-9.8, -55.4, -11.4, -50.4, -12.9, -45.4); q.bezierCurveTo(-13.4, -43.4, -11.7, -41.6, -9.2, -40.2); q.bezierCurveTo(-9.6 + a * 0.4, -32, -9.8 + b * 0.7, -19, hem[0][0] + 0.3, -7.6); }); // the low sun on the left side
+    // the strap: from the shoulder's edge across the back and round the side
+    const strap = (W, k) => line(c, k, W, (q) => { q.moveTo(-7.7, -62.1); q.bezierCurveTo(-4, -57.6, 3.4, -50.4, 14, -42.4); }); c.save(); c.beginPath(); body(c); c.clip(); strap(2.1, '#4a2f28'); strap(1.2, '#8a5a3c'); c.restore();
+    // hair, tied
+    { const h = this.hair; h.lay(0.2, -65.4); shape(c, '#1a222c', (q) => { q.moveTo(-3.7, -72); q.bezierCurveTo(-4, -68.4, -2.7, -66, -1.3, -64.9); q.lineTo(1.7, -64.9); q.bezierCurveTo(2.9, -66, 4, -68.4, 3.7, -72); q.closePath(); }); const n = h.n; shape(c, '#1f2934', (q) => { q.moveTo(h.x[0] - 1.1, h.y[0]); for (let i = 1; i <= n; i++) { const w = 2.1 * sin(PI * min(1, 0.26 + (i / n) * 0.74)) + 0.1; q.lineTo(h.x[i] - w, h.y[i]); } for (let i = n; i >= 0; i--) { const w = i ? 2.1 * sin(PI * min(1, 0.26 + (i / n) * 0.74)) + 0.1 : 1.1; q.lineTo(h.x[i] + w, h.y[i]); } q.closePath(); }); line(c, al('#5f7f90', 0.7), 0.35, (q) => { q.moveTo(h.x[1] - 0.4, h.y[1]); for (let i = 2; i < n; i++) q.lineTo(h.x[i] - 0.5, h.y[i]); }); shape(c, '#c2432f', (q) => q.roundRect(-1.05, -65.2, 2.5, 1.5, 0.6)); }
+    // the sword, flat on the back: scabbard, its bands on the strap, guard, grip
+    c.save(); c.translate(1.2, -51.6); c.rotate(0.56); shape(c, al('#0c2a3c', 0.4), (q) => q.roundRect(-0.6, -12.6, 3.6, 38, 1.7)); shape(c, over(c, -1.6, 1.6, [0, '#7a4a3c'], [0.4, '#5a302c'], [1, '#2c1a20']), (q) => { q.moveTo(-1.5, -13.4); q.lineTo(1.5, -13.4); q.lineTo(1.35, 21); q.quadraticCurveTo(1.2, 24.6, 0, 24.9); q.quadraticCurveTo(-1.2, 24.6, -1.35, 21); q.closePath(); }); line(c, al('#e0a888', 0.55), 0.35, (q) => { q.moveTo(-0.9, -12.6); q.lineTo(-0.8, 20); }); for (const [y, H] of [[-13.6, 2], [-2.6, 1.8], [7.6, 1.8], [20.4, 4]]) shape(c, over(c, -1.8, 1.8, [0, '#f2d08a'], [0.5, '#c99a4a'], [1, '#8a6430']), (q) => q.roundRect(-1.8, y, 3.6, H, 0.5));
+    shape(c, over(c, -3.6, 3.6, [0, '#f2d08a'], [1, '#9a7036']), (q) => { q.moveTo(-3.6, -14.6); q.quadraticCurveTo(-2, -16.2, 0, -15.6); q.quadraticCurveTo(2, -16.2, 3.6, -14.6); q.quadraticCurveTo(2, -13.4, 0, -13.7); q.quadraticCurveTo(-2, -13.4, -3.6, -14.6); q.closePath(); }); shape(c, over(c, -1.1, 1.1, [0, '#4f6a86'], [1, '#22344a']), (q) => q.rect(-1.05, -25, 2.1, 9.4)); for (let i = 0; i < 5; i++) line(c, al('#a9c0d0', 0.55), 0.3, (q) => { q.moveTo(-1, -23.6 + i * 1.8); q.lineTo(1, -22.6 + i * 1.8); }); shape(c, over(c, -1.6, 1.6, [0, '#f2d08a'], [1, '#9a7036']), (q) => { q.moveTo(-1.2, -25); q.lineTo(1.2, -25); q.quadraticCurveTo(2, -26.6, 0, -27.6); q.quadraticCurveTo(-2, -26.6, -1.2, -25); q.closePath(); }); c.restore();
+    // a cord from the pommel, with a soft tassel
+    { const X = 1.2 + 27 * sin(0.56), Y = -51.6 - 27 * Math.cos(0.56), l = this.cord; l.lay(X, Y); line(c, '#b8402e', 0.55, (q) => { q.moveTo(l.x[0], l.y[0]); for (let i = 1; i <= l.n; i++) q.lineTo(l.x[i], l.y[i]); }); const n = l.n, [tx, ty] = [l.x[n], l.y[n]], lean = (l.x[n] - l.x[n - 2]) * 0.5; shape(c, '#e0b45c', (q) => q.arc(tx, ty, 0.85, 0, TAU)); for (let i = 0; i < 9; i++) { const u = (i - 4) / 4; line(c, i % 2 ? '#d8523c' : '#a8301f', 0.55, (q) => { q.moveTo(tx + u * 0.4, ty + 0.6); q.bezierCurveTo(tx + u * 1.1 + lean * 0.3, ty + 2.6, tx + u * 1.3 + lean * 0.8, ty + 4.6, tx + u * 1.1 + lean * 1.3, ty + 7 - 0.5 * u * u); }); } }
+    // the hat, a little from above
+    c.save(); c.translate(0, -72); c.rotate(-0.03); shape(c, slant(c, -11, -7, 11, 5, [0, '#fff0b8'], [0.5, '#e6b05e'], [1, '#9c6238']), (q) => { q.moveTo(-11.2, 1.4); q.quadraticCurveTo(-5, -3.8, 0, -7.8); q.quadraticCurveTo(5, -3.8, 11.2, 1.4); q.quadraticCurveTo(7.4, 5.4, 0, 5.7); q.quadraticCurveTo(-7.4, 5.4, -11.2, 1.4); q.closePath(); }); for (const [x0, y0] of [[-9.4, 3], [-6.6, 4.5], [-3.4, 5.4], [0, 5.7], [3.4, 5.4], [6.6, 4.5], [9.4, 3]]) line(c, al('#8a5230', 0.5), 0.3, (q) => { q.moveTo(0, -7.6); q.quadraticCurveTo(x0 * 0.5, y0 * 0.2 - 1.8, x0, y0); }); for (const k of [0.45, 0.75]) line(c, al('#8a5230', 0.32), 0.28, (q) => { q.moveTo(-11.2 * k, -7.8 + 9.2 * k); q.quadraticCurveTo(0, -7.8 + 17 * k, 11.2 * k, -7.8 + 9.2 * k); }); line(c, al('#fffbe0', 0.9), 0.6, (q) => { q.moveTo(-11.2, 1.4); q.quadraticCurveTo(-5, -3.8, 0, -7.8); }); c.restore(); c.restore();
+  }
+}
+
+return { Swordsman };
 })();
 
 // ──────────── window/js/pictures.js ────────────
@@ -760,8 +1598,21 @@ AmbientLib['pictures'] = (() => {
 // A mood that isn't known here (one's own) gets three cords of its own strand.
 
 const { Figure, drift } = AmbientLib['cloth'];
-const { SHIP, drawRim, drawShip } = AmbientLib['ship'];
+const { paintBack, paintCity, plan } = AmbientLib['city'];
+const { BAY, GROUND, LAMP, PANES, SHOPS, STAIR, STOREY, STRIP, THINGS, cellAt, paintFace, paintShop } = AmbientLib['shops'];
+const { paintCable } = AmbientLib['kerb'];
+const { SHIP, drawPose, drawRim, drawShip, pose } = AmbientLib['ship'];
+const { BODY, paintBody } = AmbientLib['abyss'];
 const { drawKnot } = AmbientLib['knots'];
+const { cheek, foot: gateFoot, ring, shore, WATER, within } = AmbientLib['gate'];
+const { cut, hall } = AmbientLib['heights'];
+const { hill, spear: spear_, tuft } = AmbientLib['hill'];
+const { clouds, crag: crag_, CRAGS, dice, pine: pine_, range, SPIRES } = AmbientLib['kit'];
+const { STAIR: WAY_UP, still: ravine } = AmbientLib['ravine'];
+const { flight, gate: gate_, stair, terrace } = AmbientLib['sect'];
+const { RED, umbrella: umbrella_ } = AmbientLib['umbrella'];
+const { stem: cane } = AmbientLib['woods'];
+const { Swordsman } = AmbientLib['figure'];
 
 const BOARD = Object.freeze({ w: 100, h: 60 });
 const TAU = Math.PI * 2;
@@ -786,20 +1637,20 @@ const SAYS = Object.freeze({
   space: 'Far out, slow and wide',
   reentry: 'Fire, silence, then the blue',
   aurora: 'Light that crosses a winter sky',
-  sea: 'Light far above, something vast below',
+  sea: 'Something swims by in the dark, with a light of its own',
   xianxia: 'A spear and its red horsehair, in the wind',
   immortals: 'Standing on a sword, before the moon',
   yunhai: 'One peak above a sea of clouds, by moonlight',
   zhulin: 'Light between bamboo stems',
   qianshi: 'An umbrella left in the rain',
   zongmen: 'Many steps, and a gate with light in it',
-  dujie: 'Lightning, and the sky behind it',
+  dujie: 'A temple in a ravine, and lamps up to it',
   mijing: 'A round door in still water, with another sky in it',
-  dock: 'A heavy craft between stacks of containers at night, seen from behind',
+  dock: 'A heavy craft leaves the port for the city, seen from behind',
   train: 'The middle bunk, rails in the dusk',
   metro: 'Shanghai, the last train home',
-  walk: 'One street lamp, late, on foot',
-  jianghu: 'Mist and bamboo, somebody passing',
+  walk: 'A noodle shop still open, late, on foot',
+  jianghu: 'Somebody with a sword, high over a town by a river',
 });
 
 /** The brush: all the pictures are drawn with these few marks. */
@@ -1004,10 +1855,11 @@ const umbrella = (b) => {
 };
 /** The steps before the gate: [y, half their width]. */
 const STEPS = Object.freeze([[40, 27], [45.6, 34], [51.2, 41], [56.8, 48]]);
-const gate = (b) => {
+/** The gate; `bare`: only what stands, without the steps under it. */
+const gate = (b, bare = false) => {
   const roof = (x, y, w, h) => (c) => { c.moveTo(x - w, y); c.quadraticCurveTo(x - w * 0.72, y - h * 0.1, x - w * 0.6, y - h); c.lineTo(x + w * 0.6, y - h); c.quadraticCurveTo(x + w * 0.72, y - h * 0.1, x + w, y); c.quadraticCurveTo(x + w * 0.8, y + h * 0.36, x + w * 0.7, y + h * 0.3); c.lineTo(x - w * 0.7, y + h * 0.3); c.quadraticCurveTo(x - w * 0.8, y + h * 0.36, x - w, y); }, tile = (y, h) => [['#7f8fdc', '#3a3f8a', '#231f52'], [50, y - h, 50, y + h * 0.4], { gap: 2.2, rim: '#cfe0ff', rimmed: 0.6 }];
   // what shines through it lies on the steps
-  STEPS.forEach(([y, w], i) => b.silk((c) => c.rect(50 - w, y, w * 2, 4.6), ['#3b3f86', '#8f6aa0', '#ffd596', '#fff0c4', '#ffd596', '#8f6aa0', '#3b3f86'], [50 - w, 0, 50 + w, 0], { gap: 60, alpha: 1 - i * 0.05, rimmed: 0.35 }));
+  if (!bare) STEPS.forEach(([y, w], i) => b.silk((c) => c.rect(50 - w, y, w * 2, 4.6), ['#3b3f86', '#8f6aa0', '#ffd596', '#fff0c4', '#ffd596', '#8f6aa0', '#3b3f86'], [50 - w, 0, 50 + w, 0], { gap: 60, alpha: 1 - i * 0.05, rimmed: 0.35 }));
   for (const [x, w, y] of [[25, 3.8, 21], [39, 4.6, 12], [61, 4.6, 12], [75, 3.8, 21]]) { const near = x < 50 ? 1 : -1; b.silk((c) => c.rect(x - w / 2, y, w, 40 - y), ['#54173f', '#b5304a', '#ff8a5a'], [x - (near * w) / 2, 0, x + (near * w) / 2, 0], { gap: 60, rimmed: 0 }); }
   b.silk((c) => c.rect(22, 23, 56, 3.6), ['#4a4f9e', '#2a2560'], [0, 23, 0, 27], { gap: 60, rim: '#cfe0ff' });
   for (const x of [28.5, 71.5]) b.silk(roof(x, 19.6, 14, 5), ...tile(19.6, 5)); b.silk(roof(50, 9.8, 22, 6.8), ...tile(9.8, 6.8));
@@ -1035,22 +1887,13 @@ const heaps = (colours, k = 3.1) => [0, 1, 2].map((v) => [`heap${v}`, [0, 0, 150
 /** A mountain that stands in the clouds, 50 wide, 66 high, no foot to be seen. */
 const PEAKS = [[0, 66, 9, 52, 8, 27, 15, 13, 18, 5, 23, 3, 26, 9, 30, 19, 28, 25, 34, 34, 41, 45, 39, 54, 48, 66], [2, 66, 6, 50, 13, 40, 13, 27, 14, 14, 20, 12, 22, 17, 25, 22, 26, 8, 32, 5, 38, 3, 40, 16, 40, 27, 41, 42, 47, 52, 49, 66], [0, 66, 8, 58, 9, 44, 17, 36, 22, 30, 21, 18, 27, 15, 33, 13, 34, 24, 36, 33, 41, 43, 43, 54, 50, 66]];
 const peak = (b, v, colours, rim) => b.silk((c) => { const q = PEAKS[v]; c.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 6) c.bezierCurveTo(...q.slice(i, i + 6)); c.closePath(); }, colours, [26, 4, 22, 62], { gap: 3.2, angle: 1.42, weave: 0.2, rim, rimmed: 0.34, dx: -0.8 });
-/** For the other places: a drop on glass, a lantern, a street lamp, a crown in its light, leaves on a stem, stone from above and below, a tree far off, a planet, somebody very large. */
+/** For the other places: a drop on glass, a lantern, leaves on a stem, stone from above and below, a tree far off, a planet. */
 const bead = (b) => { const { ctx } = b, g = ctx.createLinearGradient(0, -8, 0, 8); g.addColorStop(0, '#0c1a1e90'); g.addColorStop(0.55, '#9fc6c840'); g.addColorStop(1, '#eafaf4e0'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -9); ctx.bezierCurveTo(2.4, -5, 6, -2.6, 6, 2); ctx.arc(0, 2, 6, 0, Math.PI); ctx.bezierCurveTo(-6, -2.6, -2.4, -5, 0, -9); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.ellipse(-2.4, -1.4, 1.1, 1.9, 0.4, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; };
 const lantern = (b) => { b.silk(ellipse(0, 0, 16, 13), ['#ff6a4a', '#ff3a50', '#a01030'], [0, -13, 0, 13], { gap: 3.6, rim: '#ffd0b0', rimmed: 0.6 }); b.air(0, 1, 11, 9, '#ffd890', 0.75); for (const y of [-12.4, 12.4]) b.cord(line(-6, y, 6, y), 2.4, '#1f9ba4'); b.cord(line(0, -13, 0, -18), 1.4, '#6a4050'); for (const x of [-2, 0, 2]) b.cord(line(x, 14, x * 1.4, 21), 0.9, '#c8203a'); };
-const lampPost = (b) => { b.cord((c) => { c.moveTo(8, 150); c.lineTo(8, 34); c.bezierCurveTo(8, 12, 26, 5, 50, 8); }, 4, '#3a4a54'); b.cloth(ellipse(60, 10.6, 13, 4.6), b.G, { gap: 60 }); b.cord(line(8, 150, 8, 118), 6, '#2c3840'); };
-const crown = (b) => {
-  const { ctx } = b, mass = [[100, 40, 44], [62, 46, 36], [138, 48, 36], [36, 60, 25], [165, 62, 25], [84, 62, 28], [118, 64, 28]];
-  b.cord((c) => { c.moveTo(100, 112); c.quadraticCurveTo(99, 92, 78, 70); c.moveTo(100, 104); c.quadraticCurveTo(104, 88, 124, 68); }, 6, '#4a4030');
-  b.silk((c) => { for (const [x, y, r] of mass) { c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); } }, ['#0f2a24', '#1d4a34', '#3f7a40'], [0, 0, 0, 92], { gap: 60, rimmed: 0 });
-  for (let i = 0; i < 118; i++) { const [mx, my, r] = mass[i % 7], a = i * 2.4, d = r * (0.25 + 0.8 * Math.sqrt(((i * 7) % 17) / 17)), x = mx + Math.cos(a) * d, y = my + sin(a) * d, low = Math.min(1, Math.max(0, (y - 12) / 76)); b.ctx.save(); b.ctx.translate(x, y); b.ctx.rotate(0.9 + 0.9 * sin(i * 3.1)); b.ctx.scale(0.72, 0.72); b.silk((c) => { c.moveTo(-7, 0); c.quadraticCurveTo(-3, -6, 2, -4.6); c.lineTo(8, -1); c.quadraticCurveTo(3, 5.4, -7, 0); }, low > 0.72 ? ['#7fb04e', '#c6d678'] : low > 0.45 ? ['#2f6a3e', '#76a850'] : ['#173c2e', '#2f6440'], [0, -5, 0, 5], { gap: 60, alpha: 0.9, rimmed: 0 }); b.ctx.restore(); }
-};
 const sprig = (b, c = ['#4fae4a', '#1f7a4c'], stem = '#2f917c') => { b.cord((q) => { q.moveTo(20, 100); q.bezierCurveTo(17, 66, 24, 36, 20, 4); }, 1.8, stem); for (const [y, side, l] of [[84, 1, 19], [72, -1, 21], [58, 1, 20], [46, -1, 18], [33, 1, 15], [22, -1, 12]]) leafAt(b, 20 + (y > 50 ? 0 : 1), y, side > 0 ? -0.55 : Math.PI + 0.55, l, c); };
 const leafAt = (b, x, y, a, l, c) => { b.ctx.save(); b.ctx.translate(x, y); b.ctx.rotate(a); b.silk((q) => { q.moveTo(0, 0); q.bezierCurveTo(l * 0.3, -l * 0.34, l * 0.75, -l * 0.26, l, 0); q.bezierCurveTo(l * 0.7, l * 0.24, l * 0.25, l * 0.22, 0, 0); }, c, [0, -4, l, 3], { gap: 2.6, angle: 0.7, weave: 0.16 }); b.ctx.restore(); };
 /** Stone that hangs: `n` teeth of it over 150 wide; upside down it stands. */
 const teeth = (b, colours, k, up = false, n = 15) => { const { ctx } = b; ctx.save(); if (up) { ctx.translate(0, 50); ctx.scale(1, -1); } b.silk((c) => { c.moveTo(-6, -4); c.lineTo(156, -4); c.lineTo(156, 5); let x = 154; for (let i = 0; i < n * 2 && x > -4; i++) { const w = (158 / n) * (0.6 + 0.8 * Math.abs(sin(i * 2.7 + k))), h = 8 + (up ? 15 : 37) * Math.abs(sin(i * 1.9 + k * 1.3)) ** 2.2, m = x - w * 0.5, y = 5 + 2 * sin(i + k); c.bezierCurveTo(x - w * 0.26, y + 1, m + w * 0.12, h * 0.55, m + 0.35, h); c.quadraticCurveTo(m, h + 0.9, m - 0.35, h); c.bezierCurveTo(m - w * 0.12, h * 0.55, x - w * 0.74, y + 1, x - w, 5 + 2 * sin(i + 1 + k)); x -= w; } c.lineTo(-6, 4); c.closePath(); }, colours, [0, 0, 0, up ? 24 : 44], { gap: 60, rim: '#a8d4e0', rimmed: 0.1, dx: 0.35, dy: 0.5 }); ctx.restore(); };
-const roundTree = (b, colours) => { b.cord(line(20, 60, 20, 34), 2.6, colours[1]); for (const [x, y, r] of [[12, 26, 10], [28, 24, 11], [20, 15, 12], [20, 30, 11]]) b.silk(ellipse(x, y, r, r * 0.92), colours, [0, y - r, 0, y + r], { gap: 60, rimmed: 0.12 }); };
-const whale = (b, tail = 0, colours = ['#8fb6d6', '#4a7da6', '#1b4a6e']) => { b.silk((c) => { c.moveTo(-8, 47); c.bezierCurveTo(-6, 28, 22, 24, 44, 33); c.bezierCurveTo(58, 38, 66, 40, 76, 37 + tail * 0.5); c.bezierCurveTo(80, 32 + tail, 86, 28 + tail, 93, 29 + tail); c.bezierCurveTo(90, 33 + tail, 88, 36 + tail, 86, 38 + tail); c.bezierCurveTo(90, 40 + tail, 93, 43 + tail, 94, 47 + tail); c.bezierCurveTo(87, 46 + tail, 81, 45 + tail, 77, 42 + tail * 0.5); c.bezierCurveTo(62, 52, 40, 58, 18, 58); c.bezierCurveTo(4, 58, -8, 56, -8, 47); }, colours, [30, 26, 36, 58], { gap: 3.4, angle: 0.08, weave: 0.2, rim: '#dff4ff', rimmed: 0.5 }); b.silk((c) => { c.moveTo(30, 49); c.bezierCurveTo(36, 52, 41, 58, 42, 64); c.bezierCurveTo(33, 62, 26, 57, 23, 51); c.closePath(); }, [colours[1], colours[2]], [30, 49, 36, 64], { gap: 3, angle: 0.8 }); b.ctx.fillStyle = '#0a2036'; b.ctx.beginPath(); b.ctx.arc(3, 45, 0.9, 0, TAU); b.ctx.fill(); };
 const ridge = (p, c, low = c, foot = 34) => [[0, 0, 120, foot], 4, (b) => hills(b, p, foot, c, 1, true, low), 0.55];
 /** Bamboo for the window: a length of a near stem and of a far one, and a leaf of each. */
 const canes = (near, ring, far, thin, leaves, small) => [['stem', [-6, -1, 6, 31], 4.6, (b) => { b.silk((c) => c.rect(-4.2, -1, 8.4, 33), near, [-4.2, 0, 4.2, 0], { gap: 60, rimmed: 0 }); b.cord(line(-5, 1.4, 5, 1.4), 1.6, ring); }], ['reed', [-6, -1, 6, 31], 4.6, (b) => { b.silk((c) => c.rect(-4.2, -1, 8.4, 33), far, [-4.2, 0, 4.2, 0], { gap: 60, rimmed: 0 }); b.cord(line(-4.8, 1.4, 4.8, 1.4), 1.4, thin); }], ['leaf', [-1, -4, 17, 4], 2.4, (b) => leaf(b, 0, 0, 0, 16, leaves)], ['thin', [-1, -4, 17, 4], 2.4, (b) => leaf(b, 0, 0, 0, 16, small)]];
@@ -1059,9 +1902,6 @@ const standing = (b) => { b.silk((c) => c.roundRect(-5.5, -16, 11, 14, 2), ['#ff
 /** The dock's heavy craft (ship.js) in cloth of night, and the light of the port along its outline. */
 const POLY = (q) => (c) => { c.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 2) c.lineTo(q[i], q[i + 1]); c.closePath(); };
 const steel = (lo, hi) => (v) => `rgb(${lo.map((q, i) => Math.round(q + (hi[i] - q) * v)).join(' ')})`, heavy = (b) => drawShip(b.ctx, steel([20, 24, 46], [226, 234, 255])), heavyRim = (b) => drawRim(b.ctx, [['#ff62b0', -1], ['#4ad4f2', 1]]);
-/** Towers of a dense city, 60 wide, 130 high, their small windows lit here and there. */
-const TOPS = [[8, 130, 8, 34, 14, 34, 14, 14, 29, 14, 29, 2, 31, 2, 31, 14, 42, 14, 42, 26, 52, 26, 52, 130], [5, 130, 5, 52, 24, 52, 24, 20, 30, 12, 50, 12, 50, 40, 56, 40, 56, 130], [10, 130, 10, 22, 16, 16, 38, 16, 38, 6, 40, 6, 40, 30, 52, 30, 52, 130]];
-const tower = (b, v, [c0, c1], lit) => { const { ctx } = b; b.silk(POLY(TOPS[v]), [c0, c1], [0, 6, 0, 130], { gap: 60, rimmed: 0 }); ctx.save(); ctx.beginPath(); POLY(TOPS[v])(ctx); ctx.clip(); for (let y = 18, r = 0; y < 128; y += 3.4, r++) for (let x = 8, q = 0; x < 55; x += 2.9, q++) { const n = Math.abs(sin(r * 12.9 + q * 78.2 + v * 3.7) * 43758.5) % 1; if (n > lit) continue; ctx.globalAlpha = 0.45 + 0.5 * ((n * 37) % 1); ctx.fillStyle = n < lit * 0.12 ? '#ff8ac6' : n < lit * 0.5 ? '#ffd8a0' : '#9fdcf4'; ctx.fillRect(x, y, 1.2, 1.5); } ctx.restore(); ctx.globalAlpha = 1; };
 /** A shipping container: from its long side, ribbed, 60 wide, or from its doors, 14 wide; 14 high. In white it takes any colour in the window. */
 const crate = (b, c, doors = false) => {
   const { ctx } = b, W = doors ? 14 : 60, was = ctx.globalAlpha, bar = (x, y, w, h, q, a) => { ctx.globalAlpha = was * a; ctx.fillStyle = q; ctx.fillRect(x, y, w, h); }; bar(0, 0, W, 14, c, 1);
@@ -1069,13 +1909,15 @@ const crate = (b, c, doors = false) => {
   const g = ctx.createLinearGradient(0, 0, 0, 14); g.addColorStop(0, '#00041400'); g.addColorStop(1, '#00041488'); bar(0, 0, W, 14, g, 1); bar(0, 0, W, 1.1, '#ffffff', 0.34); bar(0, 13, W, 1, '#000414', 0.75); bar(0, 0, 1, 14, '#000414', 0.45); bar(W - 1, 0, 1, 14, '#000414', 0.55); ctx.globalAlpha = was;
 };
 /** Eight containers on each other, 60 (or 14) wide, 112 high, in the colours of a port; the window takes as many of them as a stack has. */
-const PAINT = ['#23676c', '#7c3b2c', '#7d5f2c', '#46567e', '#6a2437'], pile = (b, v, doors) => { for (let i = 0; i < 8; i++) { b.ctx.save(); b.ctx.translate(0, i * 14); crate(b, PAINT[[0, 1, 3, 0, 4, 2, 1, 3, 2, 0, 1, 4, 3, 1, 0, 2, 4, 1, 3, 0][(i * 3 + v * 7) % 20]], doors); b.ctx.restore(); } };
+const PAINT = ['#23676c', '#7c3b2c', '#7d5f2c', '#46567e', '#6a2437'];
 /** A gantry crane that stands over the stacks: two pairs of legs, a long beam. 200 wide, 150 high. And what travels along it. */
-const gantry = (b, k = '#0a0f2c', t = '#2b3872') => { const { ctx } = b, bar = (path, wide, c) => { ctx.strokeStyle = c; ctx.lineWidth = wide; ctx.lineCap = 'butt'; ctx.beginPath(); path(ctx); ctx.stroke(); }; for (const x of [18, 182]) { const s = x < 100 ? 1 : -1; bar(line(x, 20, x - s * 5, 149), 3.2, k); bar(line(x + s * 9, 20, x + s * 13, 149), 2.4, k); for (const y of [58, 100]) bar(line(x - s * 3, y, x + s * 11, y), 1.5, k); bar(line(x - s * 9, 148, x + s * 17, 148), 3.4, k); bar(line(x + s * 10, 46, x + s * 34, 22), 1.8, k); } bar(line(2, 24, 198, 24), 3.4, k); bar(line(2, 14, 198, 14), 1.8, k); for (let x = 4; x < 196; x += 10) bar((c) => { c.moveTo(x, 23); c.lineTo(x + 5, 14); c.lineTo(x + 10, 23); }, 1, k); bar(line(2, 12.8, 198, 12.8), 0.8, t); bar(line(2, 22.2, 198, 22.2), 0.6, t); for (const x of [16.6, 180.6]) bar(line(x, 26, x - (x < 100 ? 5 : -5), 148), 0.6, t); bar((c) => { c.moveTo(18, 14); c.lineTo(28, 3); c.lineTo(172, 3); c.lineTo(182, 14); }, 1.2, k); };
+const gantry = (b, k = '#0a0f2c', t = '#2b3872') => { const { ctx } = b, bar = (path, wide, c) => { ctx.strokeStyle = c; ctx.lineWidth = wide; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; ctx.beginPath(); path(ctx); ctx.stroke(); };
+  for (const x of [18, 182]) { const s = x < 100 ? 1 : -1; bar(line(x, 20, x - s * 5, 149), 3.2, k); bar(line(x + s * 9, 20, x + s * 13, 149), 2.4, k); for (const y of [58, 100]) bar(line(x - s * 3, y, x + s * 11, y), 1.5, k); bar(line(x - s * 9, 148, x + s * 17, 148), 3.4, k); bar(line(x + s * 10, 46, x + s * 34, 22), 1.8, k); bar(line(x + s * 4.5, 14, x + s * 4.5, 2), 1.8, k); bar(line(x + s * 2.6, 2.4, x + s * 6.4, 2.4), 1.4, k); bar(line(x + s * 4.5, 3, x + s * 54, 14), 0.9, k); bar(line(x + s * 4.5, 3, x - s * 14, 14), 0.9, k); } // on each pair of legs a short mast, that holds the beam with a stay to either side
+  bar(line(2, 24, 198, 24), 3.4, k); bar(line(2, 14, 198, 14), 1.8, k); for (const x of [2.8, 197.2]) bar(line(x, 13.2, x, 25.6), 1.8, k); for (let i = 0; i < 20; i++) { const x = 3 + i * 9.7; bar((c) => { c.moveTo(x, 23); c.lineTo(x + 4.85, 14.4); c.lineTo(x + 9.7, 23); }, 1, k); } bar(line(2, 12.8, 198, 12.8), 0.8, t); bar(line(2, 22.2, 198, 22.2), 0.6, t); for (const x of [16.6, 180.6]) bar(line(x, 26, x - (x < 100 ? 5 : -5), 148), 0.6, t); };
 const trolley = (b) => { b.silk((c) => c.roundRect(0, 0, 26, 6, 1), ['#3a4888', '#141b44'], [0, 0, 0, 6], { gap: 60 }); b.silk((c) => c.roundRect(19, 5, 8, 9, 1), ['#26326c', '#10163a'], [0, 5, 0, 14], { gap: 60 }); b.silk((c) => c.rect(20.4, 7, 5.4, 3.6), ['#ffe2a8', '#ffc070'], [0, 7, 0, 11], { gap: 60, rimmed: 0 }); };
 /** A wagon of the freight train, 84 wide, 22 high, and what pulls it. */
 const wagon = (b, first) => { b.cloth((c) => c.rect(-40, 8, 80, 2.4), '#2a2620', { gap: 60 }); for (const x of [-28, -18, 18, 28]) b.bead(x, 10.4, 2.3, '#3a352c'); if (first) { b.silk((c) => { c.moveTo(-41, 8); c.lineTo(-40, -2); c.lineTo(-34, -8); c.lineTo(38, -8); c.lineTo(38, 8); c.closePath(); }, ['#4a5684', '#1c2348'], [0, -8, 0, 8], { gap: 60 }); b.silk((c) => c.rect(-34, -5.4, 9, 4.4), ['#ffe2a0', '#ffb647'], [0, -5, 0, -1], { gap: 60 }); } else { b.silk((c) => c.rect(-39, -7, 37, 15), ['#3a6a8c', '#18284c'], [0, -7, 0, 8], { gap: 3, angle: 1.57, weave: 0.35 }); b.silk((c) => c.rect(0, -7, 37, 15), ['#6a3a72', '#2a1a40'], [0, -7, 0, 8], { gap: 3, angle: 1.57, weave: 0.35 }); } };
-/** A small country station: a low house with a tiled roof, a clock over its door and light in its windows; a board without a name; a bench; a lamp; the slope at the end of the platform; a roof on posts, where it is a larger one. */
+/** A small country station: a low house with a tiled roof, a clock over its door and light in its windows; a board without a name; a bench; a lamp; a roof on posts, where it is a larger one. */
 const stationHouse = (b) => {
   b.silk((c) => c.rect(8, 24, 102, 36), ['#d6ccae', '#a49a80', '#7c745f'], [0, 24, 0, 60], { gap: 60, rimmed: 0.2 }); b.silk((c) => c.rect(8, 47, 102, 13), ['#3f7a62', '#285443'], [0, 47, 0, 60], { gap: 60, rimmed: 0 }); // light above, green below
   for (const x of [15, 33, 77, 95]) { b.silk((c) => c.rect(x, 31, 10.5, 13), ['#fff3c4', '#ffcb62'], [0, 31, 0, 44], { gap: 60, rimmed: 0 }); b.cord(line(x + 5.2, 31, x + 5.2, 44), 0.9, '#5a4a34'); b.cord(line(x, 37, x + 10.5, 37), 0.9, '#5a4a34'); b.cord(line(x - 1, 45, x + 11.5, 45), 1.4, '#e9e0c4'); }
@@ -1087,12 +1929,13 @@ const stationHouse = (b) => {
 const nameBoard = (b) => { for (const x of [6, 38]) b.cord(line(x, 4, x, 34), 1.8, '#4a5450'); b.silk((c) => c.rect(2, 5, 40, 15), ['#f4f0e2', '#d2ccb8'], [0, 5, 0, 20], { gap: 60 }); b.silk((c) => c.rect(2, 14.6, 40, 2.4), ['#3f7a9a', '#2f6280'], [2, 0, 42, 0], { gap: 60, rimmed: 0 }); };
 const stationBench = (b) => { for (const x of [5, 25]) { b.cord(line(x, 8, x - 0.8, 14), 1.4, '#2a2e2c'); b.cord(line(x, 8, x + 1.4, 1.6), 1.2, '#2a2e2c'); } for (const y of [2, 4.6]) b.cord(line(3.6, y, 28, y), 1.5, '#a8794a'); b.cord(line(2, 8.4, 28, 8.4), 2, '#b98a55'); };
 const stationLamp = (b) => { b.cord((c) => { c.moveTo(5, 74); c.lineTo(5, 9); c.quadraticCurveTo(5, 3.4, 12, 3.4); c.lineTo(15, 3.6); }, 1.9, '#39433f'); b.cord(line(5, 74, 5, 64), 3.2, '#2c3532'); b.silk((c) => { c.moveTo(12.6, 2.6); c.lineTo(17.4, 2.6); c.lineTo(23, 7.6); c.lineTo(7.4, 7.6); c.closePath(); }, ['#4a5651', '#2a3330'], [0, 2, 0, 8], { gap: 60 }); b.silk((c) => c.ellipse(15.2, 7.8, 6, 2.2, 0, 0, Math.PI), ['#fffbe6', '#ffe09a'], [0, 7, 0, 10], { gap: 60, rimmed: 0 }); };
-const stationRamp = (b) => { b.silk((c) => { c.moveTo(0, 38); c.lineTo(60, 16); c.lineTo(60, 40); c.lineTo(0, 40); c.closePath(); }, ['#3a352d', '#2c2822'], [0, 16, 0, 40], { gap: 60, rimmed: 0 }); b.silk((c) => { c.moveTo(0, 36); c.lineTo(4, 30); c.lineTo(60, 0); c.lineTo(60, 20); c.lineTo(2, 39); c.closePath(); }, ['#5d574b', '#6a6355'], [0, 40, 60, 0], { gap: 60, rimmed: 0 }); };
 const stationCanopy = (b) => { for (const x of [14, 68, 122, 176]) { b.cord(line(x, 10, x, 58), 2, '#39433f'); b.cord((c) => { c.moveTo(x - 9, 9); c.lineTo(x, 18); c.lineTo(x + 9, 9); }, 1.2, '#39433f'); } b.silk((c) => { c.moveTo(0, 9); c.lineTo(8, 1); c.lineTo(182, 1); c.lineTo(190, 9); c.closePath(); }, ['#5f8a78', '#35594b'], [0, 1, 0, 9], { gap: 2.4, angle: 1.57, weave: 0.3 }); b.cord(line(0, 9.6, 190, 9.6), 1.6, '#24382f'); };
-/** The moon: round, with its seas. */
-const fullMoon = (b) => { b.silk(ellipse(0, 0, 12.6, 12.6), ['#ffffff', '#e6e6ea', '#c4c8d6'], [-6, -11, 7, 11], { gap: 60, rimmed: 0 }); for (const [x, y, r, q] of [[-3.6, -3.6, 5.2, 3.6], [1.4, -5.6, 3.6, 2.2], [-5.4, 0.8, 3, 3.6], [4.4, 0.2, 3, 2.4]]) b.silk(ellipse(x, y, r, q), ['#d2d5e0', '#c6cad8'], [x, y - q, x, y + q], { gap: 60, alpha: 0.5, rimmed: 0 }); };
 /** Something of a picture that stands still and is much to draw: once for each size, then as it is, `dy` lower. */
 const kept = new Map(), once = (b, id, draw, dy = 0) => { const { ctx } = b, { width, height } = ctx.canvas, m = ctx.getTransform(), key = [id, width, height, m.a, m.d, m.e, m.f, b.small].join(' '); let s = kept.get(key); if (!s) { if (kept.size > 7) kept.clear(); s = Object.assign(document.createElement('canvas'), { width, height }); const q = s.getContext('2d'); q.setTransform(m); b.ctx = q; draw(q); b.ctx = ctx; kept.set(key, s); } ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(s, 0, dy * m.d); ctx.restore(); };
+/** A row of joined clouds, painted once: `y` its crests, `z` its size (of the window's), [light, body, depth]; `dy` how far it has risen. */
+const row = (b, id, y, z, seed, [light, body, deep], dy = 0) => once(b, id, (c) => { c.save(); c.translate(-94, y - 100 * z); clouds(c, { W: 290, H: 130 + 100 * z, y: 100 * z, z, seed, light, body, deep }); c.restore(); }, dy);
+/** A moon with a clean edge, in its light. */
+const orb = (b, x, y, r, colour, halo) => { b.air(x, y, r * 3.6, r * 3.6, halo, 0.55); b.air(x, y, r * 1.9, r * 1.9, halo, 0.55); const { ctx } = b; ctx.fillStyle = colour; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
 /** What the window needs of them, each once on its sheet: [name, where on the board (left, top, right, bottom), points for one unit, drawing, how fine it needs to be (1; soft things less)]. */
 const PIECES = {};
 function drawPiece(ctx, look, draw) { draw(new Brush(ctx, look, false)); }
@@ -1105,6 +1948,10 @@ const somebody = (b, t) => {
   if (t > f.at) { f.it.pose(0.03 * drift(t * 0.5, 8), 0.03 * drift(t * 0.6, 6), 0.5 + 0.5 * drift(t * 0.36, 7)); f.it.go(Math.min(0.1, t - f.at), -0.8, 0.03); f.at = t; }
   return f.it;
 };
+
+/** The one who stands there, for the picture of that place: the wind goes on as the picture's time does. */
+const wanderer = (b, t) => { const { canvas } = b.ctx; let f = figures.get(canvas); if (!f?.man) figures.set(canvas, (f = { at: 0, man: new Swordsman() })); if (t > f.at) { const d = Math.min(0.1, t - f.at); f.man.go(d, 0.34); } f.at = t; return f.man; };
+const CARD = { wall: '#3c1638', post: '#a03048', tile: '#2c2a70', edge: '#a4aef4', light: '#ffd592' };
 
 const PICTURES = {
   rain(b, t, live) {
@@ -1250,65 +2097,55 @@ const PICTURES = {
     [[31, 46, 9], [58, 50, 13], [40, 54, 7]].forEach(([x, y, w], i) => { const s = live * 1.6 * sin(t * 0.8 + i * 2); ctx.globalAlpha = 0.85 - i * 0.2; b.cord((c) => { c.moveTo(x + s, y); c.quadraticCurveTo(x + w / 2 + s, y - 1.6, x + w + s, y); }, 1.9, 'wool'); ctx.globalAlpha = 1; });
   },
   aurora(b, t, live) {
-    // two curtains of light: threads that hang upwards, brighter where the folds meet
-    b.sky(); b.motes([[8, 8, 0.4], [30, 6, 0.35], [92, 10, 0.4], [-8, 18, 0.4], [108, 22, 0.4], [70, 5, 0.35]], '#d8f8ec', t, live); b.air(50, 40, 90, 24, '#2bd08c', 0.28);
-    const { ctx, look, small } = b, step = small ? 4.6 : 3.4;
-    for (const [k, base, up, w, hue] of [[1, 34, 22, 0.8, look.dye[1]], [0, 45, 34, 1, look.dye[2]]]) {
-      for (let x = -18; x <= 118; x += step) {
-        const f = x * 0.085 + k * 2.2 + t * 0.22, y = base + 5 * sin(f) + 2 * sin(f * 2.3 + 1), fold = 0.5 + 0.5 * Math.cos(f * 1.7 + 0.6), high = up * (0.6 + 0.4 * sin(x * 0.13 + k + t * 0.33)), g = ctx.createLinearGradient(0, y, 0, y - high), edge = Math.min(1, (x + 22) / 16, (122 - x) / 16);
-        g.addColorStop(0, `${hue}00`); g.addColorStop(0.1, `${hue}ff`); g.addColorStop(0.55, `${look.air}cc`); g.addColorStop(1, `${look.dye[0]}00`);
-        ctx.globalAlpha = w * edge * (0.55 + 0.45 * fold) * (0.86 + 0.14 * live * sin(t * 0.8 + x * 0.05)); ctx.strokeStyle = g; ctx.lineWidth = step * 0.72; ctx.lineCap = 'butt';
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 1.5, y - high); ctx.stroke();
-      }
-    }
-    ctx.globalAlpha = 1;
-    hills(b, [-20, 56, 6, 50, 26, 56, 48, 49, 72, 56, 96, 50, 120, 55], 78, '#0d3a34', 1); b.cord((c) => { c.moveTo(-20, 57); c.quadraticCurveTo(34, 50, 60, 57); c.quadraticCurveTo(82, 61, 120, 54); }, 1.2, '#7fd8b8');
+    // two curtains of light in folds that are never even, a low shore with firs, and still water that has it all once more
+    const { ctx, look, small } = b, up = live * 0.9 * sin(t * 0.6), shore = 53, noise = (n) => { const v = sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, fold = (v) => { const i = Math.floor(v), u = v - i, e = u * u * (3 - 2 * u); return noise(i) * (1 - e) + noise(i + 1) * e; };
+    b.sky(); b.motes([[8, 8, 0.32], [30, 5, 0.28], [92, 9, 0.32], [-8, 18, 0.3], [108, 20, 0.3], [70, 4, 0.28]], '#d8f8ec', t, live); b.air(50, 34, 90, 26, '#2bd08c', 0.22 + live * 0.05 * sin(t * 0.8));
+    once(b, 'aurora', (c) => {
+      const line = [[1, 25, 27, look.dye[0], look.air, 0.85], [0, 41, 33, look.dye[0], look.dye[2], 1]], at = (k, base, x) => base + (k ? 4.4 : 5.4) * sin(x * 0.055 + k * 2.4 + 0.6) + 1.4 * sin(x * 0.13 + k), veil = (dim) => { for (const [k, base, high, tip, hue, w] of line) {
+        for (let x = -22; x <= 122; x += 1.5) { const wide = fold(x * 0.085 + k * 13 + 3), ray = fold(x * 0.27 + k * 29) ** 2, y = at(k, base, x), H = high * (0.62 + 0.3 * wide + 0.3 * ray), g = c.createLinearGradient(0, y, 0, y - H); g.addColorStop(0, `${hue}00`); g.addColorStop(0.04, `${hue}ff`); g.addColorStop(0.32, `${look.air}c0`); g.addColorStop(0.62, `${tip}a0`); g.addColorStop(1, `${tip}00`); c.globalAlpha = dim * w * Math.max(0, Math.min(1, (x + 22) / 18, (122 - x) / 18)) * (0.10 + 0.30 * wide + 0.46 * ray); c.fillStyle = g; c.fillRect(x - 1.5, y - H, 3, H); }
+        c.lineCap = 'round'; for (const [W, a] of [[2.8, 0.16], [small ? 1.3 : 0.75, 0.88]]) { const g = c.createLinearGradient(-20, 0, 120, 0); for (const [q, v] of [[0, '00'], [0.22, 'ff'], [0.8, 'ff'], [1, '00']]) g.addColorStop(q, `#eafff2${v}`); c.strokeStyle = g; c.globalAlpha = dim * w * a; c.lineWidth = W; c.beginPath(); for (let x = -20; x <= 120; x += 2) c.lineTo(x, at(k, base, x)); c.stroke(); } } c.globalAlpha = 1; };
+      const land = (dim) => { c.fillStyle = dim ? '#081f1e' : '#0f302c'; c.beginPath(); c.moveTo(-24, shore); c.quadraticCurveTo(10, shore - 5, 34, shore - 3); c.quadraticCurveTo(60, shore - 0.6, 78, shore - 2); c.quadraticCurveTo(100, shore - 4.4, 124, shore - 2.4); c.lineTo(124, shore); c.closePath(); c.fill(); c.fillStyle = '#05100f'; for (let i = 0; i < 26; i++) { const x = [6, 14, 27, 82, 91, 104, -8][i % 7] + 7 * (noise(i + 3) - 0.5), h = 2.2 + 3.4 * noise(i + 9); c.beginPath(); c.moveTo(x, shore - 1.2 - h); c.lineTo(x + h * 0.22, shore - 1); c.lineTo(x - h * 0.22, shore - 1); c.closePath(); c.fill(); } c.fillRect(-24, shore - 1.1, 148, 1.2); };
+      veil(1); land(false); c.save(); c.beginPath(); c.rect(-90, shore, 280, 60); c.clip(); c.fillStyle = '#04100f'; c.fillRect(-90, shore, 280, 60); c.translate(0, 2 * shore); c.scale(1, -1); veil(0.42); land(true); c.restore();
+    }, up); b.air(50, shore, 74, 2, '#7fe8b8', 0.22);
   },
   sea(b, t, live) {
-    // light from far above, and somebody very large going by under it
-    const { ctx, look } = b, x = live * 1.6 * sin(t * 0.2), y = live * 0.9 * sin(t * 0.3 + 1), tail = live * 1.4 * sin(t * 0.5);
-    b.sky(); for (const [x0, w0, x1, w1, a] of [[58, 9, 46, 34, '70'], [80, 5, 86, 18, '50'], [24, 5, 6, 20, '40'], [100, 5, 116, 18, '38']]) { const g = ctx.createLinearGradient(0, -4, 0, 58); g.addColorStop(0, `${look.lamp}${a}`); g.addColorStop(1, `${look.lamp}00`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, -6); ctx.lineTo(x0 + w0, -6); ctx.lineTo(x1 + w1, 58); ctx.lineTo(x1, 58); ctx.closePath(); ctx.fill(); }
-    ctx.globalAlpha = 0.95; b.cord((c) => { c.moveTo(66.5, -6); c.quadraticCurveTo(66 + live * 0.4 * sin(t * 0.5), 12, 67, 23); }, 1.3, b.G); ctx.globalAlpha = 1; b.motes([[12, 12, 0.4], [34, 18, 0.35], [90, 30, 0.4], [104, 14, 0.4], [-8, 26, 0.4], [80, 58, 0.35]], '#a8e0f4', t, live);
-    ctx.save(); ctx.translate(x, y - 3); whale(b, tail); ctx.restore(); b.air(30, 28, 36, 5, '#dff6ff', 0.4);
+    // dark water, one light that swims in it, and by it a part of the shape it belongs to
+    const { ctx, small } = b, y = live * 1.4 * sin(t * 0.55 + 1), g = 1 + live * 0.12 * sin(t * 1.1), K = small ? 0.27 : 0.24, X = small ? 20 : 22, Y = small ? 16 : 17, LX = X + 6 * K, LY = Y + 64 * K + y;
+    const sea = ctx.createLinearGradient(0, 0, 0, 80); for (const [q, c] of [[0, '#0b3044'], [0.4, '#051a28'], [1, '#01050a']]) sea.addColorStop(q, c); ctx.fillStyle = sea; ctx.fillRect(-90, -30, 280, 160); b.air(56, 30, 80, 40, '#0f4c64', 0.5);
+    for (const [px, py, c, q] of [[12, 9, '#a9a0f8', 0.7], [91, 12, '#ffd38a', 0.9], [97, 46, '#7fe6f4', 0.6], [8, 49, '#9fe8c0', 0.6], [-12, 24, '#7fe6f4', 0.7], [114, 26, '#a9a0f8', 0.6]]) { b.air(px, py, 5 * q, 5 * q, c, 0.6); b.air(px, py, 1.3, 1.3, '#ffffff', 0.9 * q); }
+    b.air(LX, LY, 40 * g, 36 * g, '#6fdcec', 0.42);
+    once(b, 'sea', (c) => { const m = c.getTransform(), q = Math.hypot(m.a, m.b) * K, sheet = (draw) => { const e = Object.assign(document.createElement('canvas'), { width: Math.ceil(BODY[0] * q), height: Math.ceil(BODY[1] * q) }), d = e.getContext('2d'); d.scale(q, q); draw(d); return e; }, tinted = (fill) => sheet((d) => { paintBody(0)(d); d.globalCompositeOperation = 'source-in'; d.fillStyle = fill(d); d.fillRect(0, 0, ...BODY); });
+      c.drawImage(tinted(() => '#01060b'), X, Y, BODY[0] * K, BODY[1] * K); c.drawImage(tinted((d) => { const l = d.createRadialGradient(6, 62, 4, 6, 62, 90); for (const [o, k] of [[0, '#9ff2ffb0'], [0.3, '#58bcd068'], [0.65, '#2a708828'], [1, '#2a708800']]) l.addColorStop(o, k); return l; }), X, Y, BODY[0] * K, BODY[1] * K); }, y);
+    b.air(LX, LY, 11 * g, 11 * g, '#a8f6ff', 0.95); b.air(LX, LY, small ? 4.4 : 3.2, small ? 4.4 : 3.2, '#ffffff', 1);
   },
   xianxia(b, t, live) {
     // a spear set into a hilltop, its red horsehair in the wind, and a low moon
-    const { ctx } = b, w = (k) => live * 1.8 * sin(t * 1.7 - k * 0.9);
-    b.sky(); moon(b, 36, 33, 16, ['#fff3c9', '#ff9e6e'], '#ff9a68');
-    hills(b, [-10, 50, 8, 44, 24, 48, 40, 41, 58, 49, 76, 42, 92, 47, 110, 43], 64, '#8a3f78', 0.85); b.air(70, 55, 60, 9, '#ffb08a', 0.6);
-    hills(b, [-10, 58, 14, 55, 34, 58, 56, 55, 80, 59, 110, 54], 84, '#3f1a4a', 1); b.air(26, 62, 44, 6, '#ff9a90', 0.35);
-    b.motes([[22, 10, 0.6], [76, 40, 0.7], [79, 12, 0.6], [30, 53, 0.7]], '#ffc27a', t, live);
-    ctx.save(); ctx.translate(76, 67); ctx.rotate(-0.33); ctx.scale(0.8, 0.8); spear(b, w, true, 0.36); ctx.restore();
-    if (!b.small) { ctx.strokeStyle = '#2a1038'; ctx.lineCap = 'round'; ctx.lineWidth = 0.9; ctx.beginPath(); for (const [x, y, l, q] of [[70, 67, 6, -3], [72.6, 67, 8, -4], [75, 67, 6.4, 1], [77.6, 67, 8.6, 4], [80, 67, 5, 3]]) { ctx.moveTo(x, y); ctx.quadraticCurveTo(x, y - l * 0.6, x + q + live * 0.9 * sin(t * 1.7 + x), y - l); } ctx.stroke(); }
+    const { ctx } = b, w = (k) => live * 1.8 * sin(t * 1.7 - k * 0.9); b.sky(); orb(b, 36, 32, 15.5, '#ffd9a8', '#ff9a68');
+    once(b, 'wuxia', (c) => { c.save(); c.translate(-90, 0); range(c, [[-4, 47], [30, 41], [52, 45], [78, 37], [96, 43], [118, 47], [140, 48], [165, 41], [178, 44], [196, 38], [222, 45], [250, 39], [284, 46]], 62, { lit: '#94466a', dark: '#7c3a64', low: '#a84c62', rim: '#d88a86' }, { light: 126, seed: 6, wide: 0.22, haze: 0.5 }); hill(c, 280, 80, [[-0.03, 0.66], [0.2, 0.62], [0.36, 0.6], [0.45, 0.63], [0.56, 0.6], [0.66, 0.63], [0.8, 0.6], [1.03, 0.64]], [[0.36, 0.04, 0.07, 0.2], [0.56, 0.03, 0.06, 0.18]], ['#8a3f74', '#6a2f66', '#4a2154', '#f0a08c'], 0.3); hill(c, 280, 80, [[-0.03, 0.76], [0.2, 0.74], [0.34, 0.77], [0.45, 0.755], [0.55, 0.72], [0.62, 0.725], [0.72, 0.76], [1.03, 0.74]], [[0.44, 0.04, 0.07, 0.16], [0.68, -0.03, 0.05, 0.16]], ['#a04a80', '#7c376e', '#461d4e', '#ffb49a'], 0.3); c.restore(); });
+    const grass = () => { if (!b.small) once(b, 'tufts', (c) => { for (const [x, y, z, k] of [[70.6, 62.6, 0.17, 1], [75, 63, 0.2, 2], [58, 64, 0.2, 3], [92, 63, 0.24, 4], [20, 64, 0.22, 4]]) { c.save(); c.translate(x, y); c.transform(1, 0, 0.12, 1, 0, 0); if (k > 2) c.scale(-1, 1); tuft(c, k, z, ['#3a1442', '#5c2458', '#e08a80']); c.restore(); } }); };
+    b.motes([[22, 10, 0.6], [79, 12, 0.6]], '#ffc27a', t, live); ctx.save(); ctx.translate(72, 62.4); ctx.rotate(-0.24); ctx.save(); ctx.scale(0.71, 0.71); spear_(ctx, 1); ctx.translate(0, -62.4); ctx.save(); ctx.rotate(0.3); mane(b, w); ctx.restore(); ctx.fillStyle = '#ffd98a'; ctx.fillRect(-1.7, -0.7, 3.4, 1.5); ctx.restore(); ctx.restore(); grass();
   },
   immortals(b, t, live) {
-    // somebody stands on a sword and lets it carry them, before the moon; peaks far off, the clouds lit from behind
-    const { ctx } = b, up = live * 1.2 * sin(t * 0.9);
-    b.sky(); moon(b, 59, 21, 14.5, ['#fffbe0', '#ffd98a'], '#ffe9a8');
-    hills(b, [-10, 44, 6, 40, 17, 27, 25, 40, 40, 47, 66, 46, 78, 32, 86, 44, 110, 40], 62, '#1f8f94', 0.75); b.air(50, 52, 70, 12, '#d8ffe0', 0.55);
-    b.motes([[22, 12, 0.6], [36, 7, 0.5], [79, 22, 0.6], [28, 24, 0.5]], '#fff0b0', t, live);
-    bank(b, live, t, 1, -22, 122, 55, ['#fff6d0', '#8fe0c8'], 0.85);
-    ctx.save(); ctx.translate(51, 49 + up); ctx.rotate(-0.13); ctx.scale(0.94, 0.94); somebody(b, t).draw(ctx, b.small); ctx.restore();
-    bank(b, live, t, 2, -26, 118, 62, ['#fffbe6', '#4fb3ac']); bank(b, live, t, 5, -18, 126, 69, ['#bff0e0', '#1f7a84'], 0.95);
+    // somebody stands on a sword and lets it carry them, before the moon; pillars of stone far off, and the clouds under them
+    const { ctx } = b, up = live * 1.2 * sin(t * 0.9), breath = (k) => live * 0.5 * sin(t * 0.7 + k); b.sky(); orb(b, 59, 21, 14.5, '#fff0bc', '#ffe9a8');
+    once(b, 'pillars', (c) => { const C = { lit: '#97dcc2', dark: '#2a7a80', low: '#5fb3a4', rim: '#f0fce4' }, far = { lit: '#5faea0', dark: '#38868c', low: '#6fb8a6', rim: '#a8dcc8' }; for (const [x, k, w, h, f, z] of [[-26, 0, 17, 34, 1, 1], [16, 3, 11, 40, 1, 0], [88, 0, 13, 47, 1, 0], [104, 4, 18, 38, -1, 1], [128, 1, 22, 46, 1, 1], [79, 1, 23, 40, -1, 1], [4, 4, 18, 30, 1, 1]]) crag_(c, x, 64, w, h, SPIRES[k], z ? C : far, { flip: f, light: x < 59 ? 1 : -1, fine: !b.small }); if (!b.small) { const N = { deep: '#125a5c', lit: '#46ab8a', stem: '#143c48' }; pine_(c, 81.3, 24.6, 6.4, 1, N, { flip: 1 }); pine_(c, 1.8, 34.5, 6, 0, N, { flip: 1, light: 1 }); } });
+    b.motes([[22, 12, 0.6], [36, 7, 0.5], [28, 24, 0.5]], '#fff0b0', t, live); row(b, 'im0', 49, 0.085, 7, ['#a4d6be', '#73b6a6', '#4a9a94'], breath(0)); row(b, 'im1', 53.5, 0.12, 8, ['#c8ebd3', '#7fc3b0', '#3b8c8c'], breath(1));
+    ctx.save(); ctx.translate(51, 47.5 + up); ctx.rotate(-0.13); ctx.scale(0.94, 0.94); somebody(b, t).draw(ctx, b.small); ctx.restore(); row(b, 'im2', 60, 0.17, 12, ['#f4fdee', '#9fd9c3', '#338487'], breath(2));
   },
   yunhai(b, t, live) {
-    // one crag with an old pine on it, alone above the clouds, and the moon on them
-    b.sky(); moon(b, 72, 16, 8, ['#ffffff', '#dfe4ff'], '#cfdcff');
-    b.motes([[20, 28, 0.5], [30, 20, 0.45], [64, 34, 0.45], [84, 32, 0.5]], '#e0e8ff', t, live);
-    hills(b, [-10, 40, 4, 36, 14, 27, 23, 38, 50, 42, 70, 40, 84, 29, 92, 39, 112, 34], 56, '#6f86d8', 0.6); b.air(70, 42, 60, 12, '#e6e0ff', 0.6);
-    crag(b, live * 0.03 * sin(t * 0.9));
-    bank(b, live, t, 0, -20, 124, 45, ['#ffffff', '#b9a4ec'], 0.96); bank(b, live, t, 2, -26, 118, 55, ['#fdf4ff', '#7f86dc']); bank(b, live, t, 5, -18, 126, 66, ['#cfd0ff', '#3f4aa6'], 0.95);
+    // one mountain with an old pine on it, alone above the clouds, and the moon on them
+    const { ctx } = b, breath = (k) => live * 0.5 * sin(t * 0.7 + k), C = { lit: '#a9baf4', dark: '#4a5cae', low: '#7d86d2', rim: '#f4f2ff' }, B = { lit: '#8b9ae0', dark: '#5564b4', low: '#7d86d2', rim: '#c4cef6' }, N = { deep: '#1d4668', lit: '#55a5a0', stem: '#262148' }; b.sky(); orb(b, 27, 15, 8, '#f2f4ff', '#cfdcff'); b.motes([[14, 30, 0.5], [42, 10, 0.45], [84, 12, 0.5]], '#e0e8ff', t, live);
+    once(b, 'ridge', (c) => { range(c, [[-94, 34], [-70, 26], [-54, 36], [-20, 38], [-4, 31], [6, 34], [18, 22], [26, 29], [32, 27], [44, 40], [60, 38], [80, 31], [90, 22], [98, 29], [112, 25], [126, 37], [150, 24], [194, 36]], 58, { lit: '#7f8fdc', dark: '#5767b8', low: '#a29ce0', rim: '#b4bff6' }, { light: 27, seed: 5, wide: 0.24, haze: 0.42 }); });
+    row(b, 'yh0', 47.5, 0.075, 31, ['#cbc4f2', '#9896da', '#6f72c6'], breath(0)); once(b, 'crag', (c) => { crag_(c, 54, 64, 14, 41, SPIRES[4], B, { fine: false }); crag_(c, 65, 64, 26, 57, CRAGS[0], C, { fine: !b.small }); if (!b.small) { pine_(c, 65, 7.6, 5.6, 1, N); pine_(c, 53, 23.6, 4.4, 0, N, { flip: -1 }); } crag_(c, 78, 64, 15, 29, CRAGS[2], C, { fine: false }); if (!b.small) pine_(c, 77.8, 35.4, 5, 4, N); });
+    ctx.save(); ctx.translate(48.5, 34); ctx.rotate(live * 0.03 * sin(t * 0.9)); pine_(ctx, 0, 0, b.small ? 24 : 21, 3, N, { flip: -1, seed: 4 }); ctx.restore(); once(b, 'front', (c) => crag_(c, 51.5, 64, 17, 34, CRAGS[2], C, { fine: false })); row(b, 'yh1', 53, 0.12, 33, ['#ded8f8', '#9b98dc', '#6468be'], breath(1)); row(b, 'yh2', 60, 0.17, 35, ['#fbf8ff', '#b2abe8', '#6366bd'], breath(2));
   },
   zhulin(b, t, live) {
     // stems, near ones and far ones, a cool beam between them, and small lights that wander
-    const { ctx } = b, sw = (k) => live * 0.9 * sin(t * 0.8 + k), stem = (x, w, o, c, a) => { const s = sw(o); ctx.globalAlpha = a; b.silk((q) => { q.moveTo(x - w / 2, 90); q.lineTo(x - w / 2 + s, -6); q.lineTo(x + w / 2 + s, -6); q.lineTo(x + w / 2, 90); q.closePath(); }, c, [x - w / 2, 0, x + w / 2, 0], { gap: 60, rimmed: 0 }); for (let y = 10 + ((o * 13) % 17); y < 86; y += w > 5 ? 23 : 17) b.cord(line(x - w * 0.62 + s * (1 - y / 60), y, x + w * 0.62 + s * (1 - y / 60), y), w > 5 ? 1.5 : 0.9, c[2]); ctx.globalAlpha = 1; };
-    b.sky(); b.air(66, 4, 40, 26, '#d0fff0', 0.75);
-    for (const [x, w, o] of [[31, 2.6, 5], [46, 2.4, 1], [63, 3, 2], [76, 2.6, 6], [4, 3, 3]]) stem(x, w, o, ['#1f7a74', '#3fae98', '#7fe0c0'], 0.55);
-    ctx.save(); ctx.translate(50, 30); ctx.rotate(0.42); for (const [x, w, a] of [[-6, 11, 'b0'], [9, 5, '80']]) { const g = ctx.createLinearGradient(x - w, 0, x + w, 0); for (const [o, k] of [[0, '00'], [0.5, a], [1, '00']]) g.addColorStop(o, '#c8ffe6' + k); ctx.fillStyle = g; ctx.fillRect(x - w, -70, w * 2, 140); } ctx.restore();
-    b.air(40, 62, 60, 14, '#7fe8d0', 0.5);
-    for (const [x, w, o] of [[21, 7.6, 3], [55, 6.6, 4], [83, 7.4, 5], [98, 6, 2]]) stem(x, w, o, STEM, 1);
-    const q = live * 0.09 * sin(t * 1.3); for (const [x, y, a, l, k] of [[58.5, 14, 0.35, 15, 4], [58.5, 14, 0.95, 12, 4], [25, 31, 0.5, 13, 3], [79, 40, 2.5, 13, 5]]) leaf(b, x + sw(k) * 0.6, y, a + q, l, LEAF);
-    b.motes([[36, 45, 0.9], [44, 27, 0.7], [69, 50, 0.9], [66, 30, 0.6], [31, 56, 0.7], [47, 57, 0.6]], '#ffe27a', t, live);
+    const { ctx } = b, sw = (k) => live * 0.9 * sin(t * 0.8 + k); b.sky(); b.air(66, 4, 40, 26, '#d0fff0', 0.75);
+    once(b, 'grove', (c) => { for (const [seed, gap, W, col, leaves, a] of [[5, 5.4, 1.1, ['#4f9f88', '#6fbf9c', '#9fdcb4', '#c2edc8', ['#5aaa8c', '#8ccfa8']], 0.7, 0.75], [11, 9.6, 2.1, ['#1f7a64', '#3f9f7e', '#7fcf9d', '#a9e6b8', ['#2f8a6b', '#6fc696']], 0.9, 1]]) { const r = dice(seed); c.globalAlpha = a; for (let x = -88; x < 190; x += gap * r.in(0.6, 1.4)) cane(c, x, 82, W * r.in(0.75, 1.25), 92, { dark: col[0], mid: col[1], lit: col[2], ring: col[3], leaf: col[4] }, r, { bend: r.in(-2, 2), leaves: b.small ? 0 : leaves, from: 0.45, least: 2.6 }); } c.globalAlpha = 1; });
+    ctx.save(); ctx.translate(50, 30); ctx.rotate(0.42); for (const [x, w, a] of [[-6, 11, 'b0'], [9, 5, '80']]) { const g = ctx.createLinearGradient(x - w, 0, x + w, 0); for (const [o, k] of [[0, '00'], [0.5, a], [1, '00']]) g.addColorStop(o, '#c8ffe6' + k); ctx.fillStyle = g; ctx.fillRect(x - w, -70, w * 2, 140); } ctx.restore(); b.air(40, 62, 60, 14, '#7fe8d0', 0.5);
+    for (const [x, W, k, at] of [[21, 7.2, 3, [[1, 1], [2, -1]]], [55, 6, 4, [[1, 1], [2, 1]]], [83, 7, 5, [[1, -1], [2, 1]]], [-24, 7, 2, [[1, 1]]], [124, 7, 6, [[2, -1]]]]) { ctx.save(); ctx.transform(1, 0, -sw(k) / 80, 1, (sw(k) * 82) / 80, 0); cane(ctx, x, 82, W, 92, { dark: '#0a3a35', mid: '#1d6d58', lit: '#4fae86', ring: '#8fe0a8', leaf: ['#0f4a40', '#3a9a78'] }, dice(k), { bend: k % 2 ? 1.5 : -1.5, leaves: 0, at: b.small ? null : at }); ctx.restore(); }
+    b.motes([[36, 45, 0.9], [44, 27, 0.7], [69, 50, 0.9], [66, 30, 0.6], [31, 56, 0.7]], '#ffe27a', t, live);
   },
   qianshi(b, t, live) {
     // a paper umbrella that somebody left behind with a lamp under it, and the rain
@@ -1316,55 +2153,49 @@ const PICTURES = {
     b.sky(); b.air(54, 42, 52, 38, '#ff9a5a', 0.55); b.air(56, 48, 26, 20, '#ffe0a0', 0.8);
     for (const [x, y, l] of [[18, 6, 11], [27, 27, 8], [36, 1, 9], [72, 0, 9], [82, 14, 12], [95, 32, 9], [7, 38, 9], [60, 4, 7], [78, 44, 8], [20, 44, 9]]) { const f = live ? (t * 24 + y * 7) % 78 - 12 : y, g = ctx.createLinearGradient(0, f, 0, f + l); g.addColorStop(0, '#b9c8ff00'); g.addColorStop(1, '#d6e0ff'); ctx.strokeStyle = g; ctx.globalAlpha = 0.8; ctx.lineWidth = b.small ? 1.4 : 0.9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, f); ctx.lineTo(x, f + l); ctx.stroke(); } ctx.globalAlpha = 1;
     b.air(52, 60, 48, 6, '#ffb070', 0.75);
-    [[30, 58, 58.6, '#ffd8a0', 0.8], [44, 74, 62, '#ff9a78', 0.6], [34, 50, 65.4, '#c78ae0', 0.5]].forEach(([x0, x1, y, c, o], i) => { const s = live * 1.6 * sin(t * 1.3 + i * 2); ctx.globalAlpha = o; b.cord(line(x0 + s, y, x1 + s, y), 1.3, c); }); ctx.globalAlpha = 1;
-    ctx.save(); ctx.translate(49, 34); ctx.rotate(-0.597); ctx.scale(0.94, 0.94); umbrella(b); ctx.restore();
+    [[30, 58, 58.4, '#ffd8a0', 0.9], [42, 78, 62, '#ff9a78', 0.6], [32, 52, 65.4, '#c78ae0', 0.5]].forEach(([x0, x1, y, c, o], i) => { const s = live * 1.6 * sin(t * 1.3 + i * 2); b.air((x0 + x1) / 2 + s, y, (x1 - x0) * 0.8, 0.8, c, o); });
+    ctx.save(); ctx.translate(49, 34); ctx.rotate(-0.597); ctx.scale(0.94, 0.94); umbrella_(ctx, RED); ctx.restore();
   },
   zongmen(b, t, live) {
-    // the hour when it is blue, steps up to a gate with light in it; somebody has left the broom
-    const { ctx } = b, on = 1 + live * 0.12 * sin(t * 0.6);
-    b.sky(); hills(b, [-10, 34, 8, 24, 20, 32, 34, 22, 66, 25, 82, 33, 94, 22, 110, 30], 46, '#5a5fc0', 0.7); b.air(50, 30, 62, 18, '#ffb48a', 0.7 * on);
-    b.motes([[18, 9, 0.5], [83, 7, 0.5], [77, 15, 0.4], [24, 16, 0.4]], '#dfe6ff', t, live);
-    b.air(50, 28, 24 * on, 26 * on, '#ffe9b0', 1); gate(b);
-    for (let y = 61.4, w = 55; y < 82; y += 5.6, w += 7) b.silk((c) => c.rect(50 - w, y, w * 2, 4.6), ['#2a2c6c', '#6a4f90', '#d89a8a', '#6a4f90', '#2a2c6c'], [50 - w, 0, 50 + w, 0], { gap: 60, alpha: 0.62 - (y - 61) * 0.02, rimmed: 0.2 });
-    b.air(50, 42, 30, 9, '#ffe6a8', 0.6 * on);
-    if (!b.small) { ctx.save(); ctx.translate(78, 57); ctx.rotate(0.24); ctx.scale(0.85, 0.85); broom(b); ctx.restore(); }
+    // the hour when it is blue: a gate on its terrace with light in it, a stair up to it, halls on the mountain behind
+    const { ctx } = b, on = 1 + live * 0.12 * sin(t * 0.6), B = 42, foot = b.whole ? 81 : 62; b.sky(); orb(b, 90, 12, 5, '#fff0cc', '#ffd9a0'); b.air(50, 34, 70, 20, '#ffb48a', 0.7 * on);
+    once(b, 'sect', (c) => { range(c, [[-94, 30], [-60, 20], [-40, 30], [-22, 22], [-14, 24], [-4, 12], [2, 10], [7, -1], [12, 4], [18, 16], [30, 24], [50, 31], [70, 30], [82, 24], [92, 27], [112, 13], [140, 29], [194, 20]], 52, { lit: '#7472c6', dark: '#474798', low: '#bd86ac', rim: '#c4c8ff' }, { light: 90, seed: 4, wide: 0.24, haze: 0.55 }); if (!b.small) { for (const [x, y, w, f] of [[-1, 21, 7.5, 2], [10, 30.4, 10, 3], [-15, 32, 9, 1], [93, 31, 10, 2], [112, 27, 9, 1], [-34, 34, 10, 2]]) { terrace(c, x, y, w, 0.16); hall(c, x, y - 0.2, w, { ...CARD, floors: f }); } }
+      range(c, [[-94, 36], [-60, 40], [-40, 39], [-20, 35], [-4, 38.6], [8, 37], [17, B + 0.4], [83, B + 0.4], [92, 35], [104, 38], [120, 33], [140, 39], [194, 34]], 84, { lit: '#5450a0', dark: '#38347c', low: '#573c7c', rim: '#a8b0f4' }, { light: 90, seed: 3, wide: 0.24, haze: 0.66 }); });
+    b.air(50, 28, 22 * on, 24 * on, '#ffe9b0', 1); once(b, 'gate', (c) => { for (const f of [-1, 1]) { c.fillStyle = '#5d58a6'; c.fillRect(f < 0 ? 17 : 60, B, 23, 2.6); c.fillStyle = '#cbc9f6'; c.fillRect(f < 0 ? 16.6 : 59.8, B - 0.4, 23.6, 0.7); } c.save(); c.translate(50, B - 0.3); c.scale(0.98, 0.98); gate_(c); c.restore(); stair(c, 50, flight(foot, B, b.whole ? 15 : 13, 9), b.whole ? 13 : 9, 0.14); if (!b.small) for (const [x, y, z, k, f] of [[7, 52, 11, 1, 1], [93, 55, 14, 4, -1], [-14, 50, 11, 0, 1], [114, 50, 12, 5, -1]]) pine_(c, x, y, z, k, { deep: '#232a66', lit: '#6283c6', stem: '#1c1848' }, { flip: f, light: x < 90 ? 1 : -1, seed: k }); });
+    b.motes([[18, 9, 0.5], [84, 4, 0.4]], '#dfe6ff', t, live); b.air(50, 42, 22, 8, '#ffe6a8', 0.5 * on);
   },
   dujie(b, t, live) {
-    // the dark sky torn from top to bottom, and the light that was behind it
-    const { ctx } = b, o = 1 + live * 0.3 * sin(t * 1.1), g = ctx.createLinearGradient(0, 0, 0, 80), mid = [[47, -6], [42, 9], [50.6, 12.6], [43, 27], [55, 31], [48, 46], [60, 50.4], [54, 68], [60, 90]], wide = [0.5, 0.8, 1.2, 1.4, 2, 2, 2.8, 2.8, 3.6];
-    b.sky(); g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#fff6d8'); g.addColorStop(1, '#ffd08a'); ctx.fillStyle = g; ctx.fillRect(18, -8, 60, 100);
-    const half = (s, x) => (c) => { c.moveTo(x, -8); mid.forEach(([a, y], i) => c.lineTo(a + s * wide[i] * o, y)); c.lineTo(x, 90); c.closePath(); };
-    b.silk(half(-1, -30), ['#0d0c24', '#1a1650', '#33227a', '#5f3498', '#d070a0'], [4, 24, 53, 38], { gap: 3.6, angle: 0.16, rimmed: 0.7, rim: '#ffe0b0', dx: -0.8 }); b.silk(half(1, 130), ['#0b0a20', '#171446', '#2c1f6c', '#553090', '#d070a0'], [98, 44, 50, 30], { gap: 3.6, angle: -0.12, rimmed: 0.7, rim: '#ffe0b0', dx: 0.8 });
-    b.air(49, 34, 30, 50, '#ffd08a', 0.4);
-    // a branch of it, and the clouds it comes out of
-    ctx.strokeStyle = '#fff3cf'; ctx.lineJoin = 'miter'; ctx.lineWidth = b.small ? 1.4 : 1; ctx.globalAlpha = 0.9; ctx.beginPath(); for (const p of [[54, 31.4, 63, 38, 60.4, 43, 70, 51], [43, 27, 34, 33, 36.6, 37, 29, 44]]) line(...p)(ctx); ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.save(); ctx.scale(1, -1); b.dim = true; bank(b, live, t, 1, -26, 118, -8, ['#5a4498', '#261f5a'], 0.96); bank(b, live, t, 3, -18, 126, -1, ['#2f2768', '#0f0d28']); b.dim = false; ctx.restore();
-    b.motes([[27, 56, 0.6], [75, 62, 0.7], [37, 50, 0.5], [73, 30, 0.5]], '#ffd890', t, live);
+    // a temple in a ravine, lamps up to it, and the clouds low over it
+    const { ctx } = b, H = b.whole ? 79.3 : 62, s = b.whole ? 0.142 : 0.124, X = b.whole ? 48 : 49, at = ([x, y]) => [X + x * s, H - y * s], on = 1 + live * 0.1 * sin(t * 0.9), breath = (k) => live * 0.5 * sin(t * 0.7 + k), g = ctx.createLinearGradient(0, 0, 0, H); for (const [o, c] of [[0, '#4a3a8c'], [0.5, '#b08cc4'], [1, '#6a4a94']]) g.addColorStop(o, c); ctx.fillStyle = g; ctx.fillRect(-90, -10, 280, 110); b.air(50, H * 0.5, 30, 24, '#ffd9a0', 0.8 * on);
+    once(b, 'ravine', (c) => ravine(c, at, s, 760)); b.air(at([18, 0])[0], at([0, 244])[1], 20, 7, '#ffdf9a', 0.4 * on); for (const [i, p] of WAY_UP.entries()) { const [x, y] = at([p[0] + (i < 5 ? (i % 2 ? 11 : -11) : i === 5 ? -8 : i === 6 ? 14 : 0), p[1] + 15]); b.air(x, y, 3.6, 3.6, '#ffd48a', 0.9 * (0.8 + 0.2 * live * sin(t * 1.4 - i))); ctx.fillStyle = '#fff3cf'; ctx.beginPath(); ctx.arc(x, y, 0.55, 0, TAU); ctx.fill(); }
+    for (const [i, y, z, C] of [[0, b.whole ? 27 : 19.5, 0.1, ['#4b3f8c', '#2c2768', '#1a1744']], [1, b.whole ? 19 : 13, 0.12, ['#6a58ae', '#38307c', '#1a1744']], [2, b.whole ? 10 : 6, 0.15, ['#8a74c8', '#463a90', '#1a1744']]]) once(b, `lid${i}`, (c) => { c.save(); c.scale(1, -1); c.translate(-94, -y - 100 * z); clouds(c, { W: 290, H: 120, y: 100 * z, z, seed: 61 + i, light: C[0], body: C[1], deep: C[2], tall: 0.8 }); c.restore(); }, breath(i));
   },
   mijing(b, t, live) {
-    // a round door that stands in still water: one sky in it, another in the water
-    const { ctx } = b, w = (k) => live * 1.6 * sin(t * 0.8 + k);
-    b.sky(); hills(b, [-10, 40, 6, 33, 18, 38, 30, 34, 70, 36, 84, 29, 96, 37, 110, 33], 48, '#7a4ac0', 0.6); b.air(50, 43, 80, 8, '#ffc0e0', 0.6);
-    b.air(50, 25, 46, 42, '#8fffe0', 0.55); ctx.save(); ctx.translate(50, 25.4); door(b, 0); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.rect(-20, 45, 140, 50); ctx.clip(); const g = ctx.createLinearGradient(0, 45, 0, 78); for (const [q, c] of [[0, '#5a4ab0'], [0.4, '#2a2f86'], [1, '#121a4a']]) g.addColorStop(q, c); ctx.fillStyle = g; ctx.fillRect(-20, 45, 140, 50);
-    ctx.globalAlpha = 0.85; ctx.translate(50 + w(0) * 0.3, 64.6); ctx.scale(1, -1); door(b, 1); ctx.restore(); ctx.globalAlpha = 1;
-    const f = ctx.createLinearGradient(0, 50, 0, 72); f.addColorStop(0, '#1a205a00'); f.addColorStop(1, '#141a4e'); ctx.fillStyle = f; ctx.fillRect(-20, 50, 140, 50);
-    for (const [y, x0, x1] of [[49.5, 24, 42], [53.4, 56, 78], [57.2, 26, 50]]) { const s = w(y); b.cord(line(x0 + s, y, x1 + s * 0.6, y), 1.2, '#2f3690'); }
-    b.air(50, 45, 40, 2.4, '#d8fff0', 0.9); b.cord(line(-20, 45, 120, 45), 1, '#a8f0e0'); b.motes([[20, 16, 0.6], [26, 31, 0.5], [79, 20, 0.7], [76, 36, 0.5]], '#fff0c8', t, live);
+    // a round gate of cut stones on its steps, and the water before it: a mirror
+    const { ctx } = b, W = (b.whole ? 79.3 : 60) * (1 - WATER), r = b.whole ? 18.6 : 13.6, y = W - 53 * (r / 124) - r * 1.235; b.sky();
+    const above = (c) => {
+      const z = r / 124; c.save(); c.translate(-90, 0); shore(c, 280, W, z); c.restore(); b.air(50, W - 4, 80, 9, '#ffc0d8', 0.6); b.air(50, y, 34, 30, '#ffd0e8', 0.4);
+      cheek(c, 50, W, r, z, 1.235, 6, ['#4f9ca2', '#2c6d88', '#153a62']); c.save(); c.translate(50, y); c.save(); c.beginPath(); c.arc(0, 0, r * 1.03, 0, TAU); c.clip(); within(c, r * 1.03, 1); c.restore(); ring(c, r); c.restore(); gateFoot(c, 50, W, r, z);
+    };
+    once(b, 'moon gate', (c) => { c.save(); c.beginPath(); c.rect(-90, -10, 280, W + 10); c.clip(); above(c); c.restore(); c.save(); c.beginPath(); c.rect(-90, W, 280, 60); c.clip(); c.translate(0, 2 * W); c.scale(1, -1); b.sky(); above(c); c.restore(); }); // above, and the same in the water
+    ctx.fillStyle = '#1c1c5870'; ctx.fillRect(-90, W, 280, 60); b.air(50, W, 60, 1.2, '#ffe0ec', 0.7);
+    for (const [Y, x0, x1] of [[W + 4, 14, 34], [W + 8, 62, 88], [W + 13, 22, 44], [W + 19, 54, 80]]) { const s = live * 1.6 * sin(t * 0.8 + Y); b.air((x0 + x1) / 2 + s, Y, (x1 - x0) / 2, 0.5, '#ffd8ea', 0.8); } b.motes([[20, 12, 0.6], [27, 25, 0.5], [79, 16, 0.7], [73, 29, 0.5]], '#fff0c8', t, live);
   },
   dock(b, t, live) {
-    // a heavy craft on the wet ground of a port, from behind: its two engines, and the light of the city round it
-    const { ctx: screen } = b, g = 1 + live * 0.05 * sin(t * 0.7), K = 0.29, X = 51, Y = 30, at = ([x, y]) => [X + x * K, Y + y * K];
+    // a heavy craft that has just left the wet ground of a port, from behind: its engines, and the city it flies to
+    const { ctx: screen, small } = b, g = 1 + live * 0.05 * sin(t * 0.7), K = small ? 0.3 : 0.27, X = 50, up = live * 0.8 * sin(t * 0.6), Y = 31 + up, P = pose({ turn: 0.3, down: 0.1, roll: -0.05, gear: 0 }), at = (q) => { const [x, y] = P.spot(q); return [X + x * K, Y + y * K]; };
     once(b, 'dock', (ctx) => {
-    b.sky(); b.air(8, 40, 54, 26, '#ff4fa8', 0.5); b.air(94, 40, 56, 28, '#2fc4ec', 0.5);
-    if (!b.small) { for (const [v, x, k] of [[0, -24, 0.42], [1, -4, 0.36], [2, 14, 0.4], [1, 34, 0.33], [0, 54, 0.38], [1, 72, 0.32], [2, 88, 0.42], [0, 108, 0.38]]) { ctx.save(); ctx.translate(x, 51 - 130 * k); ctx.scale(k, k); tower(b, v, ['#1a2156', '#141a48'], 0.24); ctx.restore(); } for (const [x, y, h, c] of [[2, 13, 10, '#ff9ad0'], [99, 11, 11, '#9feaff']]) { b.air(x, y, 9, 13, c, 0.6); ctx.fillStyle = c; ctx.fillRect(x - 0.7, y - h / 2, 1.4, h); } ctx.save(); ctx.translate(-16, 6); ctx.scale(0.66, 0.31); gantry(b, '#070b22'); ctx.restore(); }
-    for (const [x, n, e, q] of b.small ? [[-20, 4, 0, 1], [82, 4, 0, 3]] : [[-24, 5, 0, 1], [4.4, 5, 1, 4], [11.4, 5, 1, 2], [-3, 3, 1, 0], [21.6, 3, 0, 3], [51.6, 3, 0, 0], [84, 5, 1, 1], [91, 5, 1, 3], [98, 5, 0, 2]]) for (let i = 0; i < n; i++) { ctx.save(); ctx.translate(x, 51 - 6.4 * (i + 1)); ctx.scale(0.47, 0.455); crate(b, PAINT[(q * 2 + i * 3 + ((i * q) & 1)) % 5], !!e); ctx.restore(); ctx.fillStyle = x < 50 ? '#ff62b0' : '#4ad4f2'; ctx.globalAlpha = i === n - 1 ? 0.6 : 0; ctx.fillRect(x, 51 - 6.4 * n, e ? 6.6 : 28.2, 0.6); ctx.globalAlpha = 1; }
-    if (!b.small) { b.cord(line(29, 13, 27, 18.4), 0.6, '#5a68a0'); b.cord(line(37, 13, 39, 18.4), 0.6, '#5a68a0'); ctx.save(); ctx.translate(19, 18.4); ctx.scale(0.47, 0.455); crate(b, '#2c8488'); ctx.restore(); }
-    const f = ctx.createLinearGradient(0, 51, 0, 80); f.addColorStop(0, '#1b2358'); f.addColorStop(1, '#060917'); ctx.fillStyle = f; ctx.fillRect(-90, 51, 280, 40); b.air(3, 58, 6, 12, '#ff5fb0', 0.6); b.air(100, 58, 6, 13, '#36c6ea', 0.6);
-    b.air(X - 3, Y + SHIP.ground * K + 1, 38, 4, '#02040c', 0.9); ctx.save(); ctx.translate(X, Y); ctx.scale(K, K); drawShip(ctx, steel([8, 11, 26], [92, 104, 150]), b.small); drawRim(ctx, [['#ff62b0', -1], ['#4ad4f2', 1]], 3); ctx.restore();
+      const sky = ctx.createLinearGradient(0, 0, 0, 51); for (const [q, c] of [[0, '#0b1236'], [0.6, '#241f66'], [1, '#4a2a7c']]) sky.addColorStop(q, c); ctx.fillStyle = sky; ctx.fillRect(-90, -30, 280, 90); b.air(4, 42, 50, 24, '#ff4fa8', 0.42); b.air(96, 42, 52, 26, '#2fc4ec', 0.42);
+      const P = plan(1000, 330, 330); ctx.save(); ctx.translate(-20, 46 - 330 * 0.14); ctx.scale(0.14, 0.14); paintBack(ctx, P, 1000, 330); paintCity(ctx, P.far); paintCity(ctx, P.near); ctx.restore();
+      if (!small) { ctx.save(); ctx.translate(-22, 12); ctx.scale(0.5, 0.27); gantry(b, '#070b22'); ctx.restore(); }
+      for (const [x, n, e, q] of small ? [[-20, 2, 0, 1], [10, 2, 0, 0], [40, 2, 0, 3], [70, 2, 0, 2]] : [[-24, 3, 0, 1], [-5, 2, 0, 0], [14, 2, 1, 4], [19, 3, 1, 2], [24.5, 2, 0, 3], [43.5, 1, 0, 0], [62.5, 2, 0, 1], [81.5, 3, 0, 4], [100.5, 2, 1, 3], [105.5, 2, 0, 2]]) for (let i = 0; i < n; i++) { const k = small ? 0.48 : 0.31; ctx.save(); ctx.translate(x, 51 - 14 * k * (i + 1)); ctx.scale(k, k); crate(b, PAINT[(q * 2 + i * 3 + ((i * q) & 1)) % 5], !!e); ctx.restore(); }
+      const f = ctx.createLinearGradient(0, 51, 0, 80); f.addColorStop(0, '#161d4c'); f.addColorStop(1, '#050815'); ctx.fillStyle = f; ctx.fillRect(-90, 51, 280, 40); b.air(6, 57, 5, 11, '#ff5fb0', 0.55); b.air(96, 57, 5, 12, '#36c6ea', 0.55);
     });
-    for (const e of SHIP.engines) { const [x, y] = at(e), r = 17 * K; b.air(x, y, r * 2.7 * g, r * 2.7 * g, '#4fbcff', 0.95); screen.fillStyle = '#a8e2ff'; screen.beginPath(); screen.ellipse(x, y, e[2] * K, r, 0, 0, TAU); screen.fill(); b.air(x, y, r, r, '#ffffff', 1); b.air(x, 59, 6, 12, '#5fc8ff', 0.75); }
-    SHIP.tips.forEach((e, i) => b.air(...at(e), 3.4, 3.4, i ? '#4aff90' : '#ff4a4a', 1)); b.air(...at(SHIP.bridge), 4.4, 1.5, '#9feaff', 0.95); b.air(50, 54, 40, 4, '#6fd0ff', 0.4);
+    b.air(50, 60, 42, 6, '#6fd0ff', 0.55); screen.strokeStyle = '#a8e2ff'; for (const [r, a] of [[24, 0.5], [34, 0.24]]) { screen.globalAlpha = a; screen.lineWidth = 0.6; screen.beginPath(); screen.ellipse(50, 60, r * g, r * 0.17 * g, 0, 0, TAU); screen.stroke(); } screen.globalAlpha = 1;
+    for (const q of [[-36, -14, 60], [36, -14, 60], [-44, -14, -30], [44, -14, -30]]) { const [x, y] = at(q); b.air(x, y + 5, 2.4, 9, '#7fd0ff', 0.8); }
+    once(b, 'dock craft', (c) => { c.save(); c.translate(X, 31); c.scale(K, K); drawPose(c, P, steel([10, 13, 32], [112, 124, 172]), small ? [] : [['#ff62b0', -1], ['#4ad4f2', 1]], 0.95, 2.6); c.restore(); }, up);
+    for (const e of P.engines) { const [x, y] = at(e), r = 17 * K; b.air(x, y, r * 2.7 * g, r * 2.7 * g, '#4fbcff', 0.95); screen.fillStyle = '#a8e2ff'; screen.beginPath(); screen.ellipse(x, y, r * P.behind * 0.86, r, 0, 0, TAU); screen.fill(); b.air(x, y, r, r, '#ffffff', 1); b.air(x, 61, 5, 9, '#5fc8ff', 0.6); }
+    [[-134, 11, -66], [134, 11, -66]].forEach((q, i) => b.air(...at(q), 3.4, 3.4, i ? '#4aff90' : '#ff4a4a', 1)); b.air(...at([0, 49.2, 7.5]), 4.4, 1.5, '#9feaff', 0.95);
   },
   train(b, t, live) {
     // one carriage going by at dusk: lit windows, and their light on the rails
@@ -1389,31 +2220,32 @@ const PICTURES = {
     ctx.restore(); b.air(50, 59, 46, 6, '#ffe1aa', 0.6); b.cord(line(-24, 58, 124, 58), 2.2);
   },
   walk(b, t, live) {
-    // one street lamp, the leaves in its light, and what it leaves on the ground
-    const { ctx } = b, lit = b.look.lit[b.G], g = ctx.createLinearGradient(0, 11, 0, 53);
-    b.sky(); if (!b.small) { for (const [x, y] of [[4, 26], [10, 34], [92, 22], [98, 30], [106, 24], [-10, 30]]) b.silk((c) => c.rect(x, y, 2.4, 3.6), ['#ffd890', '#c08a40'], [0, y, 0, y + 4], { gap: 60, alpha: 0.4, rimmed: 0 }); once(b, 'walk', (c) => { for (const [x, y, k] of [[70, -10, 0.42], [-14, -14, 0.5]]) { c.save(); c.translate(x, y); c.scale(k, k); crown(b); c.restore(); } }, live * 0.5 * sin(t * 0.5)); }
-    b.air(60, 12, 46, 40, '#ffca55', 0.5); g.addColorStop(0, `${lit}a0`); g.addColorStop(1, `${lit}14`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(56, 11); ctx.lineTo(65, 11); ctx.lineTo(84, 53); ctx.lineTo(37, 53); ctx.closePath(); ctx.fill();
-    b.air(60, 54, 44, 9, '#ffca55', 0.7); b.silk(ellipse(60.5, 53, 21.5, 4.6), ['#fff0b0', '#f0b440'], [40, 0, 80, 0], { gap: 2.6, weave: 0.16 }); for (const [x, w, y] of [[46, 26, 60], [54, 18, 64]]) { ctx.globalAlpha = 0.5; b.cord(line(x, y, x + w, y), 1, '#ffca55'); ctx.globalAlpha = 1; }
-    b.cord((c) => { c.moveTo(33, 58); c.lineTo(33, 22); c.bezierCurveTo(33, 9, 42, 5.4, 55, 7.6); }, 3); b.air(60.5, 11, 12, 10, '#fff0b8', 1);
-    ctx.save(); ctx.translate(60.5, 9.4); ctx.rotate(0.1); b.cloth((c) => c.ellipse(0, 0, 8, 3.1, 0, 0, TAU), b.G, { gap: 60 }); ctx.restore();
+    // a small noodle shop that is still open, the flats over it, and the lamp of the street
+    const { ctx, small } = b, K = small ? 0.36 : 0.3, foot = 55, X = 50 - 57 * K, g = 1 + live * 0.06 * sin(t * 0.8);
+    once(b, 'walk', (c) => {
+      const m = c.getTransform(), q = Math.hypot(m.a, m.b) * K, sheet = (w, h, draw) => { const e = Object.assign(document.createElement('canvas'), { width: Math.ceil(w * q), height: Math.ceil(h * q) }), d = e.getContext('2d'); d.scale(q, q); draw(d); return e; };
+      c.fillStyle = '#0a1420'; c.fillRect(-90, -30, 280, 160); c.save(); c.translate(X, foot); c.scale(K, K);
+      const row = [['store', false, -300], ['paper', false, -178], ['tools', false, -98 - 0], ['noodle', true, 0], ['door', true, 114], ['keys', false, 160], ['wash', false, 222], ['fruit', false, 300]]; row[2][2] = -88; row[1][2] = -168; row[0][2] = -290;
+      for (const [face, from, bays] of [['rose', -290, [['bal', 1], ['pole', 0], ['win', 0]]], ['mint', 0, [['open', 0], ['stair', 1], ['win', 2], ['bal', 2]]], ['ochre', 300, [['pole', 1], ['win', 1]]]]) { const strip = sheet(STRIP[0], STRIP[1], (d) => paintFace(d, face)); let x = from; const lit = ['#e8a050', '#e0c080', '#9ac0d0', '#16222c', '#1a2630'];
+        bays.forEach(([kind, v], i) => { const w = kind === 'stair' ? STAIR : from === 0 && i === 0 ? 114 : from === -290 ? 290 / 3 : BAY, r = w / (kind === 'stair' ? STAIR : BAY); for (let f = 0; f < 3; f++) { const y = -GROUND - f * STOREY; for (const [px, py, pw, ph] of PANES[kind][(v + f) % 4]) { c.fillStyle = kind === 'stair' ? '#6a5638' : lit[(i * 2 + f * 3 + (from ? 1 : 0)) % 5]; c.fillRect(x + px * r, y - py - ph, pw * r, ph); } const [u0, v0, u1, v1] = cellAt(kind, (v + f) % 4); c.drawImage(strip, u0 * strip.width, v0 * strip.height, (u1 - u0) * strip.width, (v1 - v0) * strip.height, x, y - STOREY, w + 0.5, STOREY + 0.5); } x += w; }); }
+      const dusk = c.createLinearGradient(0, -GROUND - 190, 0, -GROUND); dusk.addColorStop(0, '#081226b0'); dusk.addColorStop(1, '#0c1a3458'); c.fillStyle = dusk; c.fillRect(-290, -GROUND - 190, 900, 190);
+      for (const [id, on, x] of row) c.drawImage(sheet(SHOPS[id][0], GROUND, (d) => paintShop(d, id, on, 1, true)), x, -GROUND, SHOPS[id][0], GROUND); c.fillStyle = '#2c3238'; c.fillRect(-300, 0, 900, 15); c.fillStyle = '#46484a'; c.fillRect(-300, 15, 900, 2); c.fillStyle = '#0a1420'; c.fillRect(-300, 17, 900, 200);
+      c.save(); c.translate(0, 19); c.scale(1, -0.5); c.globalAlpha = 0.3; for (const [id, on, x] of row) if (on) c.drawImage(sheet(SHOPS[id][0], GROUND, (d) => paintShop(d, id, on, 1, true)), x, -GROUND, SHOPS[id][0], GROUND); c.restore();
+      for (const [id, x] of [['stools', 46], ['bike', -76], ['scooter', 226]]) { c.save(); c.translate(x, 11); THINGS[id][2](c); c.restore(); }
+      for (const x of [-200, 0, 200]) { c.save(); c.translate(x, -184); paintCable(1 + x / 200)(c); c.restore(); } { c.save(); c.translate(117, -86); LAMP.draw(c); c.restore(); }
+      c.restore();
+    });
+    const at = (x, y) => [X + x * K, foot - y * K]; b.air(...at(57, 40), 90 * K * g, 80 * K * g, '#ffb860', 0.42); b.air(...at(57, -22), 100 * K, 22 * K, '#ffc878', 0.6); b.air(...at(138, 52), 80 * K, 60 * K, '#ffd898', 0.34 * g); b.air(...at(138, 95), 20 * K, 13 * K, '#fff0c8', 0.8);
   },
   jianghu(b, t, live) {
-    // first light on a river, bamboo, mist, and the hat of somebody who doesn't look up
-    const { ctx } = b, sway = (k) => live * 2.2 * sin(t * 0.9 + k), dip = live * 0.035 * sin(t * 0.7);
-    b.sky(); moon(b, 38, 27, 9, ['#fffdf0', '#ffd8a0'], '#fff0c0');
-    hills(b, [-10, 34, 8, 27, 22, 36, 38, 31, 56, 38, 74, 24, 88, 33, 110, 28], 56, '#3f9aa0', 0.7); b.air(40, 45, 70, 9, '#fff4d8', 0.8);
-    hills(b, [-10, 46, 12, 42, 34, 49, 60, 45, 84, 42, 110, 48], 70, '#2f7f86', 0.55); b.air(30, 55, 60, 8, '#fff0d8', 0.75);
-    for (const [x, w, k] of b.small ? [[24, 5, 0]] : [[17, 2.8, 1], [25, 4.4, 0]]) { const s = sway(k);
-      b.silk((c) => { c.moveTo(x - w / 2, 90); c.quadraticCurveTo(x - w / 2, 30, x - w / 2 + s, -6); c.lineTo(x + w / 2 + s, -6); c.quadraticCurveTo(x + w / 2, 30, x + w / 2, 90); c.closePath(); }, ['#0f5a58', '#2f8f78', '#a8dca0'], [x - w / 2, 0, x + w / 2, 0], { gap: 60, rimmed: 0, alpha: k ? 0.7 : 1 });
-      for (const y of [9, 26, 43, 60]) b.cord(line(x - w * 0.72 + s * (1 - y / 60), y, x + w * 0.72 + s * (1 - y / 60), y), 1.2, '#17605a');
-      if (k === 0) for (const [y, a, l] of [[10, 0.5, 15], [26, 0.95, 12], [10, 2.7, 11]]) leaf(b, x + s * (1 - y / 60), y, a + s * 0.03, l, ['#17605a', '#7fd0a0']); }
-    b.silk((c) => { c.moveTo(48, 31); c.quadraticCurveTo(41, 46, 38, 84); c.lineTo(86, 84); c.quadraticCurveTo(80, 46, 73, 31); c.closePath(); }, ['#1d3f66', '#2a6f86', '#8fc0b0'], [60, 30, 58, 74], { gap: 3.6, angle: 1.45, rim: '#ffe9c0', rimmed: 0.6 });
-    ctx.save(); ctx.translate(60.5, 29); ctx.rotate(-0.07 + dip);
-    b.silk((c) => { c.moveTo(-26, 5); c.quadraticCurveTo(-9, -6, 0, -19); c.quadraticCurveTo(9, -6, 26, 5); c.quadraticCurveTo(0, 14, -26, 5); }, ['#fff0b0', '#e8a04a', '#8a4a4a'], [-20, -10, 16, 8], { gap: 3.2, angle: 0.02, rim: '#fffbe0', rimmed: 0.7 });
-    if (!b.small) for (const [r, y] of [[9, -8], [17, 0.5]]) { ctx.globalAlpha = 0.6; b.cord((c) => { c.moveTo(-r, y); c.quadraticCurveTo(0, y + 5.4, r, y); }, 0.9, '#9a5a3a'); ctx.globalAlpha = 1; }
-    b.bead(0, -19.4, 2.2, '#d5342f'); ctx.restore();
-    b.motes([[33, 14, 0.5], [46, 9, 0.5], [83, 16, 0.5]], '#fff6d0', t, live);
-    for (const [x, y, r, a] of [[26, 57, 34, 0.95], [72, 63, 40, 0.9], [44, 70, 60, 0.95]]) b.air(x + live * 3 * sin(t * 0.4 + y), y, r, 7, '#fff6e6', a);
+    // somebody with a sword, from behind, high over a river, roofs and ranges
+    const { ctx } = b, foot = 56.4; b.sky(); moon(b, 26, 11, 7.5, ['#fff4c8', '#ffd58a'], '#fff0c0');
+    hills(b, [-30, 22, -12, 14, 0, 20, 12, 10, 24, 20, 34, 15, 46, 7, 60, 19, 72, 11, 86, 20, 100, 12, 118, 20, 130, 14], 34, '#8fc4b8', 0.9); hills(b, [-30, 26, -8, 20, 10, 27, 26, 21, 44, 27, 62, 22, 80, 28, 98, 20, 116, 27, 130, 22], 36, '#5fa49a', 0.9); b.air(50, 32, 90, 6, '#fff4dc', 0.9);
+    b.silk((c) => c.rect(-60, 32, 220, 60), ['#e6ecc8', '#a4cc9c', '#5f9f84'], [0, 32, 0, 66], { gap: 60, rimmed: 0 });
+    b.silk((c) => { c.moveTo(56, 34); c.bezierCurveTo(48, 36, 30, 37, 34, 41); c.bezierCurveTo(38, 45, 20, 47, 14, 53); c.bezierCurveTo(10, 58, 14, 66, 20, 82); c.lineTo(46, 82); c.bezierCurveTo(34, 66, 28, 58, 34, 52.4); c.bezierCurveTo(42, 46.6, 46, 45, 42, 41); c.bezierCurveTo(39, 37.6, 52, 36.4, 60, 34); c.closePath(); }, ['#f8ecc8', '#a4d6d0', '#5aa8ae'], [0, 34, 0, 64], { gap: 60, rim: '#f4f0cc', rimmed: 0.7, dx: 0.3, dy: 0.2 });
+    if (!b.small) for (const [x, y, w] of [[8, 46, 9], [-10, 54, 13], [76, 44, 10], [98, 50, 13], [18, 40, 6]]) { ctx.fillStyle = '#efdfbe'; ctx.fillRect(x - w * 0.5, y - w * 0.18, w, w * 0.22); ctx.fillStyle = '#ffc870'; for (const q of [-0.28, 0, 0.28]) ctx.fillRect(x + q * w - w * 0.06, y - w * 0.15, w * 0.12, w * 0.14); b.silk((c) => { c.moveTo(x - w * 0.6, y - w * 0.16); c.lineTo(x - w * 0.44, y - w * 0.4); c.lineTo(x + w * 0.44, y - w * 0.4); c.lineTo(x + w * 0.6, y - w * 0.16); c.closePath(); }, ['#8fb0b0', '#5f848a'], [0, y - w * 0.4, 0, y - w * 0.16], { gap: 60, rim: '#d4e6e0', rimmed: 0.6, dx: 0, dy: 0.25 }); }
+    b.silk((c) => { cut(c, [[20, 84], [30, foot + 2], [44, foot - 1], [62, foot - 0.4], [78, foot - 2], [96, foot - 6], [140, foot - 9]], 0.2, true); c.lineTo(140, 96); c.lineTo(16, 96); c.closePath(); }, ['#8fb89a', '#3f7f7c', '#1f5560'], [0, foot - 6, 0, foot + 18], { gap: 60, rim: '#ecf6cc', rimmed: 0.6, dx: 0.2, dy: 0.5 });
+    const man = wanderer(b, t); b.air(63, foot, 11, 1.5, '#0f3038', 0.6); ctx.save(); ctx.translate(58, foot + 0.6); ctx.scale(0.5, 0.5); man.draw(ctx); ctx.restore();
   },
 };
 
@@ -1444,7 +2276,7 @@ function drawPicture(canvas, id, look, { w, h, t = 0, live = 0, values = [], who
   ctx.clearRect(0, 0, W, H);
   ctx.setTransform(s, 0, 0, s, W / 2 - 50 * s, whole ? 0 : H / 2 - 30 * s);
   ctx.globalAlpha = 1;
-  const b = new Brush(ctx, look, h < 34);
+  const b = new Brush(ctx, look, h < 34); b.whole = whole;
   if (hasPicture(id)) PICTURES[id](b, t, live); else own(b, t, live, values);
   if (whole) { const c = look.sky.at(-1)[1], g = ctx.createLinearGradient(0, 54, 0, 80); for (const [o, a] of [[0, '00'], [0.35, 'a8'], [1, 'cc']]) g.addColorStop(o, c + a); ctx.fillStyle = g; ctx.fillRect(-90, 54, 280, 60); } // calm behind the name
 }
@@ -1478,5 +2310,5 @@ class Pictures {
   }
 }
 
-return { BOARD, SAYS, STEPS, PIECES, drawPiece, hasPicture, drawPicture, Pictures };
+return { BOARD, SAYS, STEPS, gate, steel, heavy, heavyRim, crate, PAINT, gantry, PIECES, drawPiece, hasPicture, drawPicture, Pictures };
 })();

@@ -11,6 +11,7 @@ import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'n
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { serve } from '../tools/serve.mjs';
 import { build } from '../tools/sync.mjs';
 
@@ -117,8 +118,9 @@ test('a visitor who only listens gets little to load', async () => {
   await page.waitForTimeout(800);
   const got = page.asked.filter((u) => u.startsWith(site.url)).map((u) => u.slice(site.url.length) || 'index.html');
   assert.ok(!got.some((f) => /film[\w-]*\.mp4|ambient-lib|audio\//.test(f)), `too early: ${got}`);
-  const kb = got.filter((f) => f !== 'film.webp').reduce((n, f) => n + statSync(join(ROOT, f)).size, 0) / 1024;
-  assert.ok(kb < 330, `${kb.toFixed(0)} KB`);
+  // as it is sent: GitHub Pages packs text with gzip. The drawings of the cards are the plugin's own, so they are most of it
+  const kb = got.filter((f) => f !== 'film.webp').reduce((n, f) => n + gzipSync(readFileSync(join(ROOT, f))).length, 0) / 1024;
+  assert.ok(kb < 200, `${kb.toFixed(0)} KB`);
   for (const [f, most] of [['film.mp4', 13e6], ['film-hevc.mp4', 9e6], ['film-small.mp4', 3.5e6], ['film.webp', 15e4]]) assert.ok(statSync(join(ROOT, f)).size < most, f);
   await page.context().close();
 });
